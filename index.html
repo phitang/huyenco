@@ -632,6 +632,42 @@ html.dk-on,html.dk-on body{overflow:hidden}
 .tcard.rev .f .tc-img,.dk-c.rev .f .tc-img{transform:rotate(180deg)}
 .tcard .f:has(.tc-img),.dk-c .f:has(.tc-img){border-color:rgba(226,196,126,.6)}
 .tr-credit{font-size:.75rem;color:var(--muted);text-align:center;margin:18px 0 0}
+
+/* ===== Thanh điều hướng dưới ===== */
+body.has-bnav .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.bnav{--bn-bg:var(--bg);position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:space-around;align-items:stretch;
+ padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+.bnav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px 4px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:.66rem;font-weight:600;line-height:1.1;transition:color .15s,background .15s}
+.bnav .bn-ic{display:grid;place-items:center;width:40px;height:28px;border-radius:14px;transition:background .15s}
+.bnav svg{width:22px;height:22px}
+.bnav .bn-lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bnav a[aria-current="page"]{color:var(--seal)}
+.bnav a[aria-current="page"] .bn-ic{background:color-mix(in srgb,var(--seal) 18%,transparent);--bn-bg:transparent}
+.bnav a:active .bn-ic{transform:scale(.92)}
+@media (min-width:700px){.bnav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,96vw);bottom:12px;border:1px solid var(--line);border-radius:20px;padding-bottom:6px}.bnav a{font-size:.74rem}}
+@media (max-width:340px){.bnav a{font-size:.6rem}.bnav .bn-ic{width:34px}}
+@media print{.bnav{display:none}}
+@media (max-width:699px){body.has-bnav header.top nav.tabs,body.has-bnav .ct-sub{display:none}}
+/* ===== Cá nhân ===== */
+.pf-chip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;color:var(--ink)}
+.pf-chip:empty{display:none}
+.pf-chip .pf-tx{flex:1 1 180px}
+.pf-chip a{color:var(--seal);font-weight:600}
+.pf-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--seal) 15%,transparent);color:var(--seal);flex:0 0 30px}
+.pf-ic svg{width:18px;height:18px}
+.pf-use{border:1px solid var(--seal);background:transparent;color:var(--seal);border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.pf-cta{display:flex;align-items:center;gap:12px;max-width:1000px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;border:1px dashed var(--gold);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.4}
+.pf-cta .pf-ic{width:40px;height:40px;flex-basis:40px}.pf-cta .pf-ic svg{width:22px;height:22px}
+.pf-arrow{margin-left:auto;font-size:1.6rem;color:var(--gold)}
+.pf-msg{margin:0;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--ink);font-size:.9rem}
+.pf-msg[hidden]{display:none}
+.pf-btns{display:flex;gap:10px;flex-wrap:wrap}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 14px}
+.pf-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+.pf-row span{color:var(--muted)}.pf-row b{text-align:right}
+.pf-go{display:flex;gap:8px;flex-wrap:wrap}
+.pf-note{margin-top:16px;font-size:.88rem}.pf-note p{margin:.4em 0}.pf-note a{color:var(--seal)}
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Mở đầu">
  <div id="gIntro"><div class="brandmark" aria-label="PHITANG"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.12s">H</span><span style="animation-delay:0.24s">I</span><span style="animation-delay:0.36s">T</span><span style="animation-delay:0.48s">A</span><span style="animation-delay:0.60s">N</span><span style="animation-delay:0.72s">G</span></div><div class="brandline"></div><div class="brandsub">Huyền Cơ · Tử Vi · Chiêm Tinh</div></div>
@@ -659,6 +695,7 @@ html.dk-on,html.dk-on body{overflow:hidden}
 <!-- TRANG CHỦ -->
 <section class="page" id="p-trang-chu" hidden>
  <div class="hm-head"><div class="eyebrow">Chào mừng đến với Huyền Cơ</div><h2>Bạn muốn xem gì?</h2><p>Chọn một trong hai môn huyền học dưới đây.</p></div>
+ <a class="pf-cta" id="pfCta" href="#ca-nhan" hidden><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>Nhập thông tin của bạn một lần</b><br>Ứng dụng sẽ tự điền sẵn khi bạn xem Tử Vi, Thần Số Học, Cung Hoàng Đạo và Lịch Vạn Niên.</span><span class="pf-arrow" aria-hidden="true">›</span></a>
  <div class="hm-grid">
   <a class="hm-card hm-tv" href="#tu-vi">
    <div class="hm-top"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60,10A50,50 0 0,1 60,110A25,25 0 0,1 60,60A25,25 0 0,0 60,10z" fill="currentColor"/><circle cx="60" cy="35" r="7" fill="currentColor"/><circle cx="60" cy="85" r="7" class="hm-hole"/></svg>
@@ -775,6 +812,23 @@ html.dk-on,html.dk-on body{overflow:hidden}
  <div class="spread" id="trSpreadOut"></div>
  <div id="trReading"></div>
  <p class="tr-credit">Hình lá bài: bộ Rider–Waite–Smith bản in năm 1909, họa sĩ Pamela Colman Smith (thuộc phạm vi công cộng), bản scan phục chế của Steve P.</p>
+</section>
+
+<!-- CÁ NHÂN -->
+<section class="page" id="p-ca-nhan" hidden>
+ <div class="ct-head"><div class="eyebrow">Cá nhân</div><h2>Thông tin của bạn</h2><p class="muted">Nhập một lần, các mục Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo và Lịch Vạn Niên sẽ tự điền sẵn.</p></div>
+ <form class="panel form" id="pfForm" autocomplete="off">
+  <label class="wide">Họ và tên khai sinh (đầy đủ)<input id="pfName" required placeholder="VD: Nguyễn Minh An"></label>
+  <div><label style="margin-bottom:5px">Giới tính</label><div class="seg"><input type="radio" name="pfG" id="pfG1" value="nam" checked><label for="pfG1">Nam</label><input type="radio" name="pfG" id="pfG2" value="nu"><label for="pfG2">Nữ</label></div></div>
+  <label>Ngày sinh (dương lịch)<input type="date" id="pfDate" required min="1900-01-01" max="2100-12-31"></label>
+  <label>Giờ sinh (theo canh giờ)<select id="pfHour"></select></label>
+  <label><span>Giờ sinh chính xác <span class="opt">(không bắt buộc)</span></span><input type="time" id="pfTime"></label>
+  <label class="wide"><span>Nơi sinh <span class="opt">(không bắt buộc, dùng cho chiêm tinh)</span></span><select id="pfPlace"></select></label>
+  <p class="pf-msg wide" id="pfMsg" role="status" hidden></p>
+  <div class="pf-btns wide"><button class="btn" type="submit">Lưu thông tin</button><button class="btn ghost" type="button" id="pfDel">Xóa thông tin</button></div>
+ </form>
+ <div id="pfOut"></div>
+ <div class="card pf-note"><p><b>Riêng tư:</b> thông tin chỉ được lưu trong bộ nhớ của ứng dụng trên máy bạn, không gửi đi đâu. Bạn có thể xóa bất kỳ lúc nào bằng nút "Xóa thông tin".</p><p>Muốn xem cho người khác? Cứ nhập trực tiếp vào từng mục; khi cần quay lại thông tin của bạn, bấm "Điền thông tin của tôi" ở đầu mỗi mục.</p><p><a href="#rieng-tu">Chính sách quyền riêng tư</a></p></div>
 </section>
 
 <!-- CHÍNH SÁCH QUYỀN RIÊNG TƯ -->
@@ -1148,8 +1202,8 @@ const HOA_SHORT={'Hóa Lộc':'Lộc','Hóa Quyền':'Quyền','Hóa Khoa':'Khoa
 const hoaBadge=s=>s.hoa.map(h=>`<span class="hoa ${HOA_CLS[h]}">${HOA_SHORT[h]}</span>`).join('');
 
 // ---------- routing ----------
-const PAGES=['trang-chu','rieng-tu','tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien','chiem-tinh','than-so','tarot','hoang-dao'];
-let ROUTE_PREV=null;function route(){const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'trang-chu';if(ROUTE_PREV!==null&&ROUTE_PREV!==p){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}document.documentElement.scrollTop=0;document.body.scrollTop=0;}ROUTE_PREV=p;document.body.dataset.page=p;setTimeout(()=>{try{if(window.skyStart)skyStart(p==='tarot'||p==='chiem-tinh'||p==='hoang-dao');}catch(e){}},0);PAGES.forEach(x=>{$('#p-'+x).hidden=x!==p;});const top=(p==='trang-chu'||p==='rieng-tu')?'':['tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien'].includes(p)?'tu-vi':'chiem-tinh';document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.page===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+const PAGES=['trang-chu','rieng-tu','ca-nhan','tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien','chiem-tinh','than-so','tarot','hoang-dao'];
+let ROUTE_PREV=null;function route(){const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'trang-chu';if(ROUTE_PREV!==null&&ROUTE_PREV!==p){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}document.documentElement.scrollTop=0;document.body.scrollTop=0;}ROUTE_PREV=p;document.body.dataset.page=p;setTimeout(()=>{try{if(window.skyStart)skyStart(p==='tarot'||p==='chiem-tinh'||p==='hoang-dao');}catch(e){}},0);PAGES.forEach(x=>{$('#p-'+x).hidden=x!==p;});const top=(p==='trang-chu'||p==='rieng-tu'||p==='ca-nhan')?'':['tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien'].includes(p)?'tu-vi':'chiem-tinh';document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.page===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 window.addEventListener('hashchange',route);
 
 // ================= TỬ VI =================
@@ -2930,7 +2984,61 @@ function enhanceDate(nat){if(nat.dataset.dp)return;nat.dataset.dp='1';
 function initDatePickers(){document.querySelectorAll('input[type=date]').forEach(enhanceDate);
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input[type=date]'))enhanceDate(n);else if(n.querySelectorAll)n.querySelectorAll('input[type=date]').forEach(enhanceDate);}}).observe(document.body,{childList:true,subtree:true});}
 
-route();initTV();initNS();initTarot();initZD();initLH();initLV();initDatePickers();
+// ===== Thanh điều hướng dưới + mục Cá nhân (tự điền thông tin) =====
+const PF_PAGES={'tu-vi-dau-so':'Tử Vi Đẩu Số','than-so':'Thần Số Học','hoang-dao':'12 Cung Hoàng Đạo','lich-van-nien':'Lịch Vạn Niên'};
+const PF_NAV={'lich-van-nien':'lich-van-nien','tu-vi':'tu-vi-dau-so','tu-vi-dau-so':'tu-vi-dau-so','luc-hao':'luc-hao','than-so':'than-so','tarot':'tarot','hoang-dao':'hoang-dao','ca-nhan':'ca-nhan'};
+function pfGet(){const p=store.get('profile');return p&&p.name&&p.date?p:null;}
+function pfHour(P){if(P.hour!==''&&P.hour!=null)return +P.hour;if(P.time){const h=+P.time.split(':')[0];return Math.floor(((h+1)%24)/2);}return null;}
+function pfApply(page){const P=pfGet();if(!P)return false;const {d,m,y}=parseDate(P.date);
+ if(page==='tu-vi-dau-so'){$('#tvName').value=P.name;$(P.gender==='nu'?'#tvG2':'#tvG1').checked=true;$('#tvDate').value=P.date;const h=pfHour(P);if(h!=null)$('#tvHour').value=h;$('#tvForm').requestSubmit();}
+ else if(page==='than-so'){$('#nsName').value=P.name;$('#nsDate').value=P.date;$('#nsForm').requestSubmit();}
+ else if(page==='hoang-dao'){const g=id=>document.getElementById('zd'+id);g('N').value=P.name;g('D').value=d;g('M').value=m;g('Y').value=y;g('T').value=P.time||'';g('P').value=P.place===''||P.place==null?'':P.place;g('S').checked=!!P.dst;$('#zdForm').requestSubmit();}
+ else if(page==='lich-van-nien'){if(String(LV.owner)!==String(y)){LV.owner=String(y);store.set('lv',{f:LV.f,owner:LV.owner,act:LV.act});renderLV();}}
+ return true;}
+function pfChip(page){const el=document.getElementById('pfChip-'+page);if(!el)return;const P=pfGet();
+ el.innerHTML=P?`<span class="pf-ic" aria-hidden="true">${PF_ICON.user}</span><span class="pf-tx">Thông tin của bạn: <b>${esc(P.name)}</b> · ${P.date.split('-').reverse().join('/')}</span><button type="button" class="pf-use" data-pfuse="${page}">Điền thông tin của tôi</button>`
+  :`<span class="pf-ic" aria-hidden="true">${PF_ICON.user}</span><span class="pf-tx">Lưu thông tin ở mục <a href="#ca-nhan">Cá nhân</a> để ứng dụng tự điền sẵn cho bạn.</span>`;}
+function pfOnRoute(){const p=document.body.dataset.page;document.querySelectorAll('.bnav a').forEach(a=>{if(a.dataset.nav===PF_NAV[p])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(PF_PAGES[p]){pfChip(p);const P=pfGet();if(P){const ap=store.get('pf_applied')||{};if(ap[p]!==P.stamp){pfApply(p);ap[p]=P.stamp;store.set('pf_applied',ap);}}}
+ if(p==='ca-nhan')pfRender();if(p==='trang-chu')$('#pfCta').hidden=!!pfGet();}
+function pfRender(){const P=pfGet(),out=$('#pfOut');if(!P){out.innerHTML=`<div class="card pf-empty"><p>Bạn chưa lưu thông tin. Nhập họ tên, ngày giờ sinh ở trên rồi bấm <b>Lưu thông tin</b>: các mục Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo và Lịch Vạn Niên sẽ tự điền sẵn cho bạn.</p></div>`;return;}
+ const {d,m,y}=parseDate(P.date),L=solar2lunar(d,m,y),cc=canChiYear(L.y),na=napAm(cc.can,cc.chi),sg=zSignByDate(d,m).sign,lp=lifePath(d,m,y),h=pfHour(P),age=CUR_Y-y;
+ const r=(k,v)=>`<div class="pf-row"><span>${k}</span><b>${v}</b></div>`;
+ out.innerHTML=`<div class="card pf-sum"><div class="eyebrow">Hồ sơ của bạn</div><h3>${esc(P.name)}</h3>
+ <div class="pf-grid">${r('Giới tính',P.gender==='nu'?'Nữ':'Nam')}${r('Ngày sinh dương lịch',`${pad2(d)}/${pad2(m)}/${y}`)}${r('Ngày sinh âm lịch',`${L.d}/${L.m}${L.leap?' (nhuận)':''} năm ${CAN[cc.can]} ${CHI[cc.chi]}`)}${r('Giờ sinh',h!=null?GIO[h]+(P.time?` · ${P.time}`:''):'Chưa rõ')}
+ ${r('Tuổi',`${age} tuổi (tuổi mụ ${CUR_Y-L.y+1})`)}${r('Con giáp',`${CHI[cc.chi]} (${CON_GIAP[cc.chi]})`)}${r('Mệnh',`${na.name} (${na.el})`)}${r('Cung hoàng đạo',`${ZG[sg]} ${ZS[sg].n}`)}${r('Số đường đời',lp===11?'11/2':lp===22?'22/4':lp===33?'33/6':lp)}${r('Nơi sinh',P.place===''||P.place==null?'Chưa chọn':ZCITY[P.place].n)}</div>
+ <div class="pf-go"><a class="btn" href="#tu-vi-dau-so">Xem lá số Tử Vi</a><a class="btn ghost" href="#than-so">Thần Số Học</a><a class="btn ghost" href="#hoang-dao">Cung hoàng đạo</a><a class="btn ghost" href="#lich-van-nien">Xem ngày theo tuổi</a></div></div>`;}
+function pad2(n){return String(n).padStart(2,'0');}
+const PF_ICON={
+user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><text x="12" y="18.2" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="sans-serif">AL</text></svg>',
+tv:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3a9 9 0 0 1 0 18a4.5 4.5 0 0 1 0-9a4.5 4.5 0 0 0 0-9z" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="var(--bn-bg)"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/></svg>',
+lh:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3.5" width="16" height="2.4" rx=".8"/><rect x="4" y="7.4" width="6.8" height="2.4" rx=".8"/><rect x="13.2" y="7.4" width="6.8" height="2.4" rx=".8"/><rect x="4" y="11.3" width="16" height="2.4" rx=".8"/><rect x="4" y="15.2" width="6.8" height="2.4" rx=".8"/><rect x="13.2" y="15.2" width="6.8" height="2.4" rx=".8"/><rect x="4" y="19.1" width="16" height="2.4" rx=".8"/></svg>',
+ns:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17" stroke="currentColor" stroke-width="1.3"/><circle cx="6.3" cy="17.6" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.7" cy="6.3" r="1.3" fill="currentColor"/></svg>',
+tr:'<svg viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.2l1.4 3 3.2.3-2.4 2.1.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.1 3.2-.3z" fill="currentColor"/></svg>',
+hd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3v4.8M12 16.2V21M3 12h4.8M16.2 12H21M5.6 5.6l3.4 3.4M15 15l3.4 3.4M18.4 5.6L15 9M9 15l-3.4 3.4" stroke="currentColor" stroke-width="1.2"/></svg>'};
+function initPF(){
+ // thanh điều hướng dưới
+ const items=[['lich-van-nien','Lịch','cal'],['tu-vi-dau-so','Tử Vi','tv'],['luc-hao','Lục Hào','lh'],['than-so','Thần Số','ns'],['tarot','Tarot','tr'],['hoang-dao','12 Cung','hd'],['ca-nhan','Cá nhân','user']];
+ const nav=document.createElement('nav');nav.className='bnav';nav.setAttribute('aria-label','Điều hướng nhanh');
+ nav.innerHTML=items.map(([k,n,ic])=>`<a href="#${k}" data-nav="${k}"><span class="bn-ic" aria-hidden="true">${PF_ICON[ic]}</span><span class="bn-lb">${n}</span></a>`).join('');
+ document.body.appendChild(nav);document.body.classList.add('has-bnav');
+ // chip trên các trang tự điền
+ Object.keys(PF_PAGES).forEach(p=>{const sec=$('#p-'+p),sub=sec.querySelector('.ct-sub');const c=document.createElement('div');c.className='pf-chip';c.id='pfChip-'+p;(sub?sub.after(c):sec.prepend(c));});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pfuse]');if(b){const p=b.dataset.pfuse;pfApply(p);const P=pfGet();if(P){const ap=store.get('pf_applied')||{};ap[p]=P.stamp;store.set('pf_applied',ap);}}});
+ // biểu mẫu cá nhân
+ $('#pfHour').innerHTML='<option value="">Không rõ giờ sinh</option>'+GIO.map((g,i)=>`<option value="${i}">${g}</option>`).join('');
+ const opt=(c,i)=>`<option value="${i}">${c.n}</option>`;
+ $('#pfPlace').innerHTML=`<option value="">— Không chọn —</option><optgroup label="Việt Nam">${ZCITY.map((c,i)=>c.vn?opt(c,i):'').join('')}</optgroup><optgroup label="Nước ngoài">${ZCITY.map((c,i)=>c.vn?'':opt(c,i)).join('')}</optgroup>`;
+ const fill=()=>{const P=pfGet();if(!P)return;$('#pfName').value=P.name;$(P.gender==='nu'?'#pfG2':'#pfG1').checked=true;$('#pfDate').value=P.date;$('#pfHour').value=P.hour??'';$('#pfTime').value=P.time||'';$('#pfPlace').value=P.place??'';};fill();
+ $('#pfTime').addEventListener('change',()=>{const t=$('#pfTime').value;if(t){const h=+t.split(':')[0];$('#pfHour').value=Math.floor(((h+1)%24)/2);}});
+ $('#pfForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#pfName').value.trim(),date=$('#pfDate').value;if(!name||!date)return;
+  const P={name,gender:document.querySelector('input[name=pfG]:checked').value,date,hour:$('#pfHour').value===''?'':+$('#pfHour').value,time:$('#pfTime').value||'',place:$('#pfPlace').value===''?'':+$('#pfPlace').value,dst:false,stamp:Date.now()};
+  store.set('profile',P);const msg=$('#pfMsg');msg.textContent='Đã lưu. Các mục Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo và Lịch Vạn Niên sẽ tự điền thông tin này.';msg.hidden=false;pfRender();$('#pfCta').hidden=true;});
+ $('#pfDel').addEventListener('click',()=>{try{localStorage.removeItem('hc_profile');localStorage.removeItem('hc_pf_applied');}catch(e){}$('#pfForm').reset();$('#pfDate').value='';const msg=$('#pfMsg');msg.textContent='Đã xóa thông tin cá nhân khỏi máy.';msg.hidden=false;pfRender();Object.keys(PF_PAGES).forEach(pfChip);});
+ window.addEventListener('hashchange',pfOnRoute);pfOnRoute();}
+
+route();initTV();initNS();initTarot();initZD();initLH();initLV();initDatePickers();initPF();
 
 </script>
 
