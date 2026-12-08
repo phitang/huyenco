@@ -1750,7 +1750,7 @@ function vanHan(){
  h+=`</div></div></div>`;return h;
 }
 // ===== LÁ SỐ MỚI: gọn trên điện thoại, lưu niên chồng lên lá số, sổ lá số, lưu ảnh =====
-let LUU_Y=null,TV_BIG=false,TV_BOOK=false;
+let LUU_Y=null,TV_BIG=false,TV_BOOK=false,TV_DL=null;
 const TV_IC={
 save:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
 saved:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>',
@@ -1861,6 +1861,7 @@ function tvImgModal(){let m=document.getElementById('imgm');if(m)return m;m=docu
   const b=e.target.closest('[data-im]');if(!b)return;const msg=$('#imgmMsg'),url=m.dataset.url,name=m.dataset.name,b64=url.split(',')[1];
   const A=window.Android;
   if(A&&typeof A.saveImage==='function'){const r=A.saveImage(b64,name,b.dataset.im==='share');msg.textContent=r==='ok'?(b.dataset.im==='share'?'Đã lưu ảnh và mở bảng chia sẻ.':'Đã lưu vào thư viện ảnh (thư mục Pictures/HuyenCo).'):r==='old'?'Máy Android 9 trở xuống chưa lưu trực tiếp được: bạn hãy chụp màn hình ảnh lá số này.':'Chưa lưu được ảnh. Bạn hãy thử lại hoặc chụp màn hình.';return;}
+  if(TV_DL&&b.dataset.im==='save'){try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await TV_DL.save({filename:name,data:new Blob([u],{type:'image/png'})});msg.textContent='Đã lưu ảnh lá số.';}catch(err){const c=err&&err.code;msg.textContent=c==='declined'?'Bạn đã hủy lưu ảnh.':c==='rate_limited'?'Vui lòng đợi giây lát rồi bấm lại.':'Chưa lưu được ở đây: hãy nhấn giữ vào ảnh để lưu.';}return;}
   if(b.dataset.im==='share'){try{const blob=await (await fetch(url)).blob(),f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Lá số tử vi'});msg.textContent='';}else msg.textContent='Trình duyệt này chưa hỗ trợ chia sẻ ảnh: hãy nhấn giữ vào ảnh để lưu rồi chia sẻ.';}catch(err){if(err&&err.name!=='AbortError')msg.textContent='Chưa chia sẻ được: hãy nhấn giữ vào ảnh để lưu rồi chia sẻ.';}return;}
   try{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(err){}
   msg.textContent='Nếu ảnh chưa tải về, hãy nhấn giữ vào ảnh và chọn "Lưu hình ảnh".';});
@@ -1873,6 +1874,7 @@ async function tvImage(){if(!CH)return;const m=tvImgModal();$('#imgmMsg').textCo
   $('#imgmMsg').textContent=(A&&typeof A.saveImage==='function')?'':'Bấm "Lưu vào máy", hoặc nhấn giữ vào ảnh để lưu.';}
  catch(e){$('#imgmMsg').textContent='Chưa vẽ được ảnh lá số trên máy này.';}}
 function initTVPlus(){
+ try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{TV_DL=d;}).catch(()=>{});}catch(e){}
  const out=$('#tvOut');
  out.addEventListener('click',e=>{const a=e.target.closest('[data-act]');
   if(a){const k=a.dataset.act;if(k==='save'){tvSave();renderTV();}else if(k==='book'){TV_BOOK=!TV_BOOK;const b=$('#tvBook');b.hidden=!TV_BOOK;a.setAttribute('aria-expanded',TV_BOOK);if(TV_BOOK)b.innerHTML=tvBookHtml();}
