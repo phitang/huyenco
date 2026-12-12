@@ -856,9 +856,31 @@ h3 .stars,h2 .stars{font-family:var(--f-body)}
 .vy-h{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}.vy-h i{font-style:normal;font-size:.66rem;font-weight:700;color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);border-radius:99px;padding:0 7px}
 .vh-yr .stars{font-size:.78rem;letter-spacing:1px;white-space:nowrap}
 @media print{.tv-acts,.tv-book,.lc-bar,.imgm{display:none!important}}
+/* ===== 3.8 · CHỌN NGÔN NGỮ ===== */
+.top{justify-content:flex-start;column-gap:14px}
+nav.tabs{margin-left:auto}
+.lang-sw{position:relative;align-self:center}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 9px 0 8px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--ink);font:700 .76rem var(--f-body);letter-spacing:.06em;cursor:pointer;touch-action:manipulation}
+.lang-btn svg{width:17px;height:17px;color:var(--gold);flex:0 0 auto}
+.lang-btn .cv{width:10px;height:10px;color:var(--muted)}
+.lang-btn[aria-expanded="true"]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.lang-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:95;min-width:180px;background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:6px;box-shadow:0 16px 36px -12px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 12px;border:none;background:none;border-radius:8px;font:600 .98rem var(--f-body);color:var(--ink);cursor:pointer;text-align:left}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--sunk)}
+.lang-menu button[aria-checked="true"]{color:var(--seal)}
+.lang-menu button[aria-checked="true"]::after{content:'✓';font-weight:700}
+.lang-opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.agebox .lang-opts button{display:flex;justify-content:space-between;align-items:center;font-size:1.06rem;padding:14px 16px;border-radius:8px;border:1px solid rgba(239,228,207,.28);background:rgba(255,255,255,.03);color:#efe4cf;text-align:left}
+.agebox .lang-opts button[aria-checked="true"]{border-color:#d8b466;background:rgba(216,180,102,.15);color:#f5e2b0}
+.agebox .lang-opts button[aria-checked="true"]::after{content:'✓';font-weight:700}
+.lang-box h2{font-size:1.45rem;line-height:1.3}
+.lang-box .ic{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.5rem}
+.ns-latin{margin:-2px 0 0}
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Mở đầu">
  <div id="gIntro"><div class="brandmark" aria-label="PHITANG"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.12s">H</span><span style="animation-delay:0.24s">I</span><span style="animation-delay:0.36s">T</span><span style="animation-delay:0.48s">A</span><span style="animation-delay:0.60s">N</span><span style="animation-delay:0.72s">G</span></div><div class="brandline"></div><div class="brandsub">Huyền Cơ · Tử Vi · Chiêm Tinh</div></div>
+ <!--i18n-off--><div class="agebox lang-box" id="gLang" hidden><div class="ic" aria-hidden="true">文</div><h2>Ngôn ngữ · Language · 語言</h2><div class="lang-opts" role="radiogroup" aria-label="Ngôn ngữ · Language · 語言"><button type="button" role="radio" data-lang="vi" aria-checked="false">Tiếng Việt</button><button type="button" role="radio" data-lang="en" aria-checked="false">English</button><button type="button" role="radio" data-lang="zh" aria-checked="false">繁體中文</button></div><div class="acts"><button type="button" class="yes" id="gLangGo">Tiếp tục</button></div></div><!--i18n-on-->
  <div class="agebox" id="gAge" hidden><div class="ic">16+</div><h2>Xác nhận độ tuổi</h2><p>Ứng dụng có nội dung chiêm nghiệm về vận mệnh, tình duyên và hôn nhân, dành cho người từ 16 tuổi trở lên. Bạn cam kết mình đã đủ 16 tuổi?</p>
   <div class="acts"><button type="button" class="yes" id="gYes">Tôi đã đủ 16 tuổi</button><button type="button" class="no" id="gNo">Tôi chưa đủ 16 tuổi</button></div></div>
  <div class="agebox" id="gBye" hidden><div class="ic">♡</div><h2>Cảm ơn bạn</h2><p>Cảm ơn bạn đã tải ứng dụng Huyền Cơ. Nội dung của ứng dụng dành cho người từ 16 tuổi trở lên, hẹn gặp lại bạn khi đủ tuổi nhé.</p>
@@ -875,6 +897,7 @@ h3 .stars,h2 .stars{font-family:var(--f-body)}
 <p class="ref-note">Nội dung trong ứng dụng này chỉ mang tính chất tham khảo</p>
 <header class="top">
  <a class="brand" href="#trang-chu" aria-label="Huyền Cơ – trang chủ"><div class="seal" aria-hidden="true">玄</div><div><h1>Huyền Cơ</h1><p>Tử Vi · Chiêm Tinh</p></div></a>
+ <div class="lang-sw" id="langSw"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Đổi ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b id="langCode">VI</b><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="lang-menu" id="langMenu" role="menu" hidden></div></div>
  <nav class="tabs" aria-label="Trang">
   <a href="#tu-vi" data-page="tu-vi">Tử Vi</a><a href="#chiem-tinh" data-page="chiem-tinh">Chiêm Tinh</a>
  </nav>
@@ -974,6 +997,7 @@ h3 .stars,h2 .stars{font-family:var(--f-body)}
  <div class="pt-head"><div class="eyebrow">Pythagoras · Con số định mệnh</div><h2>Thần Số Học</h2><p class="muted">Giải mã họ tên và ngày sinh thành các con số chủ đạo: số đường đời, vận mệnh, linh hồn, nhân cách cùng chu kỳ năm cá nhân.</p></div>
  <form class="panel form" id="nsForm" autocomplete="off">
   <label class="wide">Họ và tên khai sinh (đầy đủ)<input id="nsName" required></label>
+  <p class="note wide ns-latin" hidden>Thần số học tính theo chữ cái Latinh: hãy nhập họ tên bằng chữ Latinh (phiên âm), ví dụ Nguyen Van An.</p>
   <label>Ngày sinh (dương lịch)<input type="date" id="nsDate" required min="1900-01-01" max="2100-12-31"></label>
   <button class="btn" type="submit">Giải mã</button>
  </form>
@@ -1040,6 +1064,9 @@ h3 .stars,h2 .stars{font-family:var(--f-body)}
 <p class="footer">Nội dung luận giải dựa trên nguyên lý Tử vi Đẩu Số, Thần số học Pythagoras và ý nghĩa truyền thống của Tarot, mang tính tham khảo và chiêm nghiệm. Các quyết định quan trọng về sức khỏe, tài chính và hôn nhân nên dựa trên thực tế của chính bạn. <a href="#rieng-tu" class="pv-link">Chính sách quyền riêng tư</a></p>
 </div>
 <script>
+/*i18n-off*/const HC_LANG='vi',HC_LANGS=[['vi','Tiếng Việt','index.html','Tiếp tục','VI'],['en','English','en.html','Continue','EN'],['zh','繁體中文','zh.html','繼續','中']];/*i18n-on*/
+(function(){try{const w=localStorage.getItem('hc_lang'),L=HC_LANGS.find(x=>x[0]===w);if(L&&w!==HC_LANG){sessionStorage.setItem('hc_sw','1');location.replace(L[2]+location.hash);}}catch(e){}})();
+function hcSetLang(l){const L=HC_LANGS.find(x=>x[0]===l);if(!L)return;try{localStorage.setItem('hc_lang',l);}catch(e){}if(l!==HC_LANG){try{sessionStorage.setItem('hc_sw','1');}catch(e){}location.replace(L[2]+location.hash);return true;}return false;}
 // ===== ENGINE: âm lịch, can chi, an sao tử vi =====
 const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
 const CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1373,7 +1400,7 @@ wands:[['Cảm hứng mới, khởi đầu dự án đầy nhiệt huyết.','Tr
 cups:[['Tình cảm mới, cảm xúc dạt dào.','Kìm nén cảm xúc, cảm thấy trống rỗng.'],['Kết nối đôi lứa, hợp tác ăn ý.','Mất cân bằng, rạn nứt.'],['Bạn bè, ăn mừng, niềm vui chung.','Tiệc tùng quá đà, người thứ ba.'],['Chán nản, bỏ lỡ cơ hội trước mắt.','Thức tỉnh, sẵn sàng đón nhận.'],['Mất mát, hối tiếc.','Chấp nhận và bước tiếp.'],['Kỷ niệm, người cũ, sự hồn nhiên.','Mắc kẹt trong quá khứ.'],['Nhiều lựa chọn, dễ ảo tưởng.','Sáng tỏ, đưa ra quyết định.'],['Rời bỏ để tìm ý nghĩa sâu hơn.','Do dự, sợ ra đi.'],['Mãn nguyện, ước muốn thành hiện thực.','Tự mãn, hưởng thụ quá mức.'],['Hạnh phúc gia đình viên mãn.','Bất hòa trong gia đình.'],['Tin vui tình cảm, ý tưởng sáng tạo.','Cảm xúc non nớt.'],['Lãng mạn, một lời mời.','Hứa suông, thất thường.'],['Thấu cảm, dịu dàng.','Phụ thuộc cảm xúc.'],['Bao dung, cảm xúc cân bằng.','Lạnh lùng, thao túng.']],
 swords:[['Sự thật, đột phá trong suy nghĩ.','Nhầm lẫn, lời nói gây tổn thương.'],['Bế tắc, khó lựa chọn.','Quá tải thông tin, buộc phải quyết.'],['Đau lòng, chia ly.','Hồi phục, tha thứ.'],['Nghỉ ngơi, hồi sức.','Kiệt sức, bất an.'],['Thắng mà mất, xung đột.','Hòa giải.'],['Chuyển tiếp, rời xa sóng gió.','Chưa buông được quá khứ.'],['Mưu mẹo, thiếu minh bạch.','Bị lộ, thú nhận.'],['Tự giới hạn, cảm giác mắc kẹt.','Tự giải thoát.'],['Lo âu, mất ngủ.','Lo lắng vơi dần.'],['Kết thúc đau đớn, chạm đáy.','Hồi sinh sau đổ vỡ.'],['Tò mò, quan sát tinh tường.','Đàm tiếu, nói quá lời.'],['Quyết liệt, nhanh chóng.','Hấp tấp, gay gắt.'],['Sắc sảo, độc lập.','Lạnh lùng, cay nghiệt.'],['Lý trí, công bằng.','Áp đặt, lạm quyền.']],
 coins:[['Cơ hội tài chính mới.','Lỡ cơ hội, chi tiêu kém.'],['Cân bằng, xoay xở nhiều việc.','Quá tải tài chính.'],['Hợp tác, tay nghề được công nhận.','Thiếu phối hợp.'],['Giữ của, an toàn tài chính.','Keo kiệt hoặc chi tiêu phung phí.'],['Khó khăn, thiếu thốn.','Hồi phục dần.'],['Cho và nhận, hào phóng.','Nợ nần, thiếu sòng phẳng.'],['Kiên nhẫn chờ thu hoạch.','Nóng ruột, đầu tư kém hiệu quả.'],['Chăm chỉ, rèn nghề.','Cầu toàn, nhàm chán.'],['Độc lập tài chính, sung túc.','Phụ thuộc, lãng phí.'],['Giàu có bền vững, gia sản.','Tranh chấp tài sản.'],['Học hỏi, cơ hội mới.','Thiếu tập trung.'],['Đáng tin, chậm mà chắc.','Trì trệ.'],['Chu đáo, thực tế, sung túc.','Lo vật chất quá mức.'],['Thịnh vượng, doanh nhân vững vàng.','Tham lam, cứng nhắc.']]};
-function buildDeck(){const d=[];MAJORS.forEach((m,i)=>d.push({id:'M'+i,major:true,n:i,name:m[0],en:m[1],emb:m[2],up:m[3],rev:m[4]}));
+function buildDeck(){const d=[];MAJORS.forEach((m,i)=>d.push({id:'M'+i,major:true,n:i,name:m[0],en:m[1]!==m[0]?m[1]:'',emb:m[2],up:m[3],rev:m[4]}));
  SUITS.forEach(([k,vn,el,dom])=>RANKS.forEach((r,i)=>d.push({id:k+i,major:false,suit:k,suitVn:vn,el,dom,rank:i,name:`${r} ${vn}`,up:MINOR_M[k][i][0],rev:MINOR_M[k][i][1]})));return d;}
 const SPREADS={1:['Thông điệp cho bạn'],3:['Quá khứ','Hiện tại','Tương lai gần'],5:['Hiện tại','Thử thách','Gốc rễ','Lời khuyên','Kết quả gần']};
 const POS_TXT={'Thông điệp cho bạn':'Năng lượng bao trùm giai đoạn này','Quá khứ':'Điều đã định hình tình huống hiện tại','Hiện tại':'Những gì đang diễn ra','Tương lai gần':'Xu hướng trong vài tuần tới nếu bạn giữ hướng đi hiện tại','Thử thách':'Trở ngại cần vượt qua','Gốc rễ':'Nguyên nhân sâu xa','Lời khuyên':'Hướng hành động nên chọn','Kết quả gần':'Kết quả có khả năng xảy ra'};
@@ -1809,7 +1836,7 @@ function renderChart(){
 // ===== Vẽ lá số ra ảnh =====
 async function tvDrawCanvas(C){
  const W=1200,H=1660,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const FD='"Cormorant Garamond","Iowan Old Style",Georgia,serif',FB='"Be Vietnam Pro",Arial,sans-serif';
+ const FD='"Cormorant Garamond","Iowan Old Style",Georgia,"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif',FB='"Be Vietnam Pro",Arial,"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif';
  try{await Promise.all(['700 40px "Cormorant Garamond"','600 20px "Be Vietnam Pro"','400 20px "Be Vietnam Pro"','700 20px "Be Vietnam Pro"'].map(f=>document.fonts.load(f)));}catch(e){}
  const K={bg:'#f5eddc',paper:'#fbf6ea',ink:'#2a1d16',red:'#9e2a1f',gold:'#a8822e',line:'#d3c094',muted:'#7a6a58',good:'#2e6b55',bad:'#b0281c',Kim:'#5f6469',Mộc:'#3a7535',Thủy:'#24548a',Hỏa:'#b1342a',Thổ:'#8f5e12'};
  const g=x.createRadialGradient(W/2,H*.4,100,W/2,H*.4,W);g.addColorStop(0,'#fbf4e4');g.addColorStop(1,'#efe3c9');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -1868,7 +1895,7 @@ function tvImgModal(){let m=document.getElementById('imgm');if(m)return m;m=docu
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.documentElement.classList.remove('dk-on');}});
  return m;}
 async function tvImage(){if(!CH)return;const m=tvImgModal();$('#imgmMsg').textContent='Đang vẽ lá số…';$('#imgmImg').removeAttribute('src');m.hidden=false;document.documentElement.classList.add('dk-on');
- try{const cv=await tvDrawCanvas(CH),url=cv.toDataURL('image/png'),nm='la-so-'+stripVN(CH.inp.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.png';
+ try{const cv=await tvDrawCanvas(CH),url=cv.toDataURL('image/png'),nm='la-so-'+(stripVN(CH.inp.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'huyenco')+'.png';
   m.dataset.url=url;m.dataset.name=nm;$('#imgmImg').src=url;const A=window.Android;
   m.querySelector('[data-im="share"]').hidden=!((A&&typeof A.saveImage==='function')||navigator.canShare);
   $('#imgmMsg').textContent=(A&&typeof A.saveImage==='function')?'':'Bấm "Lưu vào máy", hoặc nhấn giữ vào ảnh để lưu.';}
@@ -2029,7 +2056,7 @@ function renderNS(){
  <label class="ns-ysel">Chọn năm<select id="nsYear">${[...Array(41)].map((_,k)=>{const Y=CUR_Y-15+k;return `<option value="${Y}" ${Y===Y0?'selected':''}>${Y}${Y===CUR_Y?' (năm nay)':''}</option>`;}).join('')}</select></label></div>
  <p>${PY_TXT[py][1]}</p>${yAge>0?`<p class="muted">Năm ${Y0} bạn ${yAge} tuổi.${Y0===CUR_Y?'':` Đây là ${Y0<CUR_Y?'năm đã qua, dùng để chiêm nghiệm lại':'năm sắp tới, hãy chuẩn bị từ bây giờ'}.`}</p>`:''}
  <div class="strip" style="--n:9">`;
- for(let Y=Y0-4;Y<=Y0+4;Y++){const p=R.py(Y);h+=`<button type="button" class="s${Y===Y0?' on':''}" data-ny="${Y}" aria-label="Xem năm ${Y}"><div class="bar"><i style="height:${p*11}%;background:${Y===Y0?'var(--seal)':Y===CUR_Y?'var(--accent2,var(--gold))':'var(--gold)'}"></i></div><b>${Y}</b><span class="muted">${p} · ${PY_TXT[p][0].split(' ')[0]}</span></button>`;}
+ for(let Y=Y0-4;Y<=Y0+4;Y++){const p=R.py(Y);h+=`<button type="button" class="s${Y===Y0?' on':''}" data-ny="${Y}" aria-label="Xem năm ${Y}"><div class="bar"><i style="height:${p*11}%;background:${Y===Y0?'var(--seal)':Y===CUR_Y?'var(--accent2,var(--gold))':'var(--gold)'}"></i></div><b>${Y}</b><span class="muted">${p} · ${PY_TXT[p][0].split(' & ')[0]}</span></button>`;}
  h+=`</div><p class="note">Chạm vào một năm trên biểu đồ (hoặc chọn trong danh sách) để xem ý nghĩa từng tháng của năm đó. Chu kỳ 9 năm đi từ 1 (gieo hạt) đến 9 (kết thúc).</p></div>`;
  h+=`<div class="card"><div class="eyebrow">Tháng cá nhân năm ${Y0}</div><h3>Ý nghĩa từng tháng năm ${Y0}</h3><div class="tscroll"><table class="tbl"><thead><tr><th>Tháng</th><th>Số</th><th>Chủ đề</th><th>Lời khuyên</th></tr></thead><tbody>`;
  for(let M=1;M<=12;M++){const pm=reduce1(py+M);h+=`<tr class="${Y0===CUR_Y&&M===CUR_M?'now':''}"><td>${M}/${Y0}</td><td><b>${pm}</b></td><td>${PY_TXT[pm][0]}</td><td>${PM_TXT[pm]}</td></tr>`;}
@@ -2053,7 +2080,7 @@ function tshB(bs){let h='',i=0;
   h+=b[0]==='p'?`<p>${b[1]}</p>`:b[0]==='h'?`<h4 class="tsh-h">${b[1]}</h4>`:b[0]==='ul'?`<ul class="tsh-ul">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:b[0]==='meta'?`<p class="tsh-meta">${b[1]}</p>`
    :b[0]==='table'?`<div class="tscroll"><table class="tbl tsh-tbl">${b[1].map((r,j)=>`<tr>${r.map(c=>j?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`:'';i++;}
  return h;}
-function tshKarmic(n){const it=TSH.intro.items.find(x=>/Nợ nghiệp/.test(x.h));const b=it&&it.b.find(x=>x[0]==='kv'&&x[1].startsWith('Nợ nghiệp '+n));return b?b[2]:'';}
+function tshKarmic(n){const has=(y,k)=>y[0]==='kv'&&new RegExp('(^|\\D)'+k+'(\\D|$)').test(y[1]);const it=TSH.intro.items.find(x=>x.b&&[13,14,16,19].every(k=>x.b.some(y=>has(y,k))));const b=it&&it.b.find(y=>has(y,n));return b?b[2]:'';}
 const TSH_NAME={lp:'Đường đời',expr:'Vận mệnh',soul:'Linh hồn',bday:'Ngày sinh'};
 function tshDetail(sel,R,disp){const k=sel[0],n=sel[2],K=TSH[k],E=tshEntry(k,n),base=reduce1(n),M=[11,22,33].includes(n)&&K.n[base];
  const kd=(R.karmic[k]||[]);
@@ -2127,7 +2154,7 @@ function cardSVG(c){let body='';
  else if(c.rank===0)body=suitIcon(c.suit,60,96,2.6)+`<text x="60" y="30" text-anchor="middle" class="tc-txt" font-size="15">ÁT</text>`;
  else if(c.rank<10){const n=c.rank+1,cols=n<=3?1:n<=8?2:3,rows=Math.ceil(n/cols);for(let i=0;i<n;i++){const r=Math.floor(i/cols),k=i%cols,inRow=Math.min(cols,n-r*cols);const x=60+(k-(inRow-1)/2)*30,yy=96+(r-(rows-1)/2)*Math.min(30,120/rows);body+=suitIcon(c.suit,x,yy,1.05);}body+=`<text x="60" y="30" text-anchor="middle" class="tc-txt" font-size="15">${n}</text>`;}
  else{body=suitIcon(c.suit,60,92,2.3)+`<text x="60" y="30" text-anchor="middle" class="tc-txt" font-size="13">${['TIỂU ĐỒNG','HIỆP SĨ','HOÀNG HẬU','VUA'][c.rank-10]}</text>`+(c.rank===13||c.rank===12?`<path class="tc-gold" d="M46,58l3,-9l5,6l6,-9l6,9l5,-6l3,9z"/>`:'');}
- return `<svg viewBox="0 0 120 200" role="img" aria-label="${esc(c.name)}"><rect x="5" y="5" width="110" height="190" rx="6" class="tc-frame"/><rect x="10" y="10" width="100" height="180" rx="3" class="tc-frame" style="stroke-width:.6"/>${body}<text x="60" y="172" text-anchor="middle" class="tc-txt" font-size="${c.name.length>14?10:12}">${esc(c.name.toUpperCase())}</text>${c.en?`<text x="60" y="184" text-anchor="middle" class="tc-sub">${esc(c.en.toUpperCase())}</text>`:`<text x="60" y="184" text-anchor="middle" class="tc-sub">${esc(c.el.toUpperCase())}</text>`}</svg>`;}
+ return `<svg viewBox="0 0 120 200" role="img" aria-label="${esc(c.name)}"><rect x="5" y="5" width="110" height="190" rx="6" class="tc-frame"/><rect x="10" y="10" width="100" height="180" rx="3" class="tc-frame" style="stroke-width:.6"/>${body}<text x="60" y="172" text-anchor="middle" class="tc-txt" font-size="${c.name.length>14?10:12}">${esc(c.name.toUpperCase())}</text>${c.en?`<text x="60" y="184" text-anchor="middle" class="tc-sub">${esc(c.en.toUpperCase())}</text>`:`<text x="60" y="184" text-anchor="middle" class="tc-sub">${esc((c.el||'').toUpperCase())}</text>`}</svg>`;}
 function shuffle(){const a=DECK.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 // ===== Diễn giải chi tiết Tarot (phần 1: 22 lá Ẩn chính) =====
 // kw: từ khóa; say: lá bài nói gì (xuôi); rev: khi ngược; love/work/money: theo chủ đề; adv/advR: lời khuyên cụ thể (xuôi/ngược); t: khuynh hướng (1 thuận, 0 trung tính, -1 thử thách)
@@ -2363,11 +2390,18 @@ addEventListener('resize',()=>{if(on){setup();if(reduce)draw(0);}});})();
 // ===== Màn mở đầu & cổng tuổi =====
 (function(){const g=document.getElementById('gate');if(!g)return;document.body.classList.add('locked');
  const red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- let saved=null;try{saved=localStorage.getItem('hc_age');}catch(e){}
+ let saved=null,lang=null,sw=null;try{saved=localStorage.getItem('hc_age');lang=localStorage.getItem('hc_lang');sw=sessionStorage.getItem('hc_sw');sessionStorage.removeItem('hc_sw');}catch(e){}
  const enter=()=>{g.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>g.remove(),650);};
- setTimeout(()=>{if(saved==='yes'){enter();return;}document.getElementById('gIntro').hidden=true;
+ const age=()=>{if(saved==='yes'){enter();return;}document.getElementById('gIntro').hidden=true;document.getElementById('gLang').hidden=true;
   if(saved==='no'){document.getElementById('gBye').hidden=false;document.getElementById('gExit').focus();return;}
-  document.getElementById('gAge').hidden=false;document.getElementById('gYes').focus();},red?600:2600);
+  document.getElementById('gAge').hidden=false;document.getElementById('gYes').focus();};
+ const gl=document.getElementById('gLang'),go=document.getElementById('gLangGo');let pick=HC_LANG;
+ const mark=()=>{gl.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===pick));go.textContent=HC_LANGS.find(x=>x[0]===pick)[3];};
+ gl.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){pick=b.dataset.lang;mark();}});
+ go.onclick=()=>{if(!hcSetLang(pick))age();};
+ const after=()=>{if(lang){age();return;}document.getElementById('gIntro').hidden=true;gl.hidden=false;mark();const c=gl.querySelector('[aria-checked="true"]');c&&c.focus();};
+ if(sw&&saved==='yes'&&lang){g.remove();document.body.classList.remove('locked');return;}
+ setTimeout(after,sw?0:red?600:2600);
  document.getElementById('gYes').onclick=()=>{try{localStorage.setItem('hc_age','yes');}catch(e){}enter();};
  document.getElementById('gNo').onclick=()=>{try{localStorage.setItem('hc_age','no');}catch(e){}document.getElementById('gAge').hidden=true;document.getElementById('gBye').hidden=false;document.getElementById('gExit').focus();};
  document.getElementById('gExit').onclick=()=>{try{if(window.Android&&Android.exitApp){Android.exitApp();return;}}catch(e){}try{window.close();}catch(e){}document.getElementById('gExitNote').hidden=false;};
@@ -2560,7 +2594,7 @@ function zWheel(ch){const base=ch.asc!=null?ch.asc:0,R=160,pt=(lon,r)=>{const t=
 
 function zHero(ch,who){const i=ch.sun,S=ZS[i],[lv,cl,lt]=zLevel(ch);
  return `<div class="card zhero"><div class="zbig zel${zEl(i)}">${ZG[i]}</div><div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
- <div class="eyebrow">${who?esc(who)+' · ':''}Cung Mặt Trời</div><h2>${S.n} <span class="muted" style="font-size:1.1rem">${S.en} · ${S.dt}</span></h2>
+ <div class="eyebrow">${who?esc(who)+' · ':''}Cung Mặt Trời</div><h2>${S.n} <span class="muted" style="font-size:1.1rem">${S.en!==S.n?S.en+' · ':''}${S.dt}</span></h2>
  <p class="zkw">${S.kw}</p><dl class="kv"><dt>Nguyên tố</dt><dd>${ZEL_N[zEl(i)]} · ${ZMOD[zMo(i)]}</dd><dt>Hành tinh chủ quản</dt><dd>${S.ru}</dd>
  <dt>Độ chính xác</dt><dd><span class="pill ${cl}">${lv}</span> ${lt}</dd></dl>
  ${ch.cusp?`<p class="note">Bạn sinh vào ngày giao giữa ${ZS[ch.cusp[0]].n} và ${ZS[ch.cusp[1]].n}. Hãy nhập năm sinh (và giờ sinh) để xác định chính xác cung Mặt Trời.</p>`:''}</div></div>`;}
@@ -3426,6 +3460,14 @@ function initPF(){
  window.addEventListener('hashchange',pfOnRoute);pfOnRoute();}
 
 (function(){let q=0;const fix=()=>{q=0;document.querySelectorAll('.subtabs').forEach(sc=>{if(sc.dataset.cx||!sc.offsetParent)return;sc.dataset.cx=1;const b=sc.querySelector('[aria-selected="true"]');if(b&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,b.offsetLeft-(sc.clientWidth-b.offsetWidth)/2);});};new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();
+(function(){const btn=$('#langBtn'),menu=$('#langMenu');if(!btn)return;const cur=HC_LANGS.find(x=>x[0]===HC_LANG);$('#langCode').textContent=cur[4];
+ menu.innerHTML=HC_LANGS.map(x=>`<button type="button" role="menuitemradio" aria-checked="${x[0]===HC_LANG}" data-lang="${x[0]}" lang="${x[0]==='zh'?'zh-Hant':x[0]}">${x[1]}</button>`).join('');
+ const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');};
+ btn.addEventListener('click',e=>{e.stopPropagation();const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){const c=menu.querySelector('[aria-checked="true"]');c&&c.focus();}});
+ menu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;close();if(b.dataset.lang!==HC_LANG)hcSetLang(b.dataset.lang);});
+ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#langSw'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus();}});})();
+if(HC_LANG!=='vi'){const h=document.querySelector('.ns-latin');if(h)h.hidden=false;}
 route();initTV();initNS();initTarot();initZD();initLH();initLV();initDatePickers();initPF();
 
 </script>
