@@ -875,12 +875,14 @@ nav.tabs{margin-left:auto}
 .agebox .lang-opts button[aria-checked="true"]{border-color:#d8b466;background:rgba(216,180,102,.15);color:#f5e2b0}
 .agebox .lang-opts button[aria-checked="true"]::after{content:'✓';font-weight:700}
 .lang-box h2{font-size:1.45rem;line-height:1.3}
+.lang-box .lang-sub{margin:-4px 0 12px;color:rgba(239,228,207,.7);font-size:.98rem;letter-spacing:.04em}
+.lang-opts button{padding:12px 16px}
 .lang-box .ic{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.5rem}
 .ns-latin{margin:-2px 0 0}
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Welcome">
  <div id="gIntro"><div class="brandmark" aria-label="PHITANG"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.12s">H</span><span style="animation-delay:0.24s">I</span><span style="animation-delay:0.36s">T</span><span style="animation-delay:0.48s">A</span><span style="animation-delay:0.60s">N</span><span style="animation-delay:0.72s">G</span></div><div class="brandline"></div><div class="brandsub">Huyền Cơ · Zi Wei · Astrology</div></div>
- <!--i18n-off--><div class="agebox lang-box" id="gLang" hidden><div class="ic" aria-hidden="true">文</div><h2>Ngôn ngữ · Language · 語言</h2><div class="lang-opts" role="radiogroup" aria-label="Ngôn ngữ · Language · 語言"><button type="button" role="radio" data-lang="vi" aria-checked="false">Tiếng Việt</button><button type="button" role="radio" data-lang="en" aria-checked="false">English</button><button type="button" role="radio" data-lang="zh" aria-checked="false">繁體中文</button></div><div class="acts"><button type="button" class="yes" id="gLangGo">Tiếp tục</button></div></div><!--i18n-on-->
+ <!--i18n-off--><div class="agebox lang-box" id="gLang" hidden><div class="ic" aria-hidden="true">文</div><h2>Ngôn ngữ · Language</h2><p class="lang-sub">語言 · 언어 · 言語</p><div class="lang-opts" role="radiogroup" aria-label="Ngôn ngữ · Language"><button type="button" role="radio" data-lang="vi" aria-checked="false">Tiếng Việt</button><button type="button" role="radio" data-lang="en" aria-checked="false">English</button><button type="button" role="radio" data-lang="zh" aria-checked="false" lang="zh-Hant">繁體中文</button><button type="button" role="radio" data-lang="ko" aria-checked="false" lang="ko">한국어</button><button type="button" role="radio" data-lang="ja" aria-checked="false" lang="ja">日本語</button></div><div class="acts"><button type="button" class="yes" id="gLangGo">Tiếp tục</button></div></div><!--i18n-on-->
  <div class="agebox" id="gAge" hidden><div class="ic">16+</div><h2>Age confirmation</h2><p>This app contains reflective content about destiny, love and marriage, intended for people aged 16 and over. Do you confirm that you are at least 16 years old?</p>
   <div class="acts"><button type="button" class="yes" id="gYes">I am 16 or older</button><button type="button" class="no" id="gNo">I am under 16</button></div></div>
  <div class="agebox" id="gBye" hidden><div class="ic">♡</div><h2>Thank you</h2><p>Thank you for downloading Huyền Cơ. The app is intended for people aged 16 and over. We look forward to seeing you when you are old enough.</p>
@@ -1064,7 +1066,7 @@ nav.tabs{margin-left:auto}
 <p class="footer">Readings are based on the principles of Zi Wei Dou Shu, Pythagorean numerology and the traditional meanings of Tarot, and are meant for reference and reflection. Important decisions about health, money and marriage should rest on your own real circumstances. <a href="#rieng-tu" class="pv-link">Privacy policy</a></p>
 </div>
 <script>
-/*i18n-off*/const HC_LANG='en',HC_LANGS=[['vi','Tiếng Việt','index.html','Tiếp tục','VI'],['en','English','en.html','Continue','EN'],['zh','繁體中文','zh.html','繼續','中']];/*i18n-on*/
+/*i18n-off*/const HC_LANG='en',HC_LANGS=[['vi','Tiếng Việt','index.html','Tiếp tục','VI'],['en','English','en.html','Continue','EN'],['zh','繁體中文','zh.html','繼續','中'],['ko','한국어','ko.html','계속','KO'],['ja','日本語','ja.html','続ける','JA']];/*i18n-on*/
 (function(){try{const w=localStorage.getItem('hc_lang'),L=HC_LANGS.find(x=>x[0]===w);if(L&&w!==HC_LANG){sessionStorage.setItem('hc_sw','1');location.replace(L[2]+location.hash);}}catch(e){}})();
 function hcSetLang(l){const L=HC_LANGS.find(x=>x[0]===l);if(!L)return;try{localStorage.setItem('hc_lang',l);}catch(e){}if(l!==HC_LANG){try{sessionStorage.setItem('hc_sw','1');}catch(e){}location.replace(L[2]+location.hash);return true;}return false;}
 // ===== ENGINE: âm lịch, can chi, an sao tử vi =====

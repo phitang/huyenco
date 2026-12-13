@@ -1,6 +1,8 @@
 # Huyền Cơ
 
-Ứng dụng xem Tử Vi và Chiêm Tinh bằng tiếng Việt, chạy hoàn toàn trên máy, không quảng cáo, không thu thập dữ liệu.
+Ứng dụng xem Tử Vi và Chiêm Tinh, chạy hoàn toàn trên máy, không quảng cáo, không thu thập dữ liệu.
+
+**Ngôn ngữ:** Tiếng Việt · English · 繁體中文 · 한국어 · 日本語 (chọn khi mở app lần đầu, đổi lại bằng nút ngôn ngữ cạnh logo).
 
 **Tử Vi**
 - **Tử Vi Đẩu Số**: lập lá số 12 cung (chính tinh, phụ tinh, Tứ hóa, Tuần – Triệt), tổng quan cuộc đời, vận hạn từng năm, nghề nghiệp, hợp tuổi hôn nhân và cách hóa giải.
@@ -14,7 +16,7 @@
 
 ## Dùng ngay
 - **Trên web / iPhone / iPad**: mở https://phitang.github.io/huyenco/ bằng Safari → nút **Chia sẻ** → **Thêm vào MH chính**.
-- **Trên Android**: tải file [HuyenCo.apk](https://phitang.github.io/huyenco/download/HuyenCo.apk) (phiên bản 3.7), mở file và cho phép cài ứng dụng từ nguồn này.
+- **Trên Android**: tải file [HuyenCo.apk](https://phitang.github.io/huyenco/download/HuyenCo.apk) (phiên bản 3.8), mở file và cho phép cài ứng dụng từ nguồn này.
 
 [Chính sách quyền riêng tư](https://phitang.github.io/huyenco/privacy.html)
 

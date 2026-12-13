@@ -875,12 +875,14 @@ nav.tabs{margin-left:auto}
 .agebox .lang-opts button[aria-checked="true"]{border-color:#d8b466;background:rgba(216,180,102,.15);color:#f5e2b0}
 .agebox .lang-opts button[aria-checked="true"]::after{content:'✓';font-weight:700}
 .lang-box h2{font-size:1.45rem;line-height:1.3}
+.lang-box .lang-sub{margin:-4px 0 12px;color:rgba(239,228,207,.7);font-size:.98rem;letter-spacing:.04em}
+.lang-opts button{padding:12px 16px}
 .lang-box .ic{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.5rem}
 .ns-latin{margin:-2px 0 0}
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="開始">
  <div id="gIntro"><div class="brandmark" aria-label="PHITANG"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.12s">H</span><span style="animation-delay:0.24s">I</span><span style="animation-delay:0.36s">T</span><span style="animation-delay:0.48s">A</span><span style="animation-delay:0.60s">N</span><span style="animation-delay:0.72s">G</span></div><div class="brandline"></div><div class="brandsub">玄機 · 紫微 · 占星</div></div>
- <!--i18n-off--><div class="agebox lang-box" id="gLang" hidden><div class="ic" aria-hidden="true">文</div><h2>Ngôn ngữ · Language · 語言</h2><div class="lang-opts" role="radiogroup" aria-label="Ngôn ngữ · Language · 語言"><button type="button" role="radio" data-lang="vi" aria-checked="false">Tiếng Việt</button><button type="button" role="radio" data-lang="en" aria-checked="false">English</button><button type="button" role="radio" data-lang="zh" aria-checked="false">繁體中文</button></div><div class="acts"><button type="button" class="yes" id="gLangGo">Tiếp tục</button></div></div><!--i18n-on-->
+ <!--i18n-off--><div class="agebox lang-box" id="gLang" hidden><div class="ic" aria-hidden="true">文</div><h2>Ngôn ngữ · Language</h2><p class="lang-sub">語言 · 언어 · 言語</p><div class="lang-opts" role="radiogroup" aria-label="Ngôn ngữ · Language"><button type="button" role="radio" data-lang="vi" aria-checked="false">Tiếng Việt</button><button type="button" role="radio" data-lang="en" aria-checked="false">English</button><button type="button" role="radio" data-lang="zh" aria-checked="false" lang="zh-Hant">繁體中文</button><button type="button" role="radio" data-lang="ko" aria-checked="false" lang="ko">한국어</button><button type="button" role="radio" data-lang="ja" aria-checked="false" lang="ja">日本語</button></div><div class="acts"><button type="button" class="yes" id="gLangGo">Tiếp tục</button></div></div><!--i18n-on-->
  <div class="agebox" id="gAge" hidden><div class="ic">16+</div><h2>年齡確認</h2><p>本應用包含命運、感情與婚姻方面的參考內容，適合16歲以上人士使用。您確認自己已年滿16歲嗎？</p>
   <div class="acts"><button type="button" class="yes" id="gYes">我已年滿16歲</button><button type="button" class="no" id="gNo">我未滿16歲</button></div></div>
  <div class="agebox" id="gBye" hidden><div class="ic">♡</div><h2>謝謝您</h2><p>感謝您下載玄機。本應用適合16歲以上人士使用，期待您年滿16歲時再見。</p>
@@ -1064,7 +1066,7 @@ nav.tabs{margin-left:auto}
 <p class="footer">解析內容依據紫微斗數、畢達哥拉斯生命靈數與塔羅的傳統意義，僅供參考與省思。關於健康、財務與婚姻的重要決定，應以您自身的實際情況為準。 <a href="#rieng-tu" class="pv-link">隱私權政策</a></p>
 </div>
 <script>
-/*i18n-off*/const HC_LANG='zh',HC_LANGS=[['vi','Tiếng Việt','index.html','Tiếp tục','VI'],['en','English','en.html','Continue','EN'],['zh','繁體中文','zh.html','繼續','中']];/*i18n-on*/
+/*i18n-off*/const HC_LANG='zh',HC_LANGS=[['vi','Tiếng Việt','index.html','Tiếp tục','VI'],['en','English','en.html','Continue','EN'],['zh','繁體中文','zh.html','繼續','中'],['ko','한국어','ko.html','계속','KO'],['ja','日本語','ja.html','続ける','JA']];/*i18n-on*/
 (function(){try{const w=localStorage.getItem('hc_lang'),L=HC_LANGS.find(x=>x[0]===w);if(L&&w!==HC_LANG){sessionStorage.setItem('hc_sw','1');location.replace(L[2]+location.hash);}}catch(e){}})();
 function hcSetLang(l){const L=HC_LANGS.find(x=>x[0]===l);if(!L)return;try{localStorage.setItem('hc_lang',l);}catch(e){}if(l!==HC_LANG){try{sessionStorage.setItem('hc_sw','1');}catch(e){}location.replace(L[2]+location.hash);return true;}return false;}
 // ===== ENGINE: âm lịch, can chi, an sao tử vi =====
@@ -1413,7 +1415,7 @@ const NOW=new Date();const CUR_Y=NOW.getFullYear(),CUR_M=NOW.getMonth()+1;
 const store={get(k){try{return JSON.parse(localStorage.getItem('hc_'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('hc_'+k,JSON.stringify(v));}catch(e){}}};
 const parseDate=v=>{const [y,m,d]=v.split('-').map(Number);return{d,m,y};};
 const fmt=(d,m,y)=>`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`;
-const ccName=(c,z)=>`${CAN[c]} ${CHI[z]}`;
+const ccName=(c,z)=>`${CAN[c]}${CHI[z]}`;
 const starsStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const scoreLabel=s=>s>=4?['很好','good']:s>=1.5?['好','good']:s>=-1?['普通','mid']:s>=-3.5?['需注意','bad']:['多阻礙','bad'];
 const HOA_CLS={'化祿':'L','化權':'Q','化科':'K','化忌':'Ky'};
@@ -1583,7 +1585,7 @@ function cellDetail(c){
  const saves=SAVIOR.filter(n=>allNames.includes(n));
  const isBad=sc<-1||bads.length>=2;
  const qual=s=>{const w=(STAR_W[s.name]||0)+(s.bright==='亮'?1:s.bright==='陷'?-2:0)+s.hoa.reduce((a,x)=>a+(STAR_W[x]||0)*.5,0);return w>=2?'good':w<=-1?'bad':'mid';};
- let h=`<div class="card cd" style="margin-top:14px"><h3>${c.cung}宮 <span class="muted" style="font-size:.95rem">${CAN[c.can]} ${CHI[c.chi]}</span><span class="pill ${cl}">${lb}</span></h3>
+ let h=`<div class="card cd" style="margin-top:14px"><h3>${c.cung}宮 <span class="muted" style="font-size:.95rem">${CAN[c.can]}${CHI[c.chi]}</span><span class="pill ${cl}">${lb}</span></h3>
  <p>${c.cung}宮談的是<b>${CUNG_TXT[c.cung]}</b>。${sc>=1.5?`此宮佳：${G.g}。`:sc>=-1?`此宮中等：有順利之處（${G.g.split(/[,，、]/)[0]}），但也需注意（${G.b.split(/[,，、]/)[0]}）。`:`此宮煞星多：${G.b}。這是您需要主動用心經營的領域。`}</p>
  <details class="cd-what"><summary>${c.cung}宮說明了什麼？</summary>${D.i.map(x=>`<p>${x}</p>`).join('')}<p><b>看法：</b>${D.x}</p></details>
  <div class="cd-sec"><h4>主星</h4>`;
@@ -1599,13 +1601,13 @@ function cellDetail(c){
  const hoas=[...c.major,...c.minor].flatMap(s=>s.hoa.map(x=>[x,s.name]));
  if(hoas.length)h+=`<div class="cd-hoa"><b>${c.cung}宮的四化：</b><ul class="clean">${hoas.map(([x,n])=>`<li><span class="hoa ${HOA_CLS[x]}">${HOA_SHORT[x]}</span> <b>${x}</b> (theo ${n}): ${HOA_CUNG[x][c.cung]}</li>`).join('')}</ul></div>`;
  h+=`</div>`;
- const grp=t=>c.minor.filter(s=>MINOR_INFO[s.name][0]===t);const li=s=>`<b>${s.name}</b>: ${MINOR_TXT[s.name]}${s.hoa.length?'; '+s.hoa.map(x=>HOA_TXT[x]).join('; '):''}`;
+ const grp=t=>c.minor.filter(s=>MINOR_INFO[s.name][0]===t);const li=s=>`<b>${s.name}</b>：${MINOR_TXT[s.name]}${s.hoa.length?'; '+s.hoa.map(x=>HOA_TXT[x]).join('; '):''}`;
  h+=`<div class="cd-sec"><h4>輔星</h4>`;
  [['good','吉星','good'],['neutral','中性星','mid'],['bad','煞星、凶星','bad']].forEach(([t,lbl,cl2])=>{const g=grp(t);if(g.length)h+=`<div><span class="pill ${cl2}">${lbl}</span>${t!=='neutral'?`<p class="cd-note">${CAT_SAT[c.cung][t==='good'?0:1]}</p>`:''}<ul class="clean" style="margin-top:6px">${g.map(s=>`<li>${li(s)}</li>`).join('')}</ul></div>`;});
  h+=`<p class="muted">博士十二神：<b>${c.ring.bs}</b>（${RING_INFO[c.ring.bs][2]}）。太歲十二神：<b>${c.ring.tt}</b>（${RING_INFO[c.ring.tt][2]}）。長生十二神：<b>${c.trangSinh}</b>（${TS_TXT[c.trangSinh]||''}）。</p></div>`;
  h+=`<div class="cd-sec"><h4>三方四正的影響</h4><p>${c.cung}宮還受到對宮<b>${opp.cung}</b>（${opp.major.map(s=>s.name).join('、')||'無主星'}）以及兩個三合宮<b>${tp[0].cung}</b>（${tp[0].major.map(s=>s.name).join('、')||'無主星'}）、<b>${tp[1].cung}</b>（${tp[1].major.map(s=>s.name).join('、')||'無主星'}）的影響。${(cellScore(opp)+cellScore(tp[0])+cellScore(tp[1]))/3>=1?'照會的宮位頗佳，能扶持此宮。':'照會的宮位不強，此宮需更多靠自己。'}</p>
  <p class="muted">${c.daiHan[0]}–${c.daiHan[1]}歲的大限走到此宮：這十年間，${CUNG_TXT[c.cung]}方面會特別突出，而且${sc>=1.5?'順利':sc>=-1?'有起有落':'需要特別謹慎'}。</p></div>`;
- if(bads.length||cares.length){h+=`<div class="cd-sec cd-warn"><h4>煞星與建議</h4><ul class="clean">${cares.map(x=>`<li>${x}</li>`).join('')}${bads.map(([n,a])=>`<li><b>${n}</b>: ${a}</li>`).join('')}</ul>
+ if(bads.length||cares.length){h+=`<div class="cd-sec cd-warn"><h4>煞星與建議</h4><ul class="clean">${cares.map(x=>`<li>${x}</li>`).join('')}${bads.map(([n,a])=>`<li><b>${n}</b>：${a}</li>`).join('')}</ul>
   ${saves.length?`<p class="cd-save"><b>解救之星：</b>此宮有${saves.join('、')}，能減輕凶事，遇困難有人幫助。</p>`:''}
   </div>`;}
  else h+=`<div class="cd-sec"><h4>順利之處</h4><p>此宮沒有明顯的煞星。${saves.length?`另有${saves.join('、')}相助。 `:''}這是您應該好好發揮的領域。</p></div>`;
@@ -1637,7 +1639,7 @@ function tongQuan(){
  <div class="card"><div class="eyebrow">個性與根基</div><h3>命宮在${CHI[C.menh]}：${menhC.major.length?menhC.major.map(s=>`<span class="el-${MAJOR_EL[s.name]}">${s.name}</span>`).join(' · '):'無主星'}</h3>`;
  if(!menhC.major.length)h+=`<p>命宮無主星，借遷移宮的${majors.map(s=>s.name).join('、')}。命無主星的人通常靈活，受環境影響大；出外、遠行常更容易成功。</p>`;
  majors.forEach(s=>h+=`<p>${STAR_TXT[s.name].m}</p>`);
- const notes=menhC.minor.map(s=>`<li><b>${s.name}</b>: ${MINOR_TXT[s.name]}${s.hoa.length?' — '+s.hoa.map(x=>HOA_TXT[x]).join('、'):''}</li>`).join('');
+ const notes=menhC.minor.map(s=>`<li><b>${s.name}</b>：${MINOR_TXT[s.name]}${s.hoa.length?' — '+s.hoa.map(x=>HOA_TXT[x]).join('、'):''}</li>`).join('');
  const mh=menhC.major.flatMap(s=>s.hoa.map(x=>`<li><b>${x}</b>坐命：${HOA_TXT[x]}。</li>`)).join('');
  if(notes||mh)h+=`<ul class="clean">${mh}${notes}</ul>`;
  h+=`</div><div class="card"><div class="eyebrow">人生各領域</div><div class="tscroll"><table class="tbl"><thead><tr><th>宮位</th><th>主星</th><th>評價</th><th>論斷</th></tr></thead><tbody>`;
@@ -1752,8 +1754,8 @@ function vanHan(){
  const dd=d=>d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`:'';
  h+=`<div class="card"><div class="eyebrow">流月</div><h3>${ccName(yi.yc,yi.yz)}年十二個農曆月運勢</h3>
  <div class="strip vh-mstrip" style="--n:12">${D.months.map(m=>{const pct=Math.max(8,Math.min(100,50+m.s*8));return `<div class="s"><div class="bar"><i style="height:${pct}%;background:var(--${m.lv[1]==='good'?'good':m.lv[1]==='bad'?'bad':'warn'})"></i></div><b>T${m.k}</b></div>`;}).join('')}</div>
- <p>最順利的月份：<b>${topK.map(k=>'月 '+k).join('、')}</b>。需謹慎的月份：<b>${lowK.map(k=>'月 '+k).join('、')}</b>（農曆）。</p>
- <div class="vh-months">${D.months.map(m=>`<div class="vh-m ${m.lv[1]}${topK.includes(m.k)?' vh-top':''}${lowK.includes(m.k)?' vh-low':''}"><div class="vh-mk"><b>${m.k}月</b><small>${ms[m.k]?'自 '+dd(ms[m.k]):''}</small></div><div><span class="pill ${m.lv[1]}">${m.lv[0]}</span> <span class="muted">cung ${m.c.cung}</span><p>${m.lv[1]==='bad'?VH_MONTH_BAD[m.c.cung]:m.lv[1]==='good'?VH_MONTH_GOOD[m.c.cung]:'平穩； '+VH_MONTH_GOOD[m.c.cung].split(/[,，、]/)[0]}.</p></div></div>`).join('')}</div>
+ <p>最順利的月份：<b>${topK.map(k=>k+'月').join('、')}</b>。需謹慎的月份：<b>${lowK.map(k=>k+'月').join('、')}</b>（農曆）。</p>
+ <div class="vh-months">${D.months.map(m=>`<div class="vh-m ${m.lv[1]}${topK.includes(m.k)?' vh-top':''}${lowK.includes(m.k)?' vh-low':''}"><div class="vh-mk"><b>${m.k}月</b><small>${ms[m.k]?'自 '+dd(ms[m.k]):''}</small></div><div><span class="pill ${m.lv[1]}">${m.lv[0]}</span> <span class="muted">cung ${m.c.cung}</span><p>${m.lv[1]==='bad'?VH_MONTH_BAD[m.c.cung]:m.lv[1]==='good'?VH_MONTH_GOOD[m.c.cung]:'平穩； '+VH_MONTH_GOOD[m.c.cung].split(/[,，、]/)[0]}。</p></div></div>`).join('')}</div>
  <p class="note">流月依流年正月宮推算（從當年太歲宮逆數至出生月，再順數至出生時）。每月從農曆初一開始。</p></div>`;
  // lời khuyên tổng hợp
  const lk=yi.luu.find(l=>l.hoa==='化祿'),ky=yi.luu.find(l=>l.hoa==='化忌');const tips=[];
@@ -1764,7 +1766,7 @@ function vanHan(){
  if(yi.thaiTue==='犯'||yi.thaiTue==='xung')tips.push('太歲年：維持和氣，避免爭執與倉促的重大決定；依習俗可於年初安太歲。');
  if(yi.kimLau)tips.push('犯金樓：依傳統觀念，今年婚嫁（女命）與建屋宜慎重考慮。');
  if(['三地煞','五壽死','六荒屋'].includes(yi.ho))tips.push(`犯${yi.ho}：若要建屋，可依習俗借他人的年齡名義。`);
- tips.push(`把重要的事安排在${topK.map(k=>'月 '+k).join('、')}；${lowK.map(k=>'月 '+k).join('、')}宜放慢腳步、充分準備。`);
+ tips.push(`把重要的事安排在${topK.map(k=>k+'月').join('、')}；${lowK.map(k=>k+'月').join('、')}宜放慢腳步、充分準備。`);
  h+=`<div class="card tsh"><div class="eyebrow">${VH_YEAR}年建議</div><h3>讓今年順利的做法</h3><div class="tsh-pair one"><div class="tsh-box tip"><h4>具體建議</h4><ol style="margin:0;padding-left:1.2em">${tips.map(t=>`<li style="margin:.35em 0">${t}</li>`).join('')}</ol></div></div><p class="muted">流年運勢只是參考的傾向；您的準備、健康與處事方式才決定結果。</p></div>`;
  // 12 năm
  h+=`<div class="card"><div class="eyebrow">運勢圖</div><h3>從${VH_YEAR}起的十二年</h3><div class="strip" style="--n:12">`;
@@ -1812,7 +1814,7 @@ function renderChart(){
   const luu=LS?[...yi.luu.filter(l=>l.cell===c).map(l=>[`流${HOA_SHORT[l.hoa]}`,l.hoa==='化忌'?'h b':'h g']),...(LS[c.chi]||[]).map(n=>[LUU_SHORT[n],LUU_W[n]>0?'g':'b'])]:[];
   const isT=yi&&yi.tieu===c,isD=yi&&yi.dai===c;
   h+=`<div class="cell${c.chi===CH.menh?' menh':''}${isT?' th':''}${isD?' dv':''}" tabindex="0" data-chi="${c.chi}" style="grid-row:${r};grid-column:${col}">
-   <div class="c-top"><span>${CAN[c.can]} ${CHI[c.chi]}</span><span title="大限${c.daiHan[0]}–${c.daiHan[1]}歲">${c.daiHan[0]}<i>–${c.daiHan[1]}</i></span></div>
+   <div class="c-top"><span>${CAN[c.can]}${CHI[c.chi]}</span><span title="大限${c.daiHan[0]}–${c.daiHan[1]}歲">${c.daiHan[0]}<i>–${c.daiHan[1]}</i></span></div>
    <div class="c-cung">${c.cung}${c.isThan?'<span class="than">身</span>':''}${c.marks.map(m=>`<span class="mk mk-in">${m}</span>`).join('')}</div>
    <div class="c-major">${c.major.length?c.major.map(starChart).join(''):'<span class="vcd">無主星</span>'}</div>
    <div class="c-minor">${minors}</div>
@@ -1855,7 +1857,7 @@ async function tvDrawCanvas(C){
  C.cells.forEach(c=>{const [r,col]=POS[c.chi],X=gx+(col-1)*cw,Y=gy+(r-1)*ch,me=c.chi===C.menh;
   x.fillStyle=me?'#fdf1d6':K.paper;x.fillRect(X+1,Y+1,cw-2,ch-2);x.strokeStyle=K.line;x.lineWidth=1;x.strokeRect(X,Y,cw,ch);
   if(me){x.strokeStyle=K.red;x.lineWidth=2.5;x.strokeRect(X+4,Y+4,cw-8,ch-8);}
-  T(`${CAN[c.can]} ${CHI[c.chi]}`,X+14,Y+28,`500 15px ${FB}`,K.muted);T(`${c.daiHan[0]}–${c.daiHan[1]}`,X+cw-14,Y+28,`600 15px ${FB}`,K.muted,'right');
+  T(`${CAN[c.can]}${CHI[c.chi]}`,X+14,Y+28,`500 15px ${FB}`,K.muted);T(`${c.daiHan[0]}–${c.daiHan[1]}`,X+cw-14,Y+28,`600 15px ${FB}`,K.muted,'right');
   T(c.cung.toUpperCase(),X+14,Y+60,`700 23px ${FD}`,K.red,'left','1.5px');
   if(c.isThan){const w=tw(c.cung.toUpperCase(),`700 23px ${FD}`)+c.cung.length*1.5;x.fillStyle=K.red;x.fillRect(X+22+w,Y+44,46,20);T('身',X+45+w,Y+59,`700 12px ${FB}`,'#fff','center');}
   if(c.marks.length){let mx=X+cw-14;c.marks.slice().reverse().forEach(m=>{const w=tw(m,`700 12px ${FB}`)+12;x.fillStyle='#5b4c3f';x.fillRect(mx-w,Y+42,w,20);T(m,mx-w/2,Y+57,`700 12px ${FB}`,'#fff','center');mx-=w+4;});}
@@ -2043,7 +2045,7 @@ function renderNS(){
  // biểu đồ
  const grid=(ch)=>{const order=[3,6,9,2,5,8,1,4,7];return `<div class="pgrid">${order.map(n=>`<div class="${ch[n]?'':'e'}">${ch[n]?String(n).repeat(ch[n]):n}</div>`).join('')}</div>`;};
  const arrows=[];ARROWS.forEach(a=>{const full=a[0].every(n=>R.chart[n]),empty=a[0].every(n=>!R.chart[n]);if(full)arrows.push(['good',a[1],a[2],a[0]]);else if(empty&&a[3])arrows.push(['bad',a[3],a[4],a[0]]);});
- h+=`<div class="grid2"><div class="card"><div class="eyebrow">生日九宮格</div><h3>性格之箭</h3><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">${grid(R.chart)}<div style="flex:1;min-width:180px">${arrows.length?`<ul class="clean">${arrows.map(a=>`<li><span class="pill ${a[0]}">${a[3].join('-')}</span> <b>${a[1]}</b>: ${a[2]}</li>`).join('')}</ul>`:'<p class="muted">沒有完整的箭：個性平衡，沒有明顯偏向。</p>'}</div></div></div>
+ h+=`<div class="grid2"><div class="card"><div class="eyebrow">生日九宮格</div><h3>性格之箭</h3><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">${grid(R.chart)}<div style="flex:1;min-width:180px">${arrows.length?`<ul class="clean">${arrows.map(a=>`<li><span class="pill ${a[0]}">${a[3].join('-')}</span> <b>${a[1]}</b>：${a[2]}</li>`).join('')}</ul>`:'<p class="muted">沒有完整的箭：個性平衡，沒有明顯偏向。</p>'}</div></div></div>
  <div class="card"><div class="eyebrow">解讀姓名${esc(R.N)}</div><h3>每個字母的數值</h3><div class="letters">${R.letterRows.map(w=>`<div class="word">${w.map(([c,v,vo])=>`<div class="lt${vo?' v':''}"><b>${c}</b><span>${v}</span></div>`).join('')}</div>`).join('')}</div>
  <p class="note">紅字為母音（用於計算靈魂數）。字母依畢達哥拉斯表 A=1…I=9 換算，忽略附加符號。</p>
  ${R.missing.length?`<p><b>姓名中缺少的數字</b>（需要鍛鍊的課題）：${R.missing.map(n=>`<b>${n}</b> ${MISSING_TXT[n]}`).join('; ')}。</p>`:'<p>您的姓名包含1–9所有數字：能量平衡。</p>'}</div></div>`;
@@ -2287,7 +2289,7 @@ function trCardBlock({card,rev},pos,i,topic){const D=trInfo(card);
  ${card.major?`<p class="muted">這是大阿爾克那牌：談的是重大的課題或重要的階段，而不只是日常瑣事。</p>`:`<p class="muted">${TR_SUIT_DEEP[card.suit]} ${TR_RANK[card.rank]}</p>`}
  <h4 class="tsh-h">${topic==='chung'?'這張牌對生活各面向的意義':'關於主題 '+TR_TOPIC_NAME[topic]}</h4>${trTopicHtml(card,topic)}
  <div class="tsh-pair one"><div class="tsh-box tip"><h4>具體建議</h4><p style="margin:0">${rev?D.advR:D.adv}</p></div></div></div>`;}
-function trStory(P,pos){const k=i=>`<b>${P[i].card.name}${P[i].rev?' （逆位）':''}</b> (${trInfo(P[i].card).kw.toLowerCase().replace(/ · /g,', ')}${P[i].rev?'，但能量受阻':''})`;
+function trStory(P,pos){const k=i=>`<b>${P[i].card.name}${P[i].rev?' （逆位）':''}</b> (${trInfo(P[i].card).kw.toLowerCase().replace(/ · /g,'、')}${P[i].rev?'，但能量受阻':''})`;
  if(P.length===1)return `給您的訊息是${k(0)}。請仔細閱讀「這張牌說了什麼」，並依照牌的具體建議去做。`;
  if(P.length===3)return `故事從${k(0)}開始：那是帶您走到今天的基礎。目前您處於${k(1)}的階段。若維持這個方向，未來幾週將偏向${k(2)}。`;
  return `目前您處於${k(0)}的階段。主要阻礙是${k(1)}，根源在於${k(2)}。牌建議您朝${k(3)}的方向走；若照做，近期結果將是${k(4)}。`;}
@@ -2575,11 +2577,11 @@ function zFields(px,v,isPartner){
  <label class="chk"><input type="checkbox" id="${px}S" ${v.dst?'checked':''}> 出生於夏令時間（DST）</label>`;}
 function zRead(px){const g=id=>document.getElementById(px+id);const d=+g('D').value,m=+g('M').value,y=g('Y').value?+g('Y').value:null;
  const dim=[31,(y&&!(y%4===0&&(y%100!==0||y%400===0)))?28:29,31,30,31,30,31,31,30,31,30,31][m-1];
- if(d>dim)return{err:`${m}月${y?' 年 '+y:''}只有${dim}天。請重新選擇出生日期。`};
+ if(d>dim)return{err:`${y?y+'年':''}${m}月只有${dim}天。請重新選擇出生日期。`};
  if(y&&(y<1900||y>2100))return{err:'出生年份需在1900–2100之間。'};
  return{name:g('N').value.trim(),d,m,y,time:g('T').value||'',place:g('P').value===''?'':+g('P').value,dst:g('S').checked};}
 function zLevel(ch){const p=ch.p;if(ch.level===3)return['完整','good','已計算太陽、月亮、五大行星、上升星座、天頂與十二宮位。'];
- if(ch.level===2){const miss=[!p.time&&'出生時間',p.place===''&&'出生地點'].filter(Boolean);return['良好','mid',`已計算月亮與各行星。加上${miss.join(' 和 ')}即可得知上升星座與十二宮位。`];}
+ if(ch.level===2){const miss=[!p.time&&'出生時間',p.place===''&&'出生地點'].filter(Boolean);return['良好','mid',`已計算月亮與各行星。加上${miss.join('和')}即可得知上升星座與十二宮位。`];}
  return['基本','bad','僅知太陽星座。加上出生年份可計算月亮與行星；加上出生時間與地點可得知上升星座。'];}
 function zDeg(l){const s=Math.floor(l/30),d=l%30;return `${Math.floor(d)}°${String(Math.floor((d%1)*60)).padStart(2,'0')}′ ${ZS[s].n}`;}
 
@@ -2600,18 +2602,18 @@ function zHero(ch,who){const i=ch.sun,S=ZS[i],[lv,cl,lt]=zLevel(ch);
  ${ch.cusp?`<p class="note">您出生在${ZS[ch.cusp[0]].n}與${ZS[ch.cusp[1]].n}交界的日子。請輸入出生年份（與時間）以確定太陽星座。</p>`:''}</div></div>`;}
 
 function zTongQuan(ch){const i=ch.sun,S=ZS[i];let h=zHero(ch,ch.p.name)+`<div class="card"><div class="eyebrow">個性</div><h3>${S.n}的本質</h3><p>${S.ov}</p>`;
- if(ch.decan!=null){const sub=zm(i+ch.decan*4);h+=`<p class="muted">太陽位於${zDeg(ch.pos.sun.lon)}，屬第${ch.decan+1}旬${ch.decan?`，帶有${ZS[sub].n}的色彩（${ZS[sub].kw.split(' · ')[0].toLowerCase()}）`:'：最純粹的 '+S.n+' 特質'}。</p>`;}
+ if(ch.decan!=null){const sub=zm(i+ch.decan*4);h+=`<p class="muted">太陽位於${zDeg(ch.pos.sun.lon)}，屬第${ch.decan+1}旬${ch.decan?`，帶有${ZS[sub].n}的色彩（${ZS[sub].kw.split(' · ')[0].toLowerCase()}）`:'：最純粹的'+S.n+'特質'}。</p>`;}
  h+=`<div class="grid2" style="gap:12px"><div><span class="pill good">優點</span><ul class="clean" style="margin-top:6px">${S.st.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><span class="pill bad">待改進</span><ul class="clean" style="margin-top:6px">${S.wk.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`;
  h+=zDeepCard(i);
  // bộ ba
  const lock=t=>`<p class="muted zlock">${t}</p>`;
- h+=`<div class="zthree"><div class="card"><div class="eyebrow">${ZPG.sun} 太陽 · 您是誰</div><h3>${zSign(i)}</h3><p>${S.kw}.</p></div>
- <div class="card"><div class="eyebrow">${ZPG.moon} 月亮 · 情緒</div>${ch.pos?`<h3>${zSign(ch.pos.moon.sign)}</h3><p>${ZS[ch.pos.moon.sign].moon[0].toUpperCase()+ZS[ch.pos.moon.sign].moon.slice(1)}.</p>${ch.moonAlt?`<p class="note">月亮在您生日當天換星座（${ZS[ch.moonAlt[0]].n} → ${ZS[ch.moonAlt[1]].n}）。輸入出生時間才能確定。</p>`:''}`:lock('輸入出生年份以得知月亮星座。')}</div>
- <div class="card"><div class="eyebrow">↑ 上升 · 第一印象</div>${ch.asc!=null?`<h3>${zSign(ch.ascSign)}</h3><p>${ZS[ch.ascSign].asc[0].toUpperCase()+ZS[ch.ascSign].asc.slice(1)}.</p>`:lock('輸入出生年份、時間與地點以得知上升星座。')}</div></div>`;
+ h+=`<div class="zthree"><div class="card"><div class="eyebrow">${ZPG.sun} 太陽 · 您是誰</div><h3>${zSign(i)}</h3><p>${S.kw}。</p></div>
+ <div class="card"><div class="eyebrow">${ZPG.moon} 月亮 · 情緒</div>${ch.pos?`<h3>${zSign(ch.pos.moon.sign)}</h3><p>${ZS[ch.pos.moon.sign].moon[0].toUpperCase()+ZS[ch.pos.moon.sign].moon.slice(1)}。</p>${ch.moonAlt?`<p class="note">月亮在您生日當天換星座（${ZS[ch.moonAlt[0]].n} → ${ZS[ch.moonAlt[1]].n}）。輸入出生時間才能確定。</p>`:''}`:lock('輸入出生年份以得知月亮星座。')}</div>
+ <div class="card"><div class="eyebrow">↑ 上升 · 第一印象</div>${ch.asc!=null?`<h3>${zSign(ch.ascSign)}</h3><p>${ZS[ch.ascSign].asc[0].toUpperCase()+ZS[ch.ascSign].asc.slice(1)}。</p>`:lock('輸入出生年份、時間與地點以得知上升星座。')}</div></div>`;
  if(ch.pos){h+=`<div class="card"><div class="eyebrow">您出生那一刻的星空</div><div class="zchart">${zWheel(ch)}<div class="tscroll" style="flex:1;min-width:0"><table class="tbl"><thead><tr><th>行星</th><th>位置</th>${ch.asc!=null?'<th>宮位</th>':''}<th>意義</th></tr></thead><tbody>`;
   ZPL.forEach(k=>{const o=ch.pos[k];const key={sun:'kw',moon:'moon',mercury:'mer',venus:'ven',mars:'mar',jupiter:null,saturn:null}[k];
    const mean=key==='kw'?ZS[o.sign].kw.toLowerCase():key?ZS[o.sign][key]:k==='jupiter'?`好運來自${ZS[o.sign].kw.split(' · ')[0].toLowerCase()}與${ZS[o.sign].kw.split(' · ')[2].toLowerCase()}`:`關於${ZS[o.sign].kw.split(' · ')[1].toLowerCase()}的課題`;
-   h+=`<tr><td><span class="zg">${ZPG[k]}</span> ${ZPN[k]}${o.rx?' <span class="pill mid" title="逆行">R</span>':''}</td><td>${zDeg(o.lon)}</td>${ch.asc!=null?`<td>${zHouse(ch,o.lon)}</td>`:''}<td>${ZPM[k]}: ${mean}</td></tr>`;});
+   h+=`<tr><td><span class="zg">${ZPG[k]}</span> ${ZPN[k]}${o.rx?' <span class="pill mid" title="逆行">R</span>':''}</td><td>${zDeg(o.lon)}</td>${ch.asc!=null?`<td>${zHouse(ch,o.lon)}</td>`:''}<td>${ZPM[k]}：${mean}</td></tr>`;});
   if(ch.asc!=null)h+=`<tr><td>↑ 上升</td><td>${zDeg(ch.asc)}</td><td>1</td><td>外在形象</td></tr><tr><td>MC 天頂</td><td>${zDeg(ch.mc)}</td><td>—</td><td>事業方向</td></tr>`;
   h+=`</tbody></table></div></div>${ch.asc!=null?'<p class="note">宮位制：整宮制（每一宮為一個完整星座，從上升星座開始）。</p>':''}</div>`;
   const els=[0,0,0,0];ZPL.forEach(k=>els[zEl(ch.pos[k].sign)]+=k==='sun'||k==='moon'?2:1);if(ch.asc!=null)els[zEl(ch.ascSign)]+=2;const tot=els.reduce((a,b)=>a+b,0),mx=els.indexOf(Math.max(...els)),mn=els.indexOf(Math.min(...els));
@@ -3011,7 +3013,7 @@ function lhRender(){const R=LH.res,T=LH.T,H=R.H,B=R.B;const cat=LH_CAT.find(c=>c
  <p class="note">起卦數（梅花）：年${LH.cast.nums.Y} + 月${LH.cast.nums.M} + 日${LH.cast.nums.D} → 上卦${LH_TRI[H.up]}；加時${LH.cast.nums.H} → 下卦${LH_TRI[H.lo]}，動爻${R.mv+1}。互卦：${R.hu}。</p></div>`;
  h+=`<div class="card"><div class="eyebrow">卦盤</div><div class="tscroll"><table class="tbl lh-tbl"><thead><tr><th>六獸</th><th>六親</th><th>爻</th><th>干支</th><th></th><th>變</th></tr></thead><tbody>`;
  for(let i=5;i>=0;i--){const l=H.lines[i],isD=!R.fu&&i===R.idx;const mk=(i+1===H.the?'<span class="pill good">世</span>':'')+(i+1===H.ung?'<span class="pill mid">應</span>':'');
-  h+=`<tr class="${isD?'now':''}"><td>${l.thu}</td><td>${LH_LT[l.lt]}${isD?' <b class="lh-dung">用</b>':''}</td><td><span class="lh-mini ${l.yang?'y':'n'}${l.moving?' m':''}"></span> ${i+1}${l.moving?(l.yang?' ○':' ×'):''}</td><td>${CAN[l.can]} ${CHI[l.chi]} <span class="el-${l.el}">${l.el}</span>${l.empty?' <span class="pill bad">空</span>':''}</td><td>${mk}</td><td>${l.moving?`${LH_LT[l.bLt]} ${CHI[l.bChi]} <span class="el-${CHI_EL[l.bChi]}">${CHI_EL[l.bChi]}</span>`:''}</td></tr>`;}
+  h+=`<tr class="${isD?'now':''}"><td>${l.thu}</td><td>${LH_LT[l.lt]}${isD?' <b class="lh-dung">用</b>':''}</td><td><span class="lh-mini ${l.yang?'y':'n'}${l.moving?' m':''}"></span> ${i+1}${l.moving?(l.yang?' ○':' ×'):''}</td><td>${CAN[l.can]}${CHI[l.chi]} <span class="el-${l.el}">${l.el}</span>${l.empty?' <span class="pill bad">空</span>':''}</td><td>${mk}</td><td>${l.moving?`${LH_LT[l.bLt]} ${CHI[l.bChi]} <span class="el-${CHI_EL[l.bChi]}">${CHI_EL[l.bChi]}</span>`:''}</td></tr>`;}
  h+=`</tbody></table></div>${R.fu?`<p class="note">伏神：${LH_LT[R.dk]} ${CHI[R.fu.chi]}伏於${R.fu.pos+1}爻之下。</p>`:''}</div>`;
  const [lv,cl,lvl]=R.lv;const adv=LH_ADV[LH.cat][lvl>=3?0:lvl===2?1:2];const A=lhAdvice(R),good=lvl>=3,TD=R.theDung,MI=R.mvInfo;
  const THU_M={'青龍':'喜事、錢財、幸運','朱雀':'言語、文書、消息、是非','勾陳':'土地、停滯、遲緩','螣蛇':'憂慮、麻煩事、意外','白虎':'權威、意外、喪事、爭執','玄武':'曖昧、損失、私事'};
@@ -3026,7 +3028,7 @@ function lhRender(){const R=LH.res,T=LH.T,H=R.H,B=R.B;const cat=LH_CAT.find(c=>c
  <li><span class="lh-st">結果 · 變卦</span><b>${B.name}</b><p>${LH_MEAN[B.name][1]}</p><p class="muted">變卦是${MI.pos+1}爻變動後的最終走向。</p></li></ol></div>`;
  h+=`<div class="card"><div class="eyebrow">詳細分析</div><div class="lh-detail">
  <section><h4>用神：${R.dName}</h4><p class="muted">${R.dWhy} ${LH_LT[R.dk]?`${LH_LT[R.dk]}代表${LH_LT_MEAN[R.dk]}。`:''}</p><ul class="lh-notes">${R.notes.map(([t,x])=>`<li class="${t>0?'g':t<0?'b':''}">${x}</li>`).join('')}</ul></section>
- <section><h4>體 – 用（梅花）</h4><p>體卦（您）為${LH_TRI[TD.the]}，屬${LH_TRI_EL[TD.the]}；用卦（事情）為${LH_TRI[TD.dung]}，屬${LH_TRI_EL[TD.dung]}。 <span class="pill ${TD.r[3]}">${TD.r[1]}</span> ${TD.r[2]}.</p>
+ <section><h4>體 – 用（梅花）</h4><p>體卦（您）為${LH_TRI[TD.the]}，屬${LH_TRI_EL[TD.the]}；用卦（事情）為${LH_TRI[TD.dung]}，屬${LH_TRI_EL[TD.dung]}。 <span class="pill ${TD.r[3]}">${TD.r[1]}</span> ${TD.r[2]}。</p>
  <p>用卦變為${LH_TRI[TD.bien]}（${LH_TRI_EL[TD.bien]}）： <span class="pill ${TD.rb[3]}">${TD.rb[1]}</span> 之後${TD.rb[2]}。</p></section>
  <section><h4>動爻：${MI.pos+1}爻</h4><p>${MI.txt}</p><p>此爻為${LH_LT[MI.lt]}（${LH_LT_MEAN[MI.lt].split(/,\s*|、|，/).slice(0,3).join('、')}），臨${MI.thu}（${THU_M[MI.thu]}）。${MI.dacVi?'爻得位（陰陽位置正確）：行動合理。':'爻失位（陰陽位置不正）：容易不合時宜，需謹慎。'}${MI.trung?' 爻居中位：懂得守中則吉。':''}</p></section>
  </div></div>`;
@@ -3086,7 +3088,7 @@ function lvScore(D,act,owner){let s=0;const R=[];
  if(D.than[1]){s+=2;R.push([1,`黃道日（${D.than[0]}）：${D.than[2]}。`]);}else{s-=2;R.push([-1,`黑道日（${D.than[0]}）：${D.than[2]}。`]);}
  const T=LV_TRUC_ACT[D.truc];if(T.g.includes(act)){s+=2;R.push([1,`${LV_TRUC[D.truc]}日：${LV_TRUC_TXT[D.truc]}。`]);}else if(T.b.includes(act)){s-=2.5;R.push([-1,`${LV_TRUC[D.truc]}日：${LV_TRUC_TXT[D.truc]}。`]);}else R.push([0,`${LV_TRUC[D.truc]}日：${LV_TRUC_TXT[D.truc]}。`]);
  if(LV_TU_GOOD.has(D.tu)){s+=1;R.push([1,`${D.tu}宿（二十八宿）為吉星。`]);}else{s-=1;R.push([-1,`${D.tu}宿（二十八宿）為凶星。`]);}
- D.ky.forEach(([k,n,t])=>{const pen=k==='duongcong'?3:k==='nguyetky'?(act==='xuathanh'||act==='khaitruong'?3:1.5):2.5;s-=pen;R.push([-1,`${n}: ${t}.`]);});
+ D.ky.forEach(([k,n,t])=>{const pen=k==='duongcong'?3:k==='nguyetky'?(act==='xuathanh'||act==='khaitruong'?3:1.5):2.5;s-=pen;R.push([-1,`${n}：${t}。`]);});
  const warn=[];if(owner){const oz=canChiYear(owner).chi,oc=canChiYear(owner).can;
   if(zm(D.dz-oz)===6){s-=3;R.push([-1,`${CHI[D.dz]}日與屋主的${CHI[oz]}年相沖。`]);}
   else if((D.dz+oz)%12===1||(D.dz!==oz&&D.dz%4===oz%4)){s+=1;R.push([1,`${CHI[D.dz]}日與屋主的${CHI[oz]}年相合。`]);}
@@ -3202,11 +3204,11 @@ function lvDetail(){const {y,m,d}=LV.sel,D=lvDay(y,m,d),L=D.L;
  return `<div class="card lv-day" id="lvDay"><div class="lv-dhead"><div class="lv-big"><span class="lv-bs">${d}</span><span class="muted">${LV_WD[D.wd]}, ${d}/${m}/${y}</span></div>
  <div class="lv-big lv-am"><span class="lv-bs">${L.d}</span><span class="muted">農曆${L.m}月${L.leap?' （閏）':''} · ${CAN[D.yc.can]}${CHI[D.yc.chi]}</span></div>
  <div class="lv-pills"><span class="pill ${D.than[1]?'good':'bad'}">${D.than[1]?'黃道日':'黑道日'} · ${D.than[0]}</span>${D.ky.map(k=>`<span class="pill bad">${k[1]}</span>`).join('')}${D.hol.map(x=>`<span class="pill mid">${x}</span>`).join('')}</div></div>
- <dl class="kv"><dt>日</dt><dd>${CAN[D.dc]} ${CHI[D.dz]} (${D.napDay.name})</dd><dt>月份</dt><dd>${CAN[D.mc]} ${CHI[D.mz]}</dd><dt>年</dt><dd>${CAN[D.yc.can]} ${CHI[D.yc.chi]}</dd>
- <dt>節氣</dt><dd>${LV_TIET[D.tiet]}</dd><dt>建除</dt><dd><b>${LV_TRUC[D.truc]}</b>: ${LV_TRUC_TXT[D.truc]}</dd><dt>二十八宿</dt><dd><b>${D.tu}</b>宿（${LV_TU_GOOD.has(D.tu)?'吉宿':'凶宿'}）</dd>
+ <dl class="kv"><dt>日</dt><dd>${CAN[D.dc]}${CHI[D.dz]} (${D.napDay.name})</dd><dt>月份</dt><dd>${CAN[D.mc]}${CHI[D.mz]}</dd><dt>年</dt><dd>${CAN[D.yc.can]}${CHI[D.yc.chi]}</dd>
+ <dt>節氣</dt><dd>${LV_TIET[D.tiet]}</dd><dt>建除</dt><dd><b>${LV_TRUC[D.truc]}</b>：${LV_TRUC_TXT[D.truc]}</dd><dt>二十八宿</dt><dd><b>${D.tu}</b>宿（${LV_TU_GOOD.has(D.tu)?'吉宿':'凶宿'}）</dd>
  <dt>黃道吉時</dt><dd>${D.gioHD.map(h=>`${CHI[h]} (${LV_GIO[h]})`).join('、')}</dd><dt>出行</dt><dd>喜神在<b>${LV_HY[D.dc]}</b>，財神在<b>${LV_TAI[D.dc]}</b></dd>
- <dt>沖日年命</dt><dd>${D.xung.map(([c,z])=>`${CAN[c]} ${CHI[z]}`).join('、')}</dd></dl>
- ${D.ky.length?`<ul class="clean">${D.ky.map(k=>`<li><b>${k[1]}</b>: ${k[2]}.</li>`).join('')}</ul>`:''}
+ <dt>沖日年命</dt><dd>${D.xung.map(([c,z])=>`${CAN[c]}${CHI[z]}`).join('、')}</dd></dl>
+ ${D.ky.length?`<ul class="clean">${D.ky.map(k=>`<li><b>${k[1]}</b>：${k[2]}。</li>`).join('')}</ul>`:''}
  <div class="lv-gb"><div><span class="pill good">宜做</span> ${good.length?good.join('、'):'沒有真正順利的大事'}</div><div><span class="pill bad">不宜</span> ${bad.length?bad.join('、'):'沒有特別忌諱的事'}</div></div>
  <p class="note">在「擇日吉凶」分頁查看特定事項的詳情並尋找好日子。</p></div>`;}
 // ===== Lịch Vạn Niên: diễn giải chi tiết =====
@@ -3290,7 +3292,7 @@ function lvDeep(D){const T=LV_THAN_DEEP[D.than[0]]||['','',''],R=LV_TRUC_DEEP[D.
  const tips=[];
  tips.push(D.than[1]?`可以進行重要事務，宜在黃道吉時開始：${D.gioHD.slice(0,3).map(h=>`${CHI[h]} (${LV_GIO[h]})`).join('、')}。`:`黑道日：若必須做大事，請在黃道吉時（${D.gioHD.slice(0,3).map(h=>`${CHI[h]} ${LV_GIO[h]}`).join('、')}）開始，並做好充分準備。`);
  tips.push(`依建除「${LV_TRUC[D.truc]}」，今日宜：${R[1]}。`);
- tips.push(`${D.xung.map(([c,z])=>`${CAN[c]} ${CHI[z]}`).join('、')}年生的人與本日相沖：今天宜避免開始大事，只做日常事務。`);
+ tips.push(`${D.xung.map(([c,z])=>`${CAN[c]}${CHI[z]}`).join('、')}年生的人與本日相沖：今天宜避免開始大事，只做日常事務。`);
  tips.push(`求運宜往${LV_HY[D.dc]}方（喜神），求財宜往${LV_TAI[D.dc]}方（財神）。`);
  tips.push(`${LV_TIET[D.tiet]}節氣的健康：${LV_TIET_DEEP[D.tiet].split(/\.\s|。/).slice(1).join('。')||LV_TIET_DEEP[D.tiet]}`);
  if(D.ky.length)tips.push(`今天是${D.ky.map(k=>k[1]).join('、')}日：依習俗宜避免開始大事，尤其是${D.ky.some(k=>k[0]==='nguyetky')?'出行、買賣':'婚嫁、動工、開業'}。`);
@@ -3302,7 +3304,7 @@ function lvDeep(D){const T=LV_THAN_DEEP[D.than[0]]||['','',''],R=LV_TRUC_DEEP[D.
  ${sec(`當日五行：${D.napDay.name}（${el}）`,`<p>${LV_EL_DEEP[el]||''}</p><p class="muted">${CAN[D.dc]}${CHI[D.dz]}日納音為${D.napDay.name}${D.napDay.img?` – ${D.napDay.img}`:''}。在「擇日吉凶」分頁可查看更多關於您年命的資訊。</p>`)}
  ${sec(`節氣：${LV_TIET[D.tiet]}`,`<p>${LV_TIET_DEEP[D.tiet]}</p>`)}
  ${sec('黃道吉時與出行方位',`<p>黃道吉時是一天中由吉神掌管的時辰，適合開始重要的事：</p><ul class="tsh-ul">${D.gioHD.map(h=>`<li><b>${CHI[h]}</b> (${LV_GIO[h]}): ${LV_THAN[zm(h-[8,10,0,2,4,6][D.dz%6])][0]}</li>`).join('')}</ul><p>喜神（歡喜、幸運之神）在<b>${LV_HY[D.dc]}</b>方；財神（錢財之神）在<b>${LV_TAI[D.dc]}</b>方。出行時朝這些方向被視為順利。</p>`)}
- ${sec('與本日相沖的年命',`<p>${CAN[D.dc]}${CHI[D.dz]}日沖：<b>${D.xung.map(([c,z])=>`${CAN[c]} ${CHI[z]}`).join('、')}</b>。依習俗，這些年命的人當天宜避免大事（婚嫁、動工、簽約）；日常事務照常。</p>`)}
+ ${sec('與本日相沖的年命',`<p>${CAN[D.dc]}${CHI[D.dz]}日沖：<b>${D.xung.map(([c,z])=>`${CAN[c]}${CHI[z]}`).join('、')}</b>。依習俗，這些年命的人當天宜避免大事（婚嫁、動工、簽約）；日常事務照常。</p>`)}
  <div class="tsh-pair one"><div class="tsh-box tip"><h4>${D.d}/${D.m}的建議</h4><ol style="margin:0;padding-left:1.2em">${tips.map(x=>`<li style="margin:.35em 0">${x}</li>`).join('')}</ol></div></div>
  <p class="muted">依習俗擇日僅供參考；周全的準備並符合實際情況才是最重要的。</p></div>`;}
 function lvActDeep(act){const A=LV_ACT_DEEP[act];if(!A)return '';const n=LV_ACT.find(a=>a[0]===act)[1];
@@ -3323,7 +3325,7 @@ function lvXem(){const {y,m,d}=LV.sel,D=lvDay(y,m,d),owner=+LV.owner||'',S=lvSco
  <p class="note">點選日期查看詳情。選擇其他月份的日期即可換月。</p></div>`;return h;}
 function lvFill(t){const {y,m,d}=LV.sel,D=lvDay(y,m,d),f=LV.f,dot='……………';const L=D.L;
  return t.replace(/{ten}/g,f.ten||dot).replace(/{ho}/g,f.ho||dot).replace(/{diachi}/g,f.diachi||dot).replace(/{congtrinh}/g,f.congtrinh||dot)
-  .replace(/{ngayam}/g,`${CAN[D.yc.can]}${CHI[D.yc.chi]}年${L.leap?' 閏':''}${L.m}月${L.d}日（即國曆${y}年${m}月${d}日）`).replace(/{nam}/g,`${CAN[D.yc.can]} ${CHI[D.yc.chi]}`)
+  .replace(/{ngayam}/g,`${CAN[D.yc.can]}${CHI[D.yc.chi]}年${L.leap?' 閏':''}${L.m}月${L.d}日（即國曆${y}年${m}月${d}日）`).replace(/{nam}/g,`${CAN[D.yc.can]}${CHI[D.yc.chi]}`)
   .replace(/{loai}/g,L.d===1?'初一':L.d===15?'十五':'祭拜');}
 function lvVK(){const V=LV_VK[LV.vk],needCT=['dongtho','khaitruong','cuoi'].includes(LV.vk),ctL={dongtho:'工程（例：三層樓房）',khaitruong:'店鋪、公司名稱',cuoi:'新郎、新娘姓名'}[LV.vk];
  return `<div class="panel form"><label class="wide">祝文<select id="lvVk">${Object.entries(LV_VK).map(([k,v])=>`<option value="${k}" ${k===LV.vk?'selected':''}>${v[0]}</option>`).join('')}</select></label>
