@@ -572,7 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
-.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-verse{font-style:italic;text-align:center;color:var(--seal);margin:.6em 0}.hn-sub{margin-top:.6em}.hn-sub>summary{cursor:pointer;font-weight:600}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1972,7 +1972,17 @@ function honNhan(){
 const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
 function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
 // Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
-const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+// Cao Ly Đầu Hình: cảnh số 1–6 theo nhóm can chồng (can%5) và trục chi vợ (chi%6, Tý–Ngọ, Sửu–Mùi...). Đối chiếu ~750 cặp tuổi trong sách Căn Duyên Tiền Định (Dương Công Hầu)
+const CAO_LY=['321543','215432','154321','543214','432143'];
+const CL_NAME=['','일부귀','이빈천','삼영현','사달도','오별리','육절명'];
+const CL_SC=[0,2,0,1,1,0,0],CL_LV=['','길','흉','보통','보통','흉','흉'],CL_CLS=['','good','bad','mid','mid','bad','bad'];
+const CL_TXT=[null,
+ {y:'부귀는 부유하거나 넉넉한 경우입니다. 부부가 일을 잘 꾸려 재물이 있고 살림이 풍족합니다.',c:['부부 각자의 명운이 모두 좋고 양가 부모의 복덕까지 받으면, 함께 큰 기반을 일구어 부유하고 풍족하게 삽니다.','부부의 명운은 좋지만 부모의 복덕을 받지 못하면, 그래도 넉넉하고 부족함 없이 평온하게 삽니다.','부부의 명운이 좋지 않고 부모의 복덕도 받지 못해도, 생계를 꾸릴 능력이 있고 안정된 일로 가족을 돌볼 수 있습니다.']},
+ {y:'빈천은 가난하고 고생스러운 경우입니다. 부부가 많이 애써야 겨우 생활합니다.',c:['부부의 명운이 좋지 않고 양가 부모의 복덕도 받지 못하면, 늘 쪼들리고 모자라며 도와줄 사람도 적습니다.','명운은 좋지 않지만 부모의 복덕을 받으면 부부의 형편은 한 부분만 좋습니다. 먹고 살 집은 있지만 여유는 없습니다.','부부의 명운이 좋고 부모의 복덕까지 받으면 두 부분이 좋습니다. 부지런히 일하면 점차 집도 생기고 형편이 나아집니다.']},
+ {y:'영현은 권세와 직분이 있어 남들에게 존경받는 경우입니다.',c:['부부의 명운이 좋고 양가 부모의 복덕도 받으면, 높은 지위에 오르고 공명이 빛나며 좋은 이름이 널리 퍼집니다.','명운은 좋지만 부모의 복덕을 받지 못하면 두 부분만 좋습니다. 평범한 직분과 사회에서 어느 정도의 자리를 얻습니다.','명운이 좋지 않고 부모의 복덕도 받지 못하면 짝으로서만 좋습니다. 가정이 화목하고 이웃 사이에 약간의 평판이 있습니다.']},
+ {y:'달도는 형통한 경우입니다. 모든 일이 순조롭고 생계를 꾸리기 쉽습니다.',c:['부부의 명운이 좋고 양가 부모의 복덕도 받으면, 사업이 번창하고 일이 순풍에 돛 단 듯 풀리며 여유롭게 삽니다.','명운은 좋지만 부모의 복덕을 받지 못하면 두 부분이 좋습니다. 가정이 따뜻하고 안정되며 배부르게 삽니다.','명운이 좋지 않고 부모의 복덕도 받지 못하면 짝으로서만 좋습니다. 생활은 그럭저럭 되지만 일은 남에게 기대야 합니다.']},
+ {y:'별리는 헤어지는 경우입니다. 살아서 떨어지거나(생이별) 한 사람이 일찍 세상을 떠납니다(사별).',c:['부부의 명운이 좋지 않고 양가 부모의 복덕도 받지 못한 채 나쁜 점이 겹치면, 일찍 헤어지기 쉽습니다. 한 사람이 먼저 떠나거나 영영 떨어지게 되어, 아무리 사랑해도 피하기 어렵습니다.','명운은 좋지 않지만 부모의 복덕을 받으면 부부의 형편은 한 부분만 좋습니다. 점차 갈등과 엇갈림이 생겨 결국 오래 함께하기 어렵습니다.','부부의 명운이 좋고 부모의 복덕까지 받으면 두 부분이 좋습니다. 오랫동안 함께 살 수 있지만 자주 아프거나 집안이 평온하지 못합니다.'],v:'가볍게 꺼리면 살아서 헤어지고, 무겁게 꺼리면 사별하여 홀로 슬퍼한다.'},
+ {y:'절명은 가장 무거운 경우로 별리와 비슷하지만 사별(한 사람이 일찍 세상을 떠남) 쪽에 가깝습니다.',c:[]}];
 const DONG_TU=[1,3,4,9];
 const DN_ALT=['생기','천의','연년(복덕)','복위(귀혼)','화해(절체)','오귀','육살(유혼)','절명'];
 const DN_SC=[2,2,2,1,0,0,0,0];
@@ -2059,9 +2069,11 @@ function compat(P){
  {const t={duocsinh:[2,'처생부',`아내의 궁(${de})이 남편의 궁(${te})을 생합니다. 아내가 든든한 버팀목이 되어 남편이 덕을 봅니다. 매우 좋습니다.`],hoa:[2,'비화',`두 궁이 같은 ${te} 오행입니다. 부부가 한마음이고 대등합니다. 좋습니다.`],khac:[1,'부극처',`남편의 궁(${te})이 아내의 궁(${de})을 극합니다. 남편이 가정을 이끌고 아내가 조금 손해를 봅니다. 그런대로 괜찮습니다.`],sinh:[1,'부생처',`남편의 궁(${te})이 아내의 궁(${de})을 생합니다. 남편이 아내와 자녀를 위해 애씁니다. 보통입니다.`],bikhac:[0,'처극부',`아내의 궁(${de})이 남편의 궁(${te})을 극합니다. 옛 책에서는 혼인에 가장 꺼리는 경우로 보며, 아내가 주도하기 쉽고 남편이 지치기 쉽습니다.`]}[cr];
   add('cuoi','혼궁(체용)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>옛 책은 혼인을 볼 때 신랑의 궁비를 <b>체</b>(주인)로, 신부의 궁비를 <b>용</b>으로 삼아 두 궁의 오행이 상생인지 상극인지 봅니다. 용이 체를 생하거나 비화이면 좋고, 용이 체를 극하면(아내가 남편을 극함) 나쁩니다.</p><p>${t[2]}</p>`);}
  // 8. Cao Ly Đầu Hình
- const cl=+CAO_LY[H.can][W.chi];
- {const t=[['<b>이빈천, 오별리, 육절명</b> 무리에 속합니다(흉). 돈 때문에 고생하거나 떨어져 지내거나 불화하기 쉬우니 해소가 필요합니다.'],['<b>삼영현, 사달도</b> 무리에 속합니다(평). 명분이 있고 일이 순조로우며 생활이 안정됩니다.'],['<b>일부귀</b>에 속합니다(길). 부부가 풍족하고 행복하며 가정이 화목합니다.']][cl][0];
-  add('caoly','고려두형법',`${CAN[H.can]}(남편) – ${CHI[W.chi]}(아내)`,cl,['흉','보통','길'][cl],`<p>이 방법은 고려(옛 한국)에서 전해졌으며 '남자는 천간, 여자는 지지'라는 원칙을 따릅니다. 남편의 생년 천간과 아내의 생년 지지를 맞추어 여섯 경우 중 하나가 나옵니다: 일부귀, 이빈천, 삼영현, 사달도, 오별리, 육절명.</p><p>남편 천간 <b>${CAN[H.can]}</b>, 아내 지지 <b>${CHI[W.chi]}</b>: ${t}</p>`);}
+ const cl=+CAO_LY[H.can%5][W.chi%6];
+ {const T=CL_TXT[cl];
+  const cases=T.c.length?`<p>두 사람 각자의 명운과 양가 부모의 복덕에 따라 세 가지 경우가 있습니다.</p><ul class="tsh-ul">${T.c.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>『근연전정(Căn Duyên Tiền Định)』은 이 경우를 따로 나누지 않습니다. 옛 책은 신중히 따져 보고 다른 방법과 두 사람의 명반도 함께 보라고 권합니다.</p>';
+  const all=CL_NAME.slice(1).map((n,i)=>`<li><b>${n}</b> (${CL_LV[i+1]}): ${CL_TXT[i+1].y}</li>`).join('');
+  add('caoly','고려두형법',`${CAN[H.can]}(남편) – ${CHI[W.chi]}(아내)`,CL_SC[cl],CL_NAME[cl],`<p>이 방법은 고려(옛 한국)에서 전해졌으며 '남자는 천간, 여자는 지지'라는 원칙을 따릅니다. 남편의 생년 천간과 아내의 생년 지지를 맞추어 여섯 경우 중 하나가 나옵니다. 일부귀는 길, 삼영현과 사달도는 평, 이빈천·오별리·육절명은 흉입니다.</p><p>남편 천간 <b>${CAN[H.can]}</b>, 아내 지지 <b>${CHI[W.chi]}</b>: ${cl}번, <b>${CL_NAME[cl]}</b>(${CL_LV[cl]}). ${T.y}</p>${cases}${T.v?`<p class="hn-verse">“${T.v}”</p>`:''}<p class="muted">각자의 명운은 자미두수 명반에서 보고, 부모의 복덕은 복덕궁과 부모궁을 참고하세요.</p><details class="hn-sub"><summary>고려 육경이란?</summary><ul class="tsh-ul">${all}</ul><p class="muted">남편 천간과 아내 지지로 경우를 찾는 표는 『근연전정』(Dương Công Hầu)과 대조해 만들었습니다. 이 책에서 절명은 주로 다른 방법에서 나오므로 고려표에서는 6번이 거의 나오지 않습니다.</p></details>`,CL_CLS[cl]);}
  // 9. Ngũ Đế
  const dh=DE_HN[H.de][W.de];
  add('nguDe','오제 혼배',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>『옥갑정종』에 따르면 모든 생년은 납음 오행에 따라 오제 중 하나의 '자손'입니다. 금은 백제, 목은 청제, 수는 흑제, 화는 적제, 토는 황제입니다. 남편의 제와 아내의 제를 맞추어 가정의 앞날을 봅니다.</p><p>남편은 <b>${DE_GOD[H.de]}</b>의 자손, 아내는 <b>${DE_GOD[W.de]}</b>의 자손: ${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
@@ -2083,7 +2095,7 @@ function compat(P){
  if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
   R.push(`<b>궁비나 생궁이 흉한 유년일 때:</b> 남편의 궁비(${QUAI[H.phi][0]})에 맞춰 집을 고르고 침대와 부엌을 배치하세요. 생기 방향 ${QUAI[dn[0]][2]}, 연년 ${QUAI[dn[2]][2]}, 천의 ${QUAI[dn[1]][2]}. 침대 머리를 연년 방향으로 두면 부부의 화목을 지킬 수 있습니다.`);}
  if(cr0('cuoi').sc===0)R.push(`<b>혼궁에서 아내가 남편을 극함:</b> 대외적인 일은 남편이 중심이 되게 하세요. 아내는 옷이나 소지품에 ${SINH[QUAI[W.phi][1]]}(아내의 궁이 생하는 오행)을 활용하면 상극을 누그러뜨릴 수 있습니다.`);
- if(cl===0)R.push('<b>고려법이 흉일 때:</b> 옛 책은 침실에 원앙 그림을 걸고 거실에 만년청을 두라고 권합니다. 그래도 핵심은 사랑하고 존중하며 함께 어려움을 이겨 내는 것입니다.');
+ if(CL_SC[cl]===0)R.push('<b>고려법이 흉일 때:</b> 옛 책은 침실에 원앙 그림을 걸고 거실에 만년청을 두라고 권합니다. 그래도 핵심은 사랑하고 존중하며 함께 어려움을 이겨 내는 것입니다.');
  if(dh[0]===0)R.push(`<b>오제 ${DE_NAME[H.de]} – ${DE_NAME[W.de]}이 순탄치 않음:</b> 옛 책은 복덕으로 보완하라고 합니다. 선행을 베풀고 양가에 효도하세요. 실제로는 함께 재정 계획을 세우고 비상금을 마련하세요.`);
  R.push('<b>가장 중요한 것:</b> 매일 대화하는 습관을 지키고, 양가를 존중하며, 함께 재정 계획을 세우고 집안일을 나누세요. 궁합은 참고일 뿐이며 서로를 대하는 태도가 결혼을 오래가게 합니다.');
  // năm cưới

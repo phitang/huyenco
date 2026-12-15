@@ -572,7 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
-.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-verse{font-style:italic;text-align:center;color:var(--seal);margin:.6em 0}.hn-sub{margin-top:.6em}.hn-sub>summary{cursor:pointer;font-weight:600}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1972,7 +1972,17 @@ function honNhan(){
 const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
 function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
 // Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
-const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+// Cao Ly Đầu Hình: cảnh số 1–6 theo nhóm can chồng (can%5) và trục chi vợ (chi%6, Tý–Ngọ, Sửu–Mùi...). Đối chiếu ~750 cặp tuổi trong sách Căn Duyên Tiền Định (Dương Công Hầu)
+const CAO_LY=['321543','215432','154321','543214','432143'];
+const CL_NAME=['','一富貴','二貧賤','三榮顯','四達道','五別離','六絕命'];
+const CL_SC=[0,2,0,1,1,0,0],CL_LV=['','吉','凶','平','平','凶','凶'],CL_CLS=['','good','bad','mid','mid','bad','bad'];
+const CL_TXT=[null,
+ {y:'富貴是富裕或小康之境：夫妻經營有成，家道充裕。',c:['若夫妻各自命運都好，又承蒙雙方父母的福德，便能一同創下大業，富貴充裕。','若夫妻命運好，但未承蒙父母福德，生活仍然寬裕、充足、和睦。','若夫妻命運不佳，也未承蒙父母福德，仍有能力謀生，工作穩定，足以照顧家庭。']},
+ {y:'貧賤是貧窮辛苦之境：夫妻須多加勞碌才夠生活。',c:['若夫妻命運不佳，又未承蒙雙方父母福德，生活拮据，捉襟見肘，少有人扶持。','若命運不佳但承蒙父母福德，夫妻之境只好一分：溫飽有屋住，但不寬裕。','若夫妻命運好，又承蒙父母福德，便好兩分：勤勞經營，漸漸有房屋，生活好轉。']},
+ {y:'榮顯是有權位、職分，受人敬重之境。',c:['若夫妻命運好，又承蒙雙方父母福德，便地位崇高，功名顯赫，美名遠播。','若命運好但未承蒙父母福德，只好兩分：職位平常，在社會上有一定地位。','若命運不佳又未承蒙父母福德，只在姻緣上好：家庭和睦，在鄰里間小有名聲。']},
+ {y:'達道是亨通之境：諸事順暢，容易謀生。',c:['若夫妻命運好，又承蒙雙方父母福德，便事業發達，經營一帆風順，生活安閒。','若命運好但未承蒙父母福德，便好兩分：家庭溫暖、安穩、溫飽。','若命運不佳又未承蒙父母福德，只在姻緣上好：生活勉強夠用，謀生仍須仰賴他人。']},
+ {y:'別離是分離之境：生離（兩地分隔）或死別（一方早逝）。',c:['若夫妻命運不佳，又未承蒙雙方父母福德，諸多不利疊加，便容易早早分離：一存一亡或永遠分隔，再相愛也難以避免。','若命運不佳但承蒙父母福德，夫妻之境只好一分：漸生摩擦、波折，終究難以長久相守。','若夫妻命運好，又承蒙父母福德，便好兩分：能相守一段長時間，但常有病痛或家中不夠和睦。'],v:'忌輕生離兩分散，忌重死別獨傷悲。'},
+ {y:'絕命是最重之境，與別離同類，但偏向死別（一方早逝）。',c:[]}];
 const DONG_TU=[1,3,4,9];
 const DN_ALT=['生氣','天醫','延年（福德）','伏位（歸魂）','禍害（絕體）','五鬼','六煞（遊魂）','絕命'];
 const DN_SC=[2,2,2,1,0,0,0,0];
@@ -2059,9 +2069,11 @@ function compat(P){
  {const t={duocsinh:[2,'妻生夫',`妻卦（${de}）生夫卦（${te}）：妻子是穩固的後盾，丈夫得妻助力；非常好。`],hoa:[2,'比和',`兩卦同屬${te}：夫妻同心，平等；好。`],khac:[1,'夫剋妻',`夫卦（${te}）剋妻卦（${de}）：丈夫當家，妻子稍吃虧；尚可。`],sinh:[1,'夫生妻',`夫卦（${te}）生妻卦（${de}）：丈夫為妻兒操心勞力；一般。`],bikhac:[0,'妻剋夫',`妻卦（${de}）剋夫卦（${te}）：古書視為婚嫁最忌，妻子容易強勢，丈夫容易疲累。`]}[cr];
   add('cuoi','婚宮（體用）',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>古書論婚嫁，以新郎命卦為<b>體</b>（主），新娘命卦為<b>用</b>，再看兩卦五行相生或相剋。用生體或比和為佳；用剋體（妻剋夫）為不佳。</p><p>${t[2]}</p>`);}
  // 8. Cao Ly Đầu Hình
- const cl=+CAO_LY[H.can][W.chi];
- {const t=[['屬於<b>二貧賤、五別離、六絕命</b>之列（凶）：容易為錢財辛苦、分隔兩地或不和，需要化解。'],['屬於<b>三榮顯、四達道</b>之列（平）：有名分，事業順利，生活安穩。'],['屬於<b>一富貴</b>（吉）：夫妻富足幸福，家庭和睦。']][cl][0];
-  add('caoly','高麗頭形法',`${CAN[H.can]}（夫）– ${CHI[W.chi]}（妻）`,cl,['凶','平','吉'][cl],`<p>此法源自高麗（古朝鮮），依「男用干、女用支」的原則：以丈夫生年天干配妻子生年地支，得出六種境況之一：一富貴、二貧賤、三榮顯、四達道、五別離、六絕命。</p><p>夫干<b>${CAN[H.can]}</b>，妻支<b>${CHI[W.chi]}</b>：${t}</p>`);}
+ const cl=+CAO_LY[H.can%5][W.chi%6];
+ {const T=CL_TXT[cl];
+  const cases=T.c.length?`<p>依兩人各自命運與雙方父母福德，分三種情況：</p><ul class="tsh-ul">${T.c.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>《根緣前定》一書未就此境分情況說明；古書建議審慎考慮，並參看其他方法與兩人的命盤。</p>';
+  const all=CL_NAME.slice(1).map((n,i)=>`<li><b>${n}</b>（${CL_LV[i+1]}）：${CL_TXT[i+1].y}</li>`).join('');
+  add('caoly','高麗頭形法',`${CAN[H.can]}（夫）– ${CHI[W.chi]}（妻）`,CL_SC[cl],CL_NAME[cl],`<p>此法源自高麗（古朝鮮），依「男用干、女用支」的原則：以丈夫生年天干配妻子生年地支，得出六境之一。一富貴為吉；三榮顯、四達道為平；二貧賤、五別離、六絕命為凶。</p><p>夫干<b>${CAN[H.can]}</b>，妻支<b>${CHI[W.chi]}</b>：第${cl}境，<b>${CL_NAME[cl]}</b>（${CL_LV[cl]}）。${T.y}</p>${cases}${T.v?`<p class="hn-verse">“${T.v}”</p>`:''}<p class="muted">個人命運可看各自的紫微命盤；父母福德可參考福德宮與父母宮。</p><details class="hn-sub"><summary>高麗六境是什麼？</summary><ul class="tsh-ul">${all}</ul><p class="muted">依夫干、妻支查境的對照表，是比對《根緣前定》（楊公侯）一書整理而成。書中「絕命」多出自另一種看法，所以高麗表幾乎不會得出第6境。</p></details>`,CL_CLS[cl]);}
  // 9. Ngũ Đế
  const dh=DE_HN[H.de][W.de];
  add('nguDe','五帝婚配',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>據《玉匣正宗》，每個生年都是五帝之一的「子」，依納音五行而定：金為白帝，木為青帝，水為黑帝，火為赤帝，土為黃帝。以夫之帝配妻之帝，推論家庭後運。</p><p>丈夫屬<b>${DE_GOD[H.de]}</b>之子，妻子屬<b>${DE_GOD[W.de]}</b>之子：${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
@@ -2083,7 +2095,7 @@ function compat(P){
  if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
   R.push(`<b>命卦、生宮遇凶遊年：</b>依丈夫命卦（${QUAI[H.phi][0]}）選屋、安床、設灶：生氣方${QUAI[dn[0]][2]}，延年方${QUAI[dn[2]][2]}，天醫方${QUAI[dn[1]][2]}。床頭朝延年方，以保夫妻和氣。`);}
  if(cr0('cuoi').sc===0)R.push(`<b>婚宮妻剋夫：</b>對外事務宜由丈夫擔任支柱；妻子可在服飾、用品上多用${SINH[QUAI[W.phi][1]]}（妻卦所生之五行）來減輕相剋。`);
- if(cl===0)R.push('<b>高麗法遇凶：</b>古書建議在臥室掛鴛鴦畫，在客廳擺萬年青；核心仍是相愛、尊重、共度難關。');
+ if(CL_SC[cl]===0)R.push('<b>高麗法遇凶：</b>古書建議在臥室掛鴛鴦畫，在客廳擺萬年青；核心仍是相愛、尊重、共度難關。');
  if(dh[0]===0)R.push(`<b>五帝${DE_NAME[H.de]} – ${DE_NAME[W.de]}不順：</b>古書重視以福德彌補：多行善事，孝順雙方家庭；實際上應一起規劃財務並準備家庭應急基金。`);
  R.push('<b>最重要的是：</b>保持每天交談的習慣，尊重雙方家庭，一起規劃財務並分擔家務。合婚方法只供參考；相處之道才是婚姻長久的關鍵。');
  // năm cưới
