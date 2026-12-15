@@ -572,6 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1966,39 +1967,157 @@ function honNhan(){
  if(PARTNER&&PARTNER.date){h+=compat(PARTNER);}
  return h+'</div>';
 }
+// ===== Hợp tuổi vợ chồng: 9 phương pháp =====
+// Cung sinh (cung chính) theo Lục thập hoa giáp, nam nữ như nhau: Giáp Tý tầm Lôi (Chấn), Giáp Tuất Càn, Giáp Thân Khôn, Giáp Ngọ Ly, Giáp Thìn Tốn, Giáp Dần Cấn (Ngọc Hạp Chánh Tông)
+const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
+function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
+// Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
+const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+const DONG_TU=[1,3,4,9];
+const DN_ALT=['생기','천의','연년(복덕)','복위(귀혼)','화해(절체)','오귀','육살(유혼)','절명'];
+const DN_SC=[2,2,2,1,0,0,0,0];
+const DN_HN=['대길: 부부의 마음이 잘 통하고 생업이 번창하며 자녀가 출세합니다.','길: 건강하고 귀인의 도움을 받으며 재물이 넉넉하고 애정이 깊습니다.','대길: 가정이 화목하고 정이 오래가며 함께 오래 해로합니다.','소길: 삶이 안정되고 평온하며 재물이 꾸준하지만 큰 도약은 적습니다.','소흉: 구설수와 작은 손재가 있고 사소한 일로 다투기 쉽습니다.','흉: 다툼이 잦고 재물이 새며 소인배의 방해를 받기 쉽습니다.','흉: 애정에 굴곡이 많고 자주 토라지며 제3자가 끼어들기 쉽습니다.','대흉: 상극이 강해 멀어지기 쉬우니 다른 요소로 보완해야 합니다.'];
+// Ngũ Đế theo hành nạp âm: Kim Bạch, Mộc Thanh, Thủy Hắc, Hỏa Xích, Thổ Huỳnh
+const DE_OF={'금':0,'목':1,'수':2,'화':3,'토':4};
+const DE_NAME=['백제','청제','흑제','적제','황제'];
+const DE_GOD=['백제(금, 서방)','청제(목, 동방)','흑제(수, 북방)','적제(화, 남방)','황제(토, 중앙)'];
+// [điểm, mức (3 rất tốt, 2 tốt, 1 bình, 0 xấu, -1 rất xấu), lời luận] theo Ngọc Hạp Chánh Tông: DE_HN[chồng][vợ]
+const DE_HN=[
+ [[2,3,'처음부터 끝까지 오래가며 백년해로하고 부귀를 누립니다.'],[0,0,'끝내 넉넉하지는 않지만 오래갑니다.'],[1,2,'첫아이로 아들을 낳으면 부귀해집니다.'],[0,-1,'매우 상충하여 재앙을 많이 만납니다.'],[2,3,'처음과 끝 모두 백년해로하며 부귀를 누립니다.']],
+ [[1,2,'처음엔 가난하나 30세 이후 점점 나아집니다.'],[0,-1,'오래가지 못하고 훗날 헤어지기 쉽습니다.'],[2,3,'행복이 온전하고 부귀를 누립니다.'],[2,3,'화목하고 행복합니다.'],[2,3,'매우 넉넉하고 사업이 번창하며 재물과 자녀가 많습니다.']],
+ [[1,2,'첫아들을 낳으면 사업이 번창합니다.'],[2,3,'화목하고 부귀를 누립니다.'],[1,1,'옛 책에는 이 조합이 실려 있지 않습니다. 오행으로 보면 두 사람 모두 수(水)라 무난합니다.'],[0,-1,'매우 상충하며 자녀를 키우기 어렵습니다.'],[1,2,'처음엔 궁핍하나 30세 이후 나아집니다.']],
+ [[0,0,'자주 불화하고 다툽니다.'],[2,3,'처음부터 끝까지 행복하고 부귀합니다.'],[0,-1,'불화하고 오래가기 어려우며 헤어지기 쉽습니다.'],[1,2,'처음엔 가난하나 나중엔 부귀하고 자녀가 많습니다.'],[1,2,'처음엔 가난하나 나중엔 부귀해집니다.']],
+ [[1,2,'백년해로하며 첫아이로 아들을 낳으면 크게 부유해집니다.'],[0,-1,'상충하여 훗날 헤어지기 쉽습니다.'],[0,-1,'명이 상극이라 자주 다툽니다.'],[2,3,'처음엔 평범하나 30세 이후 부귀영화를 누립니다.'],[1,2,'생활은 넉넉지 않아도 충분하며 오래 함께합니다.']]];
+const DE_LV={3:'매우 좋음',2:'좋음',1:'보통',0:'나쁨','-1':'매우 나쁨'};
+// Nạp âm gặp khắc mà thành dụng (Tam Mệnh Thông Hội): chỉ số nạp âm → hành khắc nó
+const NAP_PHAN={4:'화',15:'화',12:'수',27:'수',20:'수',17:'금',29:'토',21:'토',3:'목',22:'목',26:'목'};
+const NAP_PHAN_TXT={'금':'검봉금과 사중금은 불로 단련해야 그릇이 됩니다','화':'벽력화, 천상화, 복등화는 물을 만나면 오히려 더 빛납니다','목':'평지목은 쇠로 다듬어야 쓸모 있는 재목이 됩니다','수':'천하수와 대해수는 흙이 막아도 두려워하지 않습니다','토':'노방토, 대역토, 사중토는 나무가 있어야 비옥해집니다'};
+const HOP_HOA=['토','금','수','목','화'];
+const KIM_LAU={1:['금루(신)','본인에게 영향'],3:['금루(처)','남편에게 영향'],6:['금루(자)','자녀에게 영향'],8:['금루(육축)','경제와 가축에 영향']};
+const GRADE=[['나쁨','bad'],['보통','mid'],['좋음','good']];
+function canRel(a,b){ // a,b: chỉ số can; trả về [mã, điểm]
+ if(mod(a-b,10)===5)return['hop',2];
+ const ea=CAN_EL[a],eb=CAN_EL[b];
+ if(ea===eb)return['hoa',1];
+ if(SINH[ea]===eb)return['sinh',2];if(SINH[eb]===ea)return['dsinh',2];
+ const same=a%2===b%2;
+ if(KHAC[ea]===eb)return same?['xung',0]:['khac',1];
+ return same?['bixung',0]:['bikhac',1];}
+function chiRel(a,b){ // [mã, điểm]
+ if((a+b)%12===1)return['luchop',2];
+ if(a!==b&&a%4===b%4)return['tamhop',2];
+ if(Math.abs(a-b)===6)return['xung',0];
+ if((a+b)%12===7)return['hai',0];
+ const hinh=[[0,3],[2,5],[5,8],[1,10],[10,7]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+ if(hinh)return['hinh',1];
+ if(a===b)return[[4,6,9,11].includes(a)?'tuhinh':'cung',1];
+ return['binh',1];}
+function hopChi(a,b){const r=chiRel(a,b)[0];return r==='luchop'||r==='tamhop';}
+function hnPerson(name,d,m,y,male){
+ const L=solar2lunar(d,m,y),{can,chi}=canChiYear(L.y),jd=jdFromDate(d,m,y);
+ const ni=napAmIdx(can,chi),ban=napAm(can,chi);
+ return{name,male,d,m,y,L,can,chi,ni,ban,dc:(jd+9)%10,dz:(jd+1)%12,mc:(L.y*12+L.m+3)%10,mz:(L.m+1)%12,phi:cungPhi(L.y,male),sinh:cungSinh(can,chi),de:DE_OF[ban.el]};}
 function compat(P){
- const C=CH,{d,m,y}=parseDate(P.date),L2=solar2lunar(d,m,y),{can:c2,chi:z2}=canChiYear(L2.y),ban2=napAm(c2,z2),male2=P.gender==='nam',q2=cungPhi(L2.y,male2);
- const rows=[];let score=0;
- const r=elRel(CH.ban.el,ban2.el);
- const rp={hoa:[1,'비화','두 사람의 명이 같은 오행이라 서로 이해하기 쉽지만 "강 대 강"이 되기 쉽습니다.'],sinh:[2,'상생','당신이 상대를 받쳐 주고 가꿔 줍니다.'],duocsinh:[2,'상생','상대가 당신을 받쳐 주고 도와줍니다.'],khac:[-2,'상극','당신이 상대를 누르기 쉬우니 양보하는 법을 배우세요.'],bikhac:[-2,'상극','상대가 당신을 누르기 쉬우니 서로의 목소리를 존중하세요.']}[r];
- score+=rp[0];rows.push(['납음 오행',`${CH.ban.name} (${CH.ban.el}) – ${ban2.name} (${ban2.el})`,rp[1],rp[0],rp[2]]);
- const canHop=mod(c2-CH.yc,10)===5,canXung=[mod(c2-CH.yc,10),mod(CH.yc-c2,10)].includes(6)&&CAN_EL[c2]!==CAN_EL[CH.yc];
- const cv=canHop?1:canXung?-1:0;score+=cv;rows.push(['천간',`${CAN[CH.yc]} – ${CAN[c2]}`,canHop?'상합':canXung?'상충':'보통',cv,canHop?'생각이 잘 통하기 쉽습니다.':canXung?'삶의 관점이 자주 다릅니다.':'충도 합도 없습니다.']);
- let zv=0,zt='보통',zd='특별한 충도 합도 없습니다.';
- if(CH.yz!==z2&&CH.yz%4===z2%4){zv=2;zt='삼합';zd='매우 잘 맞음: 뜻이 같고 사업에서 서로 돕습니다.';}
- else if((CH.yz+z2)%12===1){zv=2;zt='육합';zd='매우 잘 맞음: 끈끈하고 서로를 깊이 이해합니다.';}
- else if(Math.abs(CH.yz-z2)===6){zv=-2;zt='사행충';zd='부딪치기 쉽고 삶의 관점이 다릅니다.';}
- else if((CH.yz+z2)%12===7){zv=-1;zt='육해';zd='오해하고 서로 의심하기 쉽습니다.';}
- else if(CH.yz===z2){zv=0;zt='동갑';zd='비슷한 점이 많으니 함께 고집부리는 것을 피하세요.';}
- score+=zv;rows.push(['지지',`${CHI[CH.yz]} – ${CHI[z2]}`,zt,zv,zd]);
- const qi=quaiRel(CH.quai,q2),qv=[2,2,2,1,-1,-2,-1,-2][qi];score+=qv;
- rows.push(['궁비 팔택',`${QUAI[CH.quai][0]} – ${QUAI[q2][0]}`,DU_NIEN_NAME[qi],qv,DU_NIEN_TXT[qi]]);
- const ten=Math.max(1,Math.min(10,Math.round(5+score*0.9)));
- const verdict=ten>=8?['매우 잘 맞음','good','두 띠가 매우 잘 맞습니다. 결혼이 순조롭고 함께 사업을 일구기 쉽습니다.']:ten>=6?['꽤 잘 맞음','good','두 띠가 꽤 잘 맞습니다. 조율할 점이 몇 가지 있지만 기반이 좋습니다.']:ten>=4?['보통','mid','맞는 점과 극하는 점이 모두 있습니다. 행복은 서로를 대하는 방식에 크게 달려 있습니다.']:['해소가 필요함','bad','전통적 관점에서 충극하는 요소가 많습니다. 서로 이해하고 해소법을 실천해야 합니다.'];
- const wife=CH.male?{y:L2.y,name:P.name}:{y:CH.L.y,name:CH.inp.name};
- const remedies=[];
- if(r==='khac'||r==='bikhac'){const [a,b]=r==='khac'?[CH.ban.el,ban2.el]:[ban2.el,CH.ban.el];const mid=SINH[a];remedies.push(`오행 ${a}이 ${b}을 극함: <b>${mid}</b> 오행을 다리로 쓰세요(${a}생${mid}, ${mid}생${b}). 집을 ${EL_TXT[mid].mau.split(/[;；]/)[0]} 색으로 꾸미고 ${EL_TXT[mid].vat}을 사용하세요. ${mid} 명의 자녀도 가정의 화합을 돕습니다.`);}
- if(zv<0)remedies.push(`지지 ${zt.toLowerCase()}: 민간에서는 삼합의 상이나 물건(당신에게는 ${CHI.filter((_,i)=>i%4===CH.yz%4).join('–')}, 상대에게는 ${CHI.filter((_,i)=>i%4===z2%4).join('–')})을 두면 충이 줄어든다고 합니다. 더 중요한 것은 다툼의 규칙을 정하는 것입니다: 화가 났을 때 심한 말을 하지 않기.`);
- if(cv<0)remedies.push('천간 충: 다툼을 피하려면 두 사람이 가정과 재정에서 역할을 분명히 나누세요.');
- if(qv<0){const head=CH.male?CH.quai:q2,dn=DU_NIEN[head];remedies.push(`궁비 ${DU_NIEN_NAME[qi]}: 남편의 궁비(${QUAI[head][0]})에 따라 집, 침대 방향, 부엌을 고르세요. 좋은 방향: ${QUAI[dn[0]][2]}, ${QUAI[dn[1]][2]}, ${QUAI[dn[2]][2]}.`);}
- remedies.push('매일 저녁 대화하는 습관을 지키고 양가 가족을 존중하며 함께 재무 계획을 세우세요: 이것이 어떤 명반에도 가장 효과적인 "해소법"입니다.');
- let wy='';for(let Y=CUR_Y;Y<CUR_Y+6;Y++){const age=Y-wife.y+1,kl=[1,3,6,8].includes(age%9),{chi:yz}=canChiYear(Y),tt1=TAM_TAI[CH.yz%4].includes(yz),tt2=TAM_TAI[z2%4].includes(yz);
-  const ok=!kl&&!tt1&&!tt2;wy+=`<tr><td>${Y} ${ccName(...Object.values(canChiYear(Y)))}</td><td>${age}</td><td>${kl?'<span class="pill bad">금루</span>':'—'}</td><td>${tt1||tt2?'<span class="pill mid">삼재</span>':'—'}</td><td>${ok?'<span class="pill good">순조로움</span>':'<span class="pill mid">신중</span>'}</td></tr>`;}
- return `<div class="card"><div class="eyebrow">궁합 · ${esc(CH.inp.name)} & ${esc(P.name)}</div>
- <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(CH.yc,CH.yz)} × ${ccName(c2,z2)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">${esc(P.name)}: 음력 ${fmt(L2.d,L2.m,L2.y)}, 명 ${ban2.name}, 궁비 ${QUAI[q2][0]}.</p></div></div>
- <div class="tscroll"><table class="tbl"><thead><tr><th>요소</th><th>두 사람</th><th>관계</th><th>의미</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill ${r[3]>0?'good':r[3]<0?'bad':'mid'}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid2"><div class="card"><div class="eyebrow">조언 & 개운법</div><h3>결혼이 오래가려면</h3><ul class="clean">${remedies.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><div class="eyebrow">신부 나이에 따른 결혼 연도 (${esc(wife.name)})</div><h3>앞으로 6년</h3><div class="tscroll"><table class="tbl"><thead><tr><th>연</th><th>여성 나이</th><th>금루</th><th>삼재</th><th>결론</th></tr></thead><tbody>${wy}</tbody></table></div></div></div>`;
+ const C=CH,I=C.inp,{d,m,y}=parseDate(P.date),male2=P.gender==='nam';
+ const A=hnPerson(I.name,I.d,I.m,I.y,C.male),B=hnPerson(P.name,d,m,y,male2);
+ const same=A.male===B.male,H=A.male||same?A:B,W=H===A?B:A;
+ const crit=[];const add=(k,title,pair,sc,label,body,cls)=>crit.push({k,title,pair,sc,label,body,cls:cls||GRADE[sc][1]});
+ // 1. Ngày, tháng sinh
+ {const [dr,ds]=canRel(H.dc,W.dc),[mr,ms]=chiRel(H.mz,W.mz);
+  const dt={hop:`일간이 오합(${CAN[H.dc]} – ${CAN[W.dc]})입니다. 일상의 기질이 서로 끌리고 생활 속에서 이해하기 쉽습니다.`,sinh:`일간이 상생합니다(${CAN[H.dc]} → ${CAN[W.dc]}). 남편이 일상에서 아내의 마음을 북돋아 줍니다.`,dsinh:`일간이 상생합니다(${CAN[W.dc]} → ${CAN[H.dc]}). 아내가 일상에서 남편의 정신적 버팀목이 됩니다.`,hoa:`일간이 같은 오행입니다(${CAN[H.dc]} – ${CAN[W.dc]}). 서로 뜻을 잘 알지만 함께 고집을 부리기 쉽습니다.`,xung:`일간이 상충합니다(${CAN[H.dc]} – ${CAN[W.dc]}). 일상의 반응이 서로 달라 사소한 일로 부딪히기 쉽습니다.`,bixung:`일간이 상충합니다(${CAN[W.dc]} – ${CAN[H.dc]}). 일상의 반응이 서로 달라 사소한 일로 부딪히기 쉽습니다.`,khac:`일간 ${CAN[H.dc]}이(가) ${CAN[W.dc]}을(를) 극합니다. 남편이 아내의 말을 누르기 쉬우니 양보가 필요합니다.`,bikhac:`일간 ${CAN[W.dc]}이(가) ${CAN[H.dc]}을(를) 극합니다. 아내가 남편의 말을 누르기 쉬우니 양보가 필요합니다.`}[dr];
+  const mt=ms===2?`생월 지지 ${CHI[H.mz]} – ${CHI[W.mz]}이 합합니다. 생활 리듬과 습관이 쉽게 어우러집니다.`:ms===0?`생월 지지 ${CHI[H.mz]} – ${CHI[W.mz]}이 상충합니다. 생활 시간과 습관이 달라 합의가 필요합니다.`:`생월 지지 ${CHI[H.mz]} – ${CHI[W.mz]}은 무난합니다. 합도 충도 아닙니다.`;
+  const t=ds+ms,sc=t>=3?2:t===2?1:0;
+  add('ngay','태어난 날과 달',`${CAN[H.dc]}${CHI[H.dz]}일 / ${CHI[H.mz]}월 – ${CAN[W.dc]}${CHI[W.dz]}일 / ${CHI[W.mz]}월`,sc,GRADE[sc][0],
+   `<p>태어난 해 외에도 태어난 날(일간, 일주)은 평소의 기질을, 태어난 달은 태어날 때의 환경을 보여 줍니다. 이 두 가지는 일상생활에서의 조화를 나타냅니다.</p><ul class="tsh-ul"><li>${dt}</li><li>${mt}</li></ul>`);}
+ // 2. Thiên Can năm
+ {const [r,sc]=canRel(H.can,W.can),hc=CAN[H.can],wc=CAN[W.can];
+  const t={hop:`<b>${hc} – ${wc} 오합</b>(합화 ${HOP_HOA[Math.min(H.can,W.can)%5]}): 생각이 잘 맞고 뜻이 같아 큰 결정도 쉽게 의견이 모입니다.`,sinh:`<b>${hc}(${CAN_EL[H.can]})이 ${wc}(${CAN_EL[W.can]})을 생함</b>: 남편이 아내를 돕고 양보하여 부부가 한마음이 되기 쉽습니다.`,dsinh:`<b>${wc}(${CAN_EL[W.can]})이 ${hc}(${CAN_EL[H.can]})을 생함</b>: 아내가 남편의 뜻을 뒷받침합니다.`,hoa:`<b>${hc} – ${wc} 같은 ${CAN_EL[H.can]} 오행</b>: 생각이 비슷해 서로 잘 이해하지만 때로는 함께 보수적이 됩니다.`,xung:`<b>${hc} – ${wc} 상충</b>(남편 ${CAN_EL[H.can]}이 아내 ${CAN_EL[W.can]}을 극함, 같은 음양): 인생관이 자주 엇갈리고 남편이 강압적이 되기 쉽습니다.`,bixung:`<b>${hc} – ${wc} 상충</b>(아내 ${CAN_EL[W.can]}이 남편 ${CAN_EL[H.can]}을 극함, 같은 음양): 인생관이 자주 엇갈리고 아내가 주도하기 쉽습니다.`,khac:`<b>${hc}이 ${wc}을 극함</b>, 하지만 음양이 달라 가볍습니다. 남편이 결단력 있고 밀어붙이는 편이지만 그런대로 괜찮습니다.`,bikhac:`<b>${wc}이 ${hc}을 극함</b>, 하지만 음양이 달라 가볍습니다. 아내의 지적이 날카로울 수 있으니 남편이 귀 기울여야 합니다.`}[r];
+  add('can','생년 천간',`${hc} – ${wc}`,sc,GRADE[sc][0],`<p>생년 천간은 사상, 사고방식, 뜻을 나타냅니다. 오합이나 상생이면 한마음이 되기 쉽고, 상충(서로 극하고 음양이 같음)이면 관점이 자주 엇갈립니다.</p><p>${t}</p>`);}
+ // 3. Địa Chi năm
+ {const [r,sc]=chiRel(H.chi,W.chi),hz=CHI[H.chi],wz=CHI[W.chi];
+  const grp=CHI.filter((_,i)=>i%4===H.chi%4).join(' – ');
+  const t={luchop:`<b>${hz} – ${wz} 육합</b>: 가깝고 서로 이해하며 양보하기 쉽습니다.${(H.chi===5&&W.chi===8)||(H.chi===8&&W.chi===5)?' 다만 사–신 조합은 합이면서 형이기도 해서 가깝지만 때때로 서로 트집을 잡습니다.':''}`,tamhop:`<b>${hz} – ${wz} 삼합</b>(${grp} 조): 뜻이 같아 일과 자녀 양육에서 서로 돕습니다.`,xung:`<b>${hz} – ${wz} 육충</b>(정반대 띠): 기질이 반대여서 삶의 방식을 두고 다투기 쉽습니다.`,hai:`<b>${hz} – ${wz} 육해</b>: 오해와 의심이 생기기 쉽고 말로 상처를 주기 쉽습니다.`,hinh:`<b>${hz} – ${wz} 상형</b>: 보이지 않는 마찰과 트집이 생기기 쉬우니 부드럽게 대하세요.`,tuhinh:`<b>둘 다 ${hz}띠(자형)</b>: 서로 잘 알지만 함께 고집을 부려 스스로 힘들게 하기 쉽습니다.`,cung:`<b>둘 다 ${hz}띠</b>: 많이 닮아 서로 뜻이 잘 통하니 함께 고집부리는 것만 피하세요.`,binh:`<b>${hz} – ${wz} 무난함</b>: 합도 충도 아니니 행복은 어떻게 가꾸느냐에 달려 있습니다.`}[r];
+  add('chi','생년 지지',`${hz} (${CON_GIAP[H.chi]}) – ${wz} (${CON_GIAP[W.chi]})`,sc,GRADE[sc][0],`<p>생년 지지(띠)는 타고난 성격과 두 사람이 날마다 함께 사는 방식을 나타냅니다. 삼합과 육합은 좋고, 육충과 육해는 나쁘며, 상형은 주의가 필요합니다.</p><p>${t}</p>`);}
+ // 4. Ngũ hành nạp âm
+ const nr=elRel(H.ban.el,W.ban.el);let nsc,ntxt;
+ {const he=H.ban.el,we=W.ban.el;
+  if(nr==='sinh'){nsc=2;ntxt=`남편의 명 <b>${he}</b>이 아내의 명 <b>${we}</b>을 생합니다. 남편이 아내를 보살피고 도와 가정이 화목합니다.`;}
+  else if(nr==='duocsinh'){nsc=2;ntxt=`아내의 명 <b>${we}</b>이 남편의 명 <b>${he}</b>을 생합니다. 아내가 살림을 잘 꾸리고 남편의 성공을 돕습니다. 매우 좋습니다.`;}
+  else if(nr==='hoa'){nsc=1;ntxt=`두 사람 모두 <b>${he}</b> 명입니다(무난함). 성격이 비슷해 이해하기 쉬우니 '강 대 강'만 피하세요.`;}
+  else if(nr==='khac'){if(NAP_PHAN[W.ni]===he){nsc=2;ntxt=`남편의 명 <b>${he}</b>이 아내의 명 <b>${we}</b>을 극하지만, ${W.ban.name}는 '극을 만나 쓰임이 되는' 유형입니다(${NAP_PHAN_TXT[we]}). 극이 오히려 좋게 작용해 아내가 남편 덕에 성장합니다.`;}else{nsc=1;ntxt=`남편의 명 <b>${he}</b>이 아내의 명 <b>${we}</b>을 극합니다. 옛 관념으로는 받아들일 만하지만(남편이 주도), 남편이 부드럽게 아내를 존중해야 합니다.`;}}
+  else{if(NAP_PHAN[H.ni]===we){nsc=2;ntxt=`아내의 명 <b>${we}</b>이 남편의 명 <b>${he}</b>을 극하지만, ${H.ban.name}는 '극을 만나 쓰임이 되는' 유형입니다(${NAP_PHAN_TXT[he]}). 극이 오히려 좋게 작용해 아내가 남편의 성장을 돕습니다.`;}else{nsc=0;ntxt=`아내의 명 <b>${we}</b>이 남편의 명 <b>${he}</b>을 극합니다. 전통적으로 가장 불리하게 보며, 아내가 주도하기 쉽고 가정에 불화가 잦습니다.`;}}
+  add('nap','납음 오행',`${H.ban.name} – ${W.ban.name}`,nsc,GRADE[nsc][0],`<p>납음 오행은 육십갑자에서 태어난 해의 오행으로, 궁합에서 가장 중요하게 보는 요소입니다. 상생은 좋고, 같은 오행은 무난하며, 남편이 아내를 극하는 것은 받아들일 만하나 아내가 남편을 극하는 것은 나쁩니다. 『삼명통회』는 일부 납음이 극을 만나 오히려 쓰임이 된다고 말합니다.</p><p>${ntxt}</p><p class="muted">${esc(H.name)}: ${H.ban.name} (${H.ban.img}) · ${esc(W.name)}: ${W.ban.name} (${W.ban.img})</p>`);}
+ // 5. Cung phi
+ const pi=quaiRel(H.phi,W.phi);
+ {const sameGrp=DONG_TU.includes(H.phi)===DONG_TU.includes(W.phi);
+  add('phi','궁비(팔택)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,DN_SC[pi],DU_NIEN_NAME[pi],`<p>궁비(팔택 명궁)는 음력 생년과 성별로 계산합니다. 두 사람의 궁비를 맞추면 8가지 '유년' 중 하나가 나옵니다. 길 4가지(생기, 연년, 천의, 복위)와 흉 4가지(화해, 오귀, 육살, 절명)입니다. 궁비는 집과 침대 방향을 고를 때도 씁니다.</p><p>남편 <b>${QUAI[H.phi][0]}</b>궁(${QUAI[H.phi][1]}), 아내 <b>${QUAI[W.phi][0]}</b>궁(${QUAI[W.phi][1]}): <b>${DN_ALT[pi]}</b>. ${DN_HN[pi]}</p><p>${sameGrp?(DONG_TU.includes(H.phi)?'두 사람 모두 동사명이라 둘 다에게 맞는 집과 방향을 고르기 쉽습니다.':'두 사람 모두 서사명이라 둘 다에게 맞는 집과 방향을 고르기 쉽습니다.'):'한 사람은 동사명, 한 사람은 서사명입니다. 집의 방향은 남편 기준으로, 아내의 침대와 책상 방향은 아내의 궁비 기준으로 고르세요.'}</p>`);}
+ // 6. Cung sinh
+ const si=quaiRel(H.sinh,W.sinh);
+ add('sinh','생궁',`${QUAI[H.sinh][0]} – ${QUAI[W.sinh][0]}`,DN_SC[si],DU_NIEN_NAME[si],`<p>생궁(정궁)은 육십갑자의 태어난 해로 정하며, 같은 해에 태어난 남녀는 생궁이 같습니다(궁비와 다름). 예를 들어 갑자년생은 진궁입니다. 생궁은 타고난 인연을 나타내며, 두 사람의 생궁을 맞추면 역시 8가지 유년 중 하나가 나옵니다.</p><p>${esc(H.name)}(${ccName(H.can,H.chi)})의 생궁은 <b>${QUAI[H.sinh][0]}</b>, ${esc(W.name)}(${ccName(W.can,W.chi)})의 생궁은 <b>${QUAI[W.sinh][0]}</b>: <b>${DN_ALT[si]}</b>. ${DN_HN[si]}</p>`);
+ // 7. Cung cưới (Thể – Dụng)
+ const te=QUAI[H.phi][1],de=QUAI[W.phi][1],cr=elRel(te,de);
+ {const t={duocsinh:[2,'처생부',`아내의 궁(${de})이 남편의 궁(${te})을 생합니다. 아내가 든든한 버팀목이 되어 남편이 덕을 봅니다. 매우 좋습니다.`],hoa:[2,'비화',`두 궁이 같은 ${te} 오행입니다. 부부가 한마음이고 대등합니다. 좋습니다.`],khac:[1,'부극처',`남편의 궁(${te})이 아내의 궁(${de})을 극합니다. 남편이 가정을 이끌고 아내가 조금 손해를 봅니다. 그런대로 괜찮습니다.`],sinh:[1,'부생처',`남편의 궁(${te})이 아내의 궁(${de})을 생합니다. 남편이 아내와 자녀를 위해 애씁니다. 보통입니다.`],bikhac:[0,'처극부',`아내의 궁(${de})이 남편의 궁(${te})을 극합니다. 옛 책에서는 혼인에 가장 꺼리는 경우로 보며, 아내가 주도하기 쉽고 남편이 지치기 쉽습니다.`]}[cr];
+  add('cuoi','혼궁(체용)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>옛 책은 혼인을 볼 때 신랑의 궁비를 <b>체</b>(주인)로, 신부의 궁비를 <b>용</b>으로 삼아 두 궁의 오행이 상생인지 상극인지 봅니다. 용이 체를 생하거나 비화이면 좋고, 용이 체를 극하면(아내가 남편을 극함) 나쁩니다.</p><p>${t[2]}</p>`);}
+ // 8. Cao Ly Đầu Hình
+ const cl=+CAO_LY[H.can][W.chi];
+ {const t=[['<b>이빈천, 오별리, 육절명</b> 무리에 속합니다(흉). 돈 때문에 고생하거나 떨어져 지내거나 불화하기 쉬우니 해소가 필요합니다.'],['<b>삼영현, 사달도</b> 무리에 속합니다(평). 명분이 있고 일이 순조로우며 생활이 안정됩니다.'],['<b>일부귀</b>에 속합니다(길). 부부가 풍족하고 행복하며 가정이 화목합니다.']][cl][0];
+  add('caoly','고려두형법',`${CAN[H.can]}(남편) – ${CHI[W.chi]}(아내)`,cl,['흉','보통','길'][cl],`<p>이 방법은 고려(옛 한국)에서 전해졌으며 '남자는 천간, 여자는 지지'라는 원칙을 따릅니다. 남편의 생년 천간과 아내의 생년 지지를 맞추어 여섯 경우 중 하나가 나옵니다: 일부귀, 이빈천, 삼영현, 사달도, 오별리, 육절명.</p><p>남편 천간 <b>${CAN[H.can]}</b>, 아내 지지 <b>${CHI[W.chi]}</b>: ${t}</p>`);}
+ // 9. Ngũ Đế
+ const dh=DE_HN[H.de][W.de];
+ add('nguDe','오제 혼배',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>『옥갑정종』에 따르면 모든 생년은 납음 오행에 따라 오제 중 하나의 '자손'입니다. 금은 백제, 목은 청제, 수는 흑제, 화는 적제, 토는 황제입니다. 남편의 제와 아내의 제를 맞추어 가정의 앞날을 봅니다.</p><p>남편은 <b>${DE_GOD[H.de]}</b>의 자손, 아내는 <b>${DE_GOD[W.de]}</b>의 자손: ${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
+ // tổng hợp
+ const total=crit.reduce((s,c)=>s+c.sc,0),max=crit.length*2,ten=Math.round(total/max*10);
+ const verdict=ten>=8?['매우 잘 맞음','good','거의 모든 방법에서 두 띠가 매우 잘 맞습니다. 결혼 생활이 순탄하고 함께 기반을 다지기 쉽습니다.']:ten>=7?['꽤 잘 맞음','good','두 띠가 꽤 잘 맞습니다. 조율할 점이 몇 가지 있지만 기반이 좋습니다.']:ten>=5?['보통','mid','맞는 점과 부딪히는 점이 거의 비슷합니다. 행복은 두 사람이 서로를 어떻게 대하느냐에 크게 달려 있습니다.']:['해소가 필요함','bad','전통적인 관점에서 여러 방법이 상충을 보여 줍니다. 서로를 이해하고 아래의 해소법을 실천하세요.'];
+ const goods=crit.filter(c=>c.sc===2),bads=crit.filter(c=>c.sc===0);
+ // lời khuyên & hóa giải
+ const R=[],cr0=k=>crit.find(c=>c.k===k);
+ const kidYears=(test)=>{const out=[];for(let Y=CUR_Y;Y<CUR_Y+15&&out.length<3;Y++){if(test(Y))out.push(`${Y} (${ccName(...Object.values(canChiYear(Y)))})`);}return out.join(', ');};
+ if(cr0('nap').sc===0||(nr==='khac'&&cr0('nap').sc<2)){const [a,b]=nr==='khac'?[H.ban.el,W.ban.el]:[W.ban.el,H.ban.el],mid=SINH[a];
+  const ky=kidYears(Y=>{const c=canChiYear(Y);return napAm(c.can,c.chi).el===mid;});
+  R.push(`<b>오행 ${a}이 ${b}을 극함:</b> <b>${mid}</b>을(를) 다리로 삼으세요(${a} → ${mid}, ${mid} → ${b} 상생). 집을 ${EL_TXT[mid].mau.split(/[;；]/)[0]} 색으로 꾸미고 ${EL_TXT[mid].vat}을(를) 활용하세요.${ky?` 민간에서는 ${mid} 명의 아이를 낳으면 가정이 화목해진다고 믿습니다. 예: ${ky}년.`:''}`);}
+ if(cr0('chi').sc===0||cr0('chi').sc===1&&['hinh','tuhinh'].includes(chiRel(H.chi,W.chi)[0])){
+  const ky=kidYears(Y=>{const z=canChiYear(Y).chi;return hopChi(z,H.chi)&&hopChi(z,W.chi);})||kidYears(Y=>{const z=canChiYear(Y).chi;return(hopChi(z,H.chi)||hopChi(z,W.chi))&&chiRel(z,H.chi)[1]>0&&chiRel(z,W.chi)[1]>0;});
+  R.push(`<b>지지 ${CHI[H.chi]} – ${CHI[W.chi]}이 맞지 않음:</b> 민간에서는 각자의 삼합 띠 물건을 집에 둡니다(남편 ${CHI.filter((_,i)=>i%4===H.chi%4).join(' – ')}, 아내 ${CHI.filter((_,i)=>i%4===W.chi%4).join(' – ')}).${ky?` 두 사람 모두와 맞는 해에 아이를 가지세요. 예: ${ky}.`:''} 더 중요한 것은 다툼의 규칙을 정하는 것입니다. 화가 났을 때 심한 말을 하지 마세요.`);}
+ if(cr0('can').sc===0)R.push(`<b>천간 ${CAN[H.can]} – ${CAN[W.can]} 상충:</b> 가정과 재정에서 역할을 분명히 나누세요. 큰일은 상의하되, 결정 전에 각자 선택과 이유를 적어 보세요.`);
+ if(cr0('ngay').sc===0)R.push('<b>태어난 날과 달이 맞지 않음:</b> 처음부터 식사 시간, 수면, 집안일 등 함께하는 생활 습관을 분명하게 정해 두세요.');
+ if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
+  R.push(`<b>궁비나 생궁이 흉한 유년일 때:</b> 남편의 궁비(${QUAI[H.phi][0]})에 맞춰 집을 고르고 침대와 부엌을 배치하세요. 생기 방향 ${QUAI[dn[0]][2]}, 연년 ${QUAI[dn[2]][2]}, 천의 ${QUAI[dn[1]][2]}. 침대 머리를 연년 방향으로 두면 부부의 화목을 지킬 수 있습니다.`);}
+ if(cr0('cuoi').sc===0)R.push(`<b>혼궁에서 아내가 남편을 극함:</b> 대외적인 일은 남편이 중심이 되게 하세요. 아내는 옷이나 소지품에 ${SINH[QUAI[W.phi][1]]}(아내의 궁이 생하는 오행)을 활용하면 상극을 누그러뜨릴 수 있습니다.`);
+ if(cl===0)R.push('<b>고려법이 흉일 때:</b> 옛 책은 침실에 원앙 그림을 걸고 거실에 만년청을 두라고 권합니다. 그래도 핵심은 사랑하고 존중하며 함께 어려움을 이겨 내는 것입니다.');
+ if(dh[0]===0)R.push(`<b>오제 ${DE_NAME[H.de]} – ${DE_NAME[W.de]}이 순탄치 않음:</b> 옛 책은 복덕으로 보완하라고 합니다. 선행을 베풀고 양가에 효도하세요. 실제로는 함께 재정 계획을 세우고 비상금을 마련하세요.`);
+ R.push('<b>가장 중요한 것:</b> 매일 대화하는 습관을 지키고, 양가를 존중하며, 함께 재정 계획을 세우고 집안일을 나누세요. 궁합은 참고일 뿐이며 서로를 대하는 태도가 결혼을 오래가게 합니다.');
+ // năm cưới
+ const wifeL=W.L.y,hl=z=>mod(3-z),wy=[],lvs=[];
+ for(let Y=CUR_Y;Y<CUR_Y+8;Y++){const {can:yc,chi:yz}=canChiYear(Y),age=Y-wifeL+1,kl=KIM_LAU[age%9];
+  const tt=[H,W].filter(p=>TAM_TAI[p.chi%4].includes(yz)),xt=[H,W].filter(p=>Math.abs(p.chi-yz)===6),hy=[H,W].filter(p=>yz===hl(p.chi)||yz===mod(hl(p.chi)+6));
+  const lv=kl?0:(tt.length||xt.length)?1:hy.length?3:2;lvs.push([Y,lv]);
+  const nm=p=>esc(p===H?(same?H.name:'남편'):(same?W.name:'아내'));
+  const notes=[kl?`<span class="pill bad">${kl[0]}</span> <small>${kl[1]}</small><br>`:'',tt.length?`<span class="pill mid">삼재: ${tt.map(nm).join(', ')}</span>`:'',xt.length?`<span class="pill mid">띠 충: ${xt.map(nm).join(', ')}</span>`:'',hy.length?`<span class="pill good">홍란, 천희: ${hy.map(nm).join(', ')}</span>`:''].filter(Boolean);
+  wy.push(`<tr><td><b>${Y}</b><br><small>${ccName(yc,yz)}</small></td><td>${age}</td><td class="hn-notes">${notes.join(' ')||'—'}</td><td><span class="pill ${['bad','mid','good','good'][lv]}">${['피하세요','신중','순조로움','매우 좋음'][lv]}</span></td></tr>`);}
+ const best=(lvs.some(x=>x[1]===3)?lvs.filter(x=>x[1]===3):lvs.filter(x=>x[1]===2)).slice(0,3).map(x=>x[0]);
+ const sec=c=>`<details class="hn-c" open><summary><span>${c.title}</span><span class="pill ${c.cls}">${c.label} · ${c.sc}/2</span></summary><p class="tsh-meta">${c.pair}</p>${c.body}</details>`;
+ const prow=(l,a,b)=>`<tr><td><b>${l}</b></td><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="card"><div class="eyebrow">궁합 · ${esc(H.name)} & ${esc(W.name)}</div>
+ <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(H.can,H.chi)} × ${ccName(W.can,W.chi)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">9가지 방법 합계 ${total}/${max}점(좋음 2, 보통 1, 나쁨 0).</p></div></div>
+ ${same?'<p class="note">전통 궁합법은 남녀 한 쌍을 기준으로 만들어졌습니다. 두 사람이 같은 성별이면 앱은 당신을 \'남편\', 상대를 \'아내\'로 두고 계산하니 결과는 참고만 하세요.</p>':''}
+ <h4 class="tsh-h">생년월일 정보</h4>
+ <div class="tscroll"><table class="tbl"><thead><tr><th></th><th>${same?esc(H.name):`남편 · ${esc(H.name)}`}</th><th>${same?esc(W.name):`아내 · ${esc(W.name)}`}</th></tr></thead><tbody>
+ ${prow('양력',fmt(H.d,H.m,H.y),fmt(W.d,W.m,W.y))}${prow('음력',`${fmt(H.L.d,H.L.m,H.L.y)}${H.L.leap?' (윤달)':''}`,`${fmt(W.L.d,W.L.m,W.L.y)}${W.L.leap?' (윤달)':''}`)}
+ ${prow('연 · 월 · 일',`${ccName(H.can,H.chi)} · ${CAN[H.mc]}${CHI[H.mz]} · ${CAN[H.dc]}${CHI[H.dz]}`,`${ccName(W.can,W.chi)} · ${CAN[W.mc]}${CHI[W.mz]} · ${CAN[W.dc]}${CHI[W.dz]}`)}
+ ${prow('납음 오행',`${H.ban.name} (${H.ban.el})`,`${W.ban.name} (${W.ban.el})`)}${prow('궁비',QUAI[H.phi][0],QUAI[W.phi][0])}${prow('생궁',QUAI[H.sinh][0],QUAI[W.sinh][0])}${prow('오제',DE_NAME[H.de],DE_NAME[W.de])}
+ </tbody></table></div>
+ <h4 class="tsh-h">점수표</h4>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>방법</th><th>두 사람</th><th>결과</th><th>점수</th></tr></thead><tbody>${crit.map(c=>`<tr><td><b>${c.title}</b></td><td>${c.pair}</td><td><span class="pill ${c.cls}">${c.label}</span></td><td>${c.sc}/2</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card tsh"><div class="eyebrow">자세한 풀이</div><h3>방법별 풀이</h3>${crit.map(sec).join('')}</div>
+ <div class="card tsh"><div class="eyebrow">결론</div><h3>${verdict[0]}: ${ten}/10</h3><p>${verdict[2]}</p>
+ <div class="tsh-pair"><div class="tsh-box good"><h4>잘 맞는 점</h4>${goods.length?`<ul>${goods.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">\'좋음\'에 이른 방법이 없습니다.</p>'}</div><div class="tsh-box bad"><h4>주의할 점</h4>${bads.length?`<ul>${bads.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">\'나쁨\'인 방법이 없습니다.</p>'}</div></div>
+ <p class="muted">위 방법들은 전통 관념에 따라 태어난 해, 달, 날을 바탕으로 합니다. 태어난 시와 전체 명반(위의 부처궁)이 결혼의 모습을 더 채워 줍니다.</p></div>
+ <div class="card tsh"><div class="eyebrow">조언 & 개운법</div><h3>결혼이 오래가려면</h3><ul class="tsh-ul">${R.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><div class="eyebrow">결혼하기 좋은 해 · 신부 나이 기준(${esc(W.name)})</div><h3>앞으로 8년</h3>
+ <p class="muted">금루는 신부의 세는나이로 계산하고, 삼재와 띠 충(태세 충)은 두 사람 모두 봅니다. 홍란이나 천희가 비추는 해는 경사가 생기기 쉬운 해로 봅니다.</p>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>연</th><th>신부 세는나이</th><th>비고</th><th>결론</th></tr></thead><tbody>${wy.join('')}</tbody></table></div>
+ ${best.length?`<p><b>가장 좋은 결혼 해:</b> ${best.map(Y=>`${Y} (${ccName(...Object.values(canChiYear(Y)))})`).join(', ')}.</p>`:'<p><b>앞으로 8년 안에 아주 좋은 해가 없습니다.</b> \'신중\' 등급의 해를 고르고 결혼 날짜를 꼼꼼히 택일하세요.</p>'}
+ <p class="muted">금루에 해당하는데도 결혼하려면 민간에서는 동지 이후에 혼례를 올리거나 신부 맞이를 두 번 합니다(신랑 측이 오기 전에 신부가 먼저 집을 나섬). 구체적인 날짜는 만세력의 길흉일 보기에서 고르세요.</p></div>`;
 }
 
 function renderTV(){

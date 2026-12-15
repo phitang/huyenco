@@ -572,6 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1966,39 +1967,157 @@ function honNhan(){
  if(PARTNER&&PARTNER.date){h+=compat(PARTNER);}
  return h+'</div>';
 }
+// ===== Hợp tuổi vợ chồng: 9 phương pháp =====
+// Cung sinh (cung chính) theo Lục thập hoa giáp, nam nữ như nhau: Giáp Tý tầm Lôi (Chấn), Giáp Tuất Càn, Giáp Thân Khôn, Giáp Ngọ Ly, Giáp Thìn Tốn, Giáp Dần Cấn (Ngọc Hạp Chánh Tông)
+const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
+function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
+// Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
+const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+const DONG_TU=[1,3,4,9];
+const DN_ALT=['Sheng Qi (Vitality)','Tian Yi (Heavenly Doctor)','Yan Nian (Longevity, also called Fu De)','Fu Wei (Stability, also called Gui Hun)','Huo Hai (Mishap, also called Jue Ti)','Wu Gui (Five Ghosts)','Liu Sha (Six Killings, also called You Hun)','Jue Ming (Total Loss)'];
+const DN_SC=[2,2,2,1,0,0,0,0];
+const DN_HN=['Very auspicious: a meeting of hearts and minds, a prosperous livelihood and successful children.','Auspicious: good health, helpful patrons, plenty of resources and warm affection.','Very auspicious: a peaceful home, lasting devotion and a long life together.','Moderately auspicious: a stable, peaceful life with steady income but few breakthroughs.','Mildly inauspicious: gossip, small financial losses and disagreements over trivial things.','Inauspicious: frequent quarrels, money draining away and trouble from petty people.','Inauspicious: a bumpy relationship, frequent sulking and the risk of a third party.','Very inauspicious: a strong clash and a tendency to drift apart; other factors must compensate.'];
+// Ngũ Đế theo hành nạp âm: Kim Bạch, Mộc Thanh, Thủy Hắc, Hỏa Xích, Thổ Huỳnh
+const DE_OF={'Metal':0,'Wood':1,'Water':2,'Fire':3,'Earth':4};
+const DE_NAME=['White Emperor','Green Emperor','Black Emperor','Red Emperor','Yellow Emperor'];
+const DE_GOD=['White Emperor (Metal, West)','Green Emperor (Wood, East)','Black Emperor (Water, North)','Red Emperor (Fire, South)','Yellow Emperor (Earth, Centre)'];
+// [điểm, mức (3 rất tốt, 2 tốt, 1 bình, 0 xấu, -1 rất xấu), lời luận] theo Ngọc Hạp Chánh Tông: DE_HN[chồng][vợ]
+const DE_HN=[
+ [[2,3,'Lasting from start to finish into old age, with wealth and honour.'],[0,0,'Never wealthy, but the marriage lasts.'],[1,2,'Wealth comes if the first child is a son.'],[0,-1,'Strongly clashing, with many misfortunes.'],[2,3,'Together into old age, wealthy and honoured, from start to finish.']],
+ [[1,2,'Poor at first, gradually better off from age 30.'],[0,-1,'Not lasting; prone to separation later on.'],[2,3,'Complete happiness and wealth.'],[2,3,'Harmonious and happy.'],[2,3,'Very well off, a thriving business and many children.']],
+ [[1,2,'Business prospers once the first son is born.'],[2,3,'Harmonious, wealthy and honoured.'],[1,1,'The old books do not record this pair; by the Five Elements both are Water, a neutral match.'],[0,-1,'Strongly clashing; children are hard to raise.'],[1,2,'Hard up at first, better off from age 30.']],
+ [[0,0,'Often at odds and quarrelling.'],[2,3,'Happy and wealthy from start to finish.'],[0,-1,'Discordant, hard to sustain, prone to separation.'],[1,2,'Poor at first, later wealthy with many children.'],[1,2,'Poor at first, wealthy later.']],
+ [[1,2,'Together into old age; great wealth if the first child is a son.'],[0,-1,'Clashing; prone to separation later on.'],[0,-1,'Their destinies clash; frequent arguments.'],[2,3,'Ordinary at first; wealth and honour from age 30.'],[1,2,'Enough to live on, not lavish, but a lasting bond.']]];
+const DE_LV={3:'Very good',2:'Good',1:'Neutral',0:'Bad','-1':'Very bad'};
+// Nạp âm gặp khắc mà thành dụng (Tam Mệnh Thông Hội): chỉ số nạp âm → hành khắc nó
+const NAP_PHAN={4:'Fire',15:'Fire',12:'Water',27:'Water',20:'Water',17:'Metal',29:'Earth',21:'Earth',3:'Wood',22:'Wood',26:'Wood'};
+const NAP_PHAN_TXT={'Metal':'sword-edge and sand metal need fire to be forged into tools','Fire':'thunder fire, sky fire and lamp fire shine brighter when they meet water','Wood':'flatland wood needs metal to carve it into something useful','Water':'heavenly river water and great sea water are not afraid of earth','Earth':'roadside, great post and sand earth flourish only with trees'};
+const HOP_HOA=['Earth','Metal','Water','Wood','Fire'];
+const KIM_LAU={1:['Kim Lau – Self','affects the bride herself'],3:['Kim Lau – Spouse','affects the husband'],6:['Kim Lau – Children','affects the children'],8:['Kim Lau – Livestock','affects finances and livestock']};
+const GRADE=[['Bad','bad'],['Neutral','mid'],['Good','good']];
+function canRel(a,b){ // a,b: chỉ số can; trả về [mã, điểm]
+ if(mod(a-b,10)===5)return['hop',2];
+ const ea=CAN_EL[a],eb=CAN_EL[b];
+ if(ea===eb)return['hoa',1];
+ if(SINH[ea]===eb)return['sinh',2];if(SINH[eb]===ea)return['dsinh',2];
+ const same=a%2===b%2;
+ if(KHAC[ea]===eb)return same?['xung',0]:['khac',1];
+ return same?['bixung',0]:['bikhac',1];}
+function chiRel(a,b){ // [mã, điểm]
+ if((a+b)%12===1)return['luchop',2];
+ if(a!==b&&a%4===b%4)return['tamhop',2];
+ if(Math.abs(a-b)===6)return['xung',0];
+ if((a+b)%12===7)return['hai',0];
+ const hinh=[[0,3],[2,5],[5,8],[1,10],[10,7]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+ if(hinh)return['hinh',1];
+ if(a===b)return[[4,6,9,11].includes(a)?'tuhinh':'cung',1];
+ return['binh',1];}
+function hopChi(a,b){const r=chiRel(a,b)[0];return r==='luchop'||r==='tamhop';}
+function hnPerson(name,d,m,y,male){
+ const L=solar2lunar(d,m,y),{can,chi}=canChiYear(L.y),jd=jdFromDate(d,m,y);
+ const ni=napAmIdx(can,chi),ban=napAm(can,chi);
+ return{name,male,d,m,y,L,can,chi,ni,ban,dc:(jd+9)%10,dz:(jd+1)%12,mc:(L.y*12+L.m+3)%10,mz:(L.m+1)%12,phi:cungPhi(L.y,male),sinh:cungSinh(can,chi),de:DE_OF[ban.el]};}
 function compat(P){
- const C=CH,{d,m,y}=parseDate(P.date),L2=solar2lunar(d,m,y),{can:c2,chi:z2}=canChiYear(L2.y),ban2=napAm(c2,z2),male2=P.gender==='nam',q2=cungPhi(L2.y,male2);
- const rows=[];let score=0;
- const r=elRel(CH.ban.el,ban2.el);
- const rp={hoa:[1,'In balance','Both have the same element; easy to understand each other but "hard meets hard".'],sinh:[2,'Mutual generation','You support and nurture your partner.'],duocsinh:[2,'Mutual generation','Your partner supports and helps you.'],khac:[-2,'Mutual control','You tend to overpower your partner; learn to give way.'],bikhac:[-2,'Mutual control','Your partner tends to overpower you; respect each other\'s voice.']}[r];
- score+=rp[0];rows.push(['Na Yin elements',`${CH.ban.name} (${CH.ban.el}) – ${ban2.name} (${ban2.el})`,rp[1],rp[0],rp[2]]);
- const canHop=mod(c2-CH.yc,10)===5,canXung=[mod(c2-CH.yc,10),mod(CH.yc-c2,10)].includes(6)&&CAN_EL[c2]!==CAN_EL[CH.yc];
- const cv=canHop?1:canXung?-1:0;score+=cv;rows.push(['Heavenly stems',`${CAN[CH.yc]} – ${CAN[c2]}`,canHop?'Combine':canXung?'Clash':'Neutral',cv,canHop?'Your ideas easily harmonise.':canXung?'Your outlooks on life often differ.':'Neither clashing nor combining.']);
- let zv=0,zt='Neutral',zd='No special clash or combination.';
- if(CH.yz!==z2&&CH.yz%4===z2%4){zv=2;zt='Three Harmonies';zd='Very compatible: shared goals, supporting each other in business.';}
- else if((CH.yz+z2)%12===1){zv=2;zt='Six Harmonies';zd='Very compatible: close and understanding.';}
- else if(Math.abs(CH.yz-z2)===6){zv=-2;zt='Four-way clash';zd='Prone to clashes and different outlooks on life.';}
- else if((CH.yz+z2)%12===7){zv=-1;zt='Six Harms';zd='Prone to misunderstandings and suspicion.';}
- else if(CH.yz===z2){zv=0;zt='Same sign';zd='Very similar to each other; avoid being stubborn together.';}
- score+=zv;rows.push(['Earthly branches',`${CHI[CH.yz]} – ${CHI[z2]}`,zt,zv,zd]);
- const qi=quaiRel(CH.quai,q2),qv=[2,2,2,1,-1,-2,-1,-2][qi];score+=qv;
- rows.push(['Eight Mansions gua',`${QUAI[CH.quai][0]} – ${QUAI[q2][0]}`,DU_NIEN_NAME[qi],qv,DU_NIEN_TXT[qi]]);
- const ten=Math.max(1,Math.min(10,Math.round(5+score*0.9)));
- const verdict=ten>=8?['Very compatible','good','The two ages are very compatible; a smooth marriage, easy to build a career together.']:ten>=6?['Fairly compatible','good','The two ages are fairly compatible; a few points need balancing, but the foundation is good.']:ten>=4?['Average','mid','There are both compatible and conflicting points; happiness depends largely on how you treat each other.']:['Needs remedies','bad','Many conflicting factors by traditional views; understanding and remedies are needed.'];
- const wife=CH.male?{y:L2.y,name:P.name}:{y:CH.L.y,name:CH.inp.name};
- const remedies=[];
- if(r==='khac'||r==='bikhac'){const [a,b]=r==='khac'?[CH.ban.el,ban2.el]:[ban2.el,CH.ban.el];const mid=SINH[a];remedies.push(`Elements: ${a} overcomes ${b}: use <b>${mid}</b> as a bridge (${a} produces ${mid}, ${mid} produces ${b}). Decorate your home in ${EL_TXT[mid].mau.split(/[;；]/)[0]} and use ${EL_TXT[mid].vat}. Children with the ${mid} element also help family harmony.`);}
- if(zv<0)remedies.push(`Earthly branches ${zt.toLowerCase()}: by folk belief, placing statues or Three Harmonies objects (${CHI.filter((_,i)=>i%4===CH.yz%4).join('–')} for you, ${CHI.filter((_,i)=>i%4===z2%4).join('–')} for your partner) reduces the clash. More important is agreeing how to argue: no harsh words in anger.`);
- if(cv<0)remedies.push('Heavenly stems clash: divide roles clearly in the family and finances to avoid power struggles.');
- if(qv<0){const head=CH.male?CH.quai:q2,dn=DU_NIEN[head];remedies.push(`Gua ${DU_NIEN_NAME[qi]}: choose the house, bed and stove directions by the husband's gua (${QUAI[head][0]}): good directions ${QUAI[dn[0]][2]}, ${QUAI[dn[1]][2]}, ${QUAI[dn[2]][2]}.`);}
- remedies.push('Keep the habit of talking every evening, respect both families and plan your finances together: this is the most effective "remedy" for any chart.');
- let wy='';for(let Y=CUR_Y;Y<CUR_Y+6;Y++){const age=Y-wife.y+1,kl=[1,3,6,8].includes(age%9),{chi:yz}=canChiYear(Y),tt1=TAM_TAI[CH.yz%4].includes(yz),tt2=TAM_TAI[z2%4].includes(yz);
-  const ok=!kl&&!tt1&&!tt2;wy+=`<tr><td>${Y} ${ccName(...Object.values(canChiYear(Y)))}</td><td>${age}</td><td>${kl?'<span class="pill bad">Kim Lau</span>':'—'}</td><td>${tt1||tt2?'<span class="pill mid">Three Disasters</span>':'—'}</td><td>${ok?'<span class="pill good">Good</span>':'<span class="pill mid">Think twice</span>'}</td></tr>`;}
- return `<div class="card"><div class="eyebrow">Compatibility · ${esc(CH.inp.name)} & ${esc(P.name)}</div>
- <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(CH.yc,CH.yz)} × ${ccName(c2,z2)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">${esc(P.name)}: lunar ${fmt(L2.d,L2.m,L2.y)}, element ${ban2.name}, gua ${QUAI[q2][0]}.</p></div></div>
- <div class="tscroll"><table class="tbl"><thead><tr><th>Factor</th><th>The two of you</th><th>Relationship</th><th>Meaning</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill ${r[3]>0?'good':r[3]<0?'bad':'mid'}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid2"><div class="card"><div class="eyebrow">Advice and remedies</div><h3>For a lasting marriage</h3><ul class="clean">${remedies.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><div class="eyebrow">Wedding years by the bride's age (${esc(wife.name)})</div><h3>Next 6 years</h3><div class="tscroll"><table class="tbl"><thead><tr><th>Year</th><th>Bride's age</th><th>Kim Lau</th><th>Three Disasters</th><th>Conclusion</th></tr></thead><tbody>${wy}</tbody></table></div></div></div>`;
+ const C=CH,I=C.inp,{d,m,y}=parseDate(P.date),male2=P.gender==='nam';
+ const A=hnPerson(I.name,I.d,I.m,I.y,C.male),B=hnPerson(P.name,d,m,y,male2);
+ const same=A.male===B.male,H=A.male||same?A:B,W=H===A?B:A;
+ const crit=[];const add=(k,title,pair,sc,label,body,cls)=>crit.push({k,title,pair,sc,label,body,cls:cls||GRADE[sc][1]});
+ // 1. Ngày, tháng sinh
+ {const [dr,ds]=canRel(H.dc,W.dc),[mr,ms]=chiRel(H.mz,W.mz);
+  const dt={hop:`Day stems in a Five Combination (${CAN[H.dc]} – ${CAN[W.dc]}): your everyday temperaments attract each other and you understand each other easily at home.`,sinh:`Day stems generate each other (${CAN[H.dc]} produces ${CAN[W.dc]}): the husband lifts the wife's spirits in daily life.`,dsinh:`Day stems generate each other (${CAN[W.dc]} produces ${CAN[H.dc]}): the wife is the husband's emotional anchor in daily life.`,hoa:`Day stems of the same element (${CAN[H.dc]} – ${CAN[W.dc]}): you read each other well but can both be stubborn.`,xung:`Day stems clash (${CAN[H.dc]} – ${CAN[W.dc]}): your everyday reactions run opposite, so small things can cause friction.`,bixung:`Day stems clash (${CAN[W.dc]} – ${CAN[H.dc]}): your everyday reactions run opposite, so small things can cause friction.`,khac:`Day stem ${CAN[H.dc]} controls ${CAN[W.dc]}: the husband tends to talk over the wife; patience is needed.`,bikhac:`Day stem ${CAN[W.dc]} controls ${CAN[H.dc]}: the wife tends to talk over the husband; patience is needed.`}[dr];
+  const mt=ms===2?`Birth-month branches ${CHI[H.mz]} – ${CHI[W.mz]} combine: your daily rhythms and habits blend easily.`:ms===0?`Birth-month branches ${CHI[H.mz]} – ${CHI[W.mz]} clash: different schedules and habits; you need to agree on them.`:`Birth-month branches ${CHI[H.mz]} – ${CHI[W.mz]} are neutral: neither combining nor clashing.`;
+  const t=ds+ms,sc=t>=3?2:t===2?1:0;
+  add('ngay','Birth day and month',`${CAN[H.dc]} ${CHI[H.dz]} day / ${CHI[H.mz]} month – ${CAN[W.dc]} ${CHI[W.dz]} day / ${CHI[W.mz]} month`,sc,GRADE[sc][0],
+   `<p>Besides the birth year, the birth day (its stem, the Day Master) shows everyday temperament, and the birth month shows the environment you were born into. Together they reflect how well you get along in daily life.</p><ul class="tsh-ul"><li>${dt}</li><li>${mt}</li></ul>`);}
+ // 2. Thiên Can năm
+ {const [r,sc]=canRel(H.can,W.can),hc=CAN[H.can],wc=CAN[W.can];
+  const t={hop:`<b>${hc} – ${wc} Five Combination</b> (transforms into ${HOP_HOA[Math.min(H.can,W.can)%5]}): like-minded, sharing the same aims; big decisions are easy to agree on.`,sinh:`<b>${hc} (${CAN_EL[H.can]}) produces ${wc} (${CAN_EL[W.can]})</b>: the husband supports and gives way to the wife; you agree easily.`,dsinh:`<b>${wc} (${CAN_EL[W.can]}) produces ${hc} (${CAN_EL[H.can]})</b>: the wife backs the husband's ambitions.`,hoa:`<b>${hc} – ${wc} share the element ${CAN_EL[H.can]}</b>: similar thinking, easy understanding, though sometimes both conservative.`,xung:`<b>${hc} – ${wc} clash</b> (husband's ${CAN_EL[H.can]} controls wife's ${CAN_EL[W.can]}, same polarity): your outlooks often diverge and the husband may be overbearing.`,bixung:`<b>${hc} – ${wc} clash</b> (wife's ${CAN_EL[W.can]} controls husband's ${CAN_EL[H.can]}, same polarity): your outlooks often diverge and the wife may dominate.`,khac:`<b>${hc} controls ${wc}</b>, but with opposite polarity the clash is mild: the husband is decisive and tends to impose; still acceptable.`,bikhac:`<b>${wc} controls ${hc}</b>, but with opposite polarity the clash is mild: the wife's criticism can be sharp; the husband should listen.`}[r];
+  add('can','Heavenly Stem of the birth year',`${hc} – ${wc}`,sc,GRADE[sc][0],`<p>The birth-year stem shows your ideas, way of thinking and aims. Stems in a Five Combination or generating each other agree easily; clashing stems (controlling each other with the same polarity) often see things differently.</p><p>${t}</p>`);}
+ // 3. Địa Chi năm
+ {const [r,sc]=chiRel(H.chi,W.chi),hz=CHI[H.chi],wz=CHI[W.chi];
+  const grp=CHI.filter((_,i)=>i%4===H.chi%4).join(' – ');
+  const t={luchop:`<b>${hz} – ${wz} Six Harmony</b>: close, understanding, ready to give way to each other.${(H.chi===5&&W.chi===8)||(H.chi===8&&W.chi===5)?' The Si–Shen pair, however, is both a combination and a punishment: close, yet sometimes nitpicking.':''}`,tamhop:`<b>${hz} – ${wz} Three Harmony</b> (group ${grp}): shared aims, supporting each other in work and raising children.`,xung:`<b>${hz} – ${wz} Six Clash</b> (opposite signs): opposite temperaments, prone to arguing about how to live.`,hai:`<b>${hz} – ${wz} Six Harm</b>: prone to misunderstandings, suspicion and hurtful words.`,hinh:`<b>${hz} – ${wz} Punishment</b>: hidden friction and nitpicking; be gentle with each other.`,tuhinh:`<b>Both born in the year of ${hz} (self-punishment)</b>: you understand each other but can both be stubborn and make things hard for yourselves.`,cung:`<b>Both born in the year of ${hz}</b>: very alike and in tune; avoid being stubborn together.`,binh:`<b>${hz} – ${wz} neutral</b>: neither combining nor clashing; happiness depends on how you nurture it.`}[r];
+  add('chi','Earthly Branch of the birth year',`${hz} (${CON_GIAP[H.chi]}) – ${wz} (${CON_GIAP[W.chi]})`,sc,GRADE[sc][0],`<p>The birth-year branch (zodiac animal) describes innate character and how you live together day to day. Three Harmony and Six Harmony are good; Six Clash and Six Harm are bad; Punishment is worth watching.</p><p>${t}</p>`);}
+ // 4. Ngũ hành nạp âm
+ const nr=elRel(H.ban.el,W.ban.el);let nsc,ntxt;
+ {const he=H.ban.el,we=W.ban.el;
+  if(nr==='sinh'){nsc=2;ntxt=`Husband's element <b>${he}</b> produces wife's element <b>${we}</b>: the husband cares for and supports the wife; a peaceful home.`;}
+  else if(nr==='duocsinh'){nsc=2;ntxt=`Wife's element <b>${we}</b> produces husband's element <b>${he}</b>: the wife builds up the home and helps the husband succeed; very good.`;}
+  else if(nr==='hoa'){nsc=1;ntxt=`You share the element <b>${he}</b> (neutral): similar personalities and easy understanding; avoid "hard meeting hard".`;}
+  else if(nr==='khac'){if(NAP_PHAN[W.ni]===he){nsc=2;ntxt=`Husband's element <b>${he}</b> controls wife's element <b>${we}</b>, but ${W.ban.name} is a type that turns control into use (${NAP_PHAN_TXT[we]}): the clash becomes beneficial and the husband helps the wife grow.`;}else{nsc=1;ntxt=`Husband's element <b>${he}</b> controls wife's element <b>${we}</b>: acceptable by old standards (the husband leads), but he should be gentle and respect his wife.`;}}
+  else{if(NAP_PHAN[H.ni]===we){nsc=2;ntxt=`Wife's element <b>${we}</b> controls husband's element <b>${he}</b>, but ${H.ban.name} is a type that turns control into use (${NAP_PHAN_TXT[he]}): the clash becomes beneficial and the wife helps the husband mature.`;}else{nsc=0;ntxt=`Wife's element <b>${we}</b> controls husband's element <b>${he}</b>: traditionally the least favourable; the wife may dominate and the home can be discordant.`;}}
+  add('nap','Na Yin elements',`${H.ban.name} – ${W.ban.name}`,nsc,GRADE[nsc][0],`<p>The Na Yin element is the element of your birth year in the 60-year cycle and the most valued factor in matching a couple. Generating is good; the same element is neutral; husband controlling wife is acceptable, wife controlling husband is bad. The classic San Ming Tong Hui notes that some Na Yin types turn control into use.</p><p>${ntxt}</p><p class="muted">${esc(H.name)}: ${H.ban.name} (${H.ban.img}) · ${esc(W.name)}: ${W.ban.name} (${W.ban.img})</p>`);}
+ // 5. Cung phi
+ const pi=quaiRel(H.phi,W.phi);
+ {const sameGrp=DONG_TU.includes(H.phi)===DONG_TU.includes(W.phi);
+  add('phi','Gua number (Eight Mansions)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,DN_SC[pi],DU_NIEN_NAME[pi],`<p>The gua number (Eight Mansions life gua) is based on the lunar birth year and gender. Pairing the two gua gives one of 8 "wandering stars": 4 auspicious (Sheng Qi, Yan Nian, Tian Yi, Fu Wei) and 4 inauspicious (Huo Hai, Wu Gui, Liu Sha, Jue Ming). The gua is also used to choose house and bed directions.</p><p>Husband's gua <b>${QUAI[H.phi][0]}</b> (${QUAI[H.phi][1]}), wife's gua <b>${QUAI[W.phi][0]}</b> (${QUAI[W.phi][1]}): <b>${DN_ALT[pi]}</b>. ${DN_HN[pi]}</p><p>${sameGrp?(DONG_TU.includes(H.phi)?'You both belong to the East group: easy to choose a house and directions that suit you both.':'You both belong to the West group: easy to choose a house and directions that suit you both.'):'One of you is East group and the other West group: choose the house direction by the husband, and the wife\'s bed and desk directions by her own gua.'}</p>`);}
+ // 6. Cung sinh
+ const si=quaiRel(H.sinh,W.sinh);
+ add('sinh','Birth palace',`${QUAI[H.sinh][0]} – ${QUAI[W.sinh][0]}`,DN_SC[si],DU_NIEN_NAME[si],`<p>The birth palace (main palace) comes from the birth year in the 60-year cycle; men and women born in the same year share it (unlike the gua number). For example, anyone born in a Jia Zi year has the Zhen palace. It describes innate affinity; pairing two birth palaces also gives one of the 8 wandering stars.</p><p>${esc(H.name)} (${ccName(H.can,H.chi)}) has birth palace <b>${QUAI[H.sinh][0]}</b>, ${esc(W.name)} (${ccName(W.can,W.chi)}) has birth palace <b>${QUAI[W.sinh][0]}</b>: <b>${DN_ALT[si]}</b>. ${DN_HN[si]}</p>`);
+ // 7. Cung cưới (Thể – Dụng)
+ const te=QUAI[H.phi][1],de=QUAI[W.phi][1],cr=elRel(te,de);
+ {const t={duocsinh:[2,'Wife supports husband',`The wife's gua (${de}) produces the husband's (${te}): the wife is a solid support and the husband benefits from her; very good.`],hoa:[2,'Same element',`Both gua share the element ${te}: united and equal; good.`],khac:[1,'Husband controls wife',`The husband's gua (${te}) controls the wife's (${de}): the husband leads the family and the wife gives way a little; acceptable.`],sinh:[1,'Husband supports wife',`The husband's gua (${te}) produces the wife's (${de}): the husband spends himself caring for wife and children; ordinary.`],bikhac:[0,'Wife controls husband',`The wife's gua (${de}) controls the husband's (${te}): old books consider this the worst for a wedding; the wife may dominate and the husband grows weary.`]}[cr];
+  add('cuoi','Wedding gua (Body–Use)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>For weddings, the old books take the groom's gua as the <b>Body</b> (host) and the bride's gua as the <b>Use</b>, then check whether the two elements generate or control each other. Use producing Body, or the same element, is good; Use controlling Body (wife controlling husband) is bad.</p><p>${t[2]}</p>`);}
+ // 8. Cao Ly Đầu Hình
+ const cl=+CAO_LY[H.can][W.chi];
+ {const t=[['Falls in the group <b>Poverty, Separation, Cut-off Fate</b> (Inauspicious): money struggles, distance or discord are likely; remedies are needed.'],['Falls in the group <b>Glory, Attainment</b> (Neutral): recognition, smooth business and a stable life.'],['Falls in <b>Wealth and Honour</b> (Auspicious): a comfortable, happy couple and a warm home.']][cl][0];
+  add('caoly','Goryeo method (Cao Ly)',`${CAN[H.can]} (husband) – ${CHI[W.chi]} (wife)`,cl,['Inauspicious','Neutral','Auspicious'][cl],`<p>This method comes from Goryeo (old Korea) and follows the rule "men use the Stem, women use the Branch": the husband's birth-year stem is paired with the wife's birth-year branch, giving one of six outcomes: Wealth and Honour, Poverty, Glory, Attainment, Separation, Cut-off Fate.</p><p>Husband's stem <b>${CAN[H.can]}</b>, wife's branch <b>${CHI[W.chi]}</b>: ${t}</p>`);}
+ // 9. Ngũ Đế
+ const dh=DE_HN[H.de][W.de];
+ add('nguDe','Five Emperors marriage',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>According to the Ngoc Hap Chanh Tong almanac, each birth year is a "child" of one of the Five Emperors, set by the Na Yin element: Metal is the White Emperor, Wood the Green Emperor, Water the Black Emperor, Fire the Red Emperor, Earth the Yellow Emperor. The husband's Emperor is paired with the wife's to read the family's future.</p><p>Husband is a child of the <b>${DE_GOD[H.de]}</b>, wife a child of the <b>${DE_GOD[W.de]}</b>: ${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
+ // tổng hợp
+ const total=crit.reduce((s,c)=>s+c.sc,0),max=crit.length*2,ten=Math.round(total/max*10);
+ const verdict=ten>=8?['Very compatible','good','The two ages match very well by almost every method; a smooth marriage and an easy partnership in building a life together.']:ten>=7?['Fairly compatible','good','The two ages are fairly compatible; a few points need balancing, but the foundation is good.']:ten>=5?['Average','mid','Matches and clashes are roughly even; happiness depends largely on how you treat each other.']:['Needs remedies','bad','Several methods show clashes by traditional standards; understand each other and apply the remedies below.'];
+ const goods=crit.filter(c=>c.sc===2),bads=crit.filter(c=>c.sc===0);
+ // lời khuyên & hóa giải
+ const R=[],cr0=k=>crit.find(c=>c.k===k);
+ const kidYears=(test)=>{const out=[];for(let Y=CUR_Y;Y<CUR_Y+15&&out.length<3;Y++){if(test(Y))out.push(`${Y} (${ccName(...Object.values(canChiYear(Y)))})`);}return out.join(', ');};
+ if(cr0('nap').sc===0||(nr==='khac'&&cr0('nap').sc<2)){const [a,b]=nr==='khac'?[H.ban.el,W.ban.el]:[W.ban.el,H.ban.el],mid=SINH[a];
+  const ky=kidYears(Y=>{const c=canChiYear(Y);return napAm(c.can,c.chi).el===mid;});
+  R.push(`<b>${a} controls ${b}:</b> use <b>${mid}</b> as a bridge (${a} produces ${mid}, ${mid} produces ${b}). Decorate your home in ${EL_TXT[mid].mau.split(/[;；]/)[0]} and use ${EL_TXT[mid].vat}.${ky?` Folk belief holds that a child of the ${mid} element brings harmony to the family, for example in ${ky}.`:''}`);}
+ if(cr0('chi').sc===0||cr0('chi').sc===1&&['hinh','tuhinh'].includes(chiRel(H.chi,W.chi)[0])){
+  const ky=kidYears(Y=>{const z=canChiYear(Y).chi;return hopChi(z,H.chi)&&hopChi(z,W.chi);})||kidYears(Y=>{const z=canChiYear(Y).chi;return(hopChi(z,H.chi)||hopChi(z,W.chi))&&chiRel(z,H.chi)[1]>0&&chiRel(z,W.chi)[1]>0;});
+  R.push(`<b>Branches ${CHI[H.chi]} – ${CHI[W.chi]} don't match:</b> folk practice places each person's Three Harmony items in the home (${CHI.filter((_,i)=>i%4===H.chi%4).join(' – ')} for the husband, ${CHI.filter((_,i)=>i%4===W.chi%4).join(' – ')} for the wife).${ky?` Choose a year for children that suits you both, for example ${ky}.`:''} More important is agreeing on how to argue: no harsh words in the heat of anger.`);}
+ if(cr0('can').sc===0)R.push(`<b>Stems ${CAN[H.can]} – ${CAN[W.can]} clash:</b> divide roles clearly at home and in money matters; discuss big decisions, each writing down your choice and reasons first.`);
+ if(cr0('ngay').sc===0)R.push('<b>Birth day and month don\'t match:</b> agree on a shared routine (meal times, sleep, chores) clearly from the start.');
+ if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
+  R.push(`<b>Unfavourable wandering star in gua or birth palace:</b> choose the house and place the bed and stove by the husband's gua (${QUAI[H.phi][0]}): Sheng Qi direction ${QUAI[dn[0]][2]}, Yan Nian ${QUAI[dn[2]][2]}, Tian Yi ${QUAI[dn[1]][2]}. Point the head of the bed toward Yan Nian to keep the couple in harmony.`);}
+ if(cr0('cuoi').sc===0)R.push(`<b>Wedding gua – wife controls husband:</b> let the husband take the lead in outside affairs; the wife can use ${SINH[QUAI[W.phi][1]]} (the element her gua produces) in clothing and belongings to soften the clash.`);
+ if(cl===0)R.push('<b>Inauspicious Goryeo result:</b> the old books recommend a mandarin-duck painting in the bedroom and a Chinese evergreen (vạn niên thanh) in the living room; the core is still love, respect and facing hardships together.');
+ if(dh[0]===0)R.push(`<b>Five Emperors ${DE_NAME[H.de]} – ${DE_NAME[W.de]} unfavourable:</b> the old books value merit to balance it out: do good deeds and honour both families; in practice, plan your finances together and keep an emergency fund.`);
+ R.push('<b>Most important:</b> keep talking every day, respect both families, plan your finances together and share the housework. Compatibility methods are only a reference; how you treat each other is what makes a marriage last.');
+ // năm cưới
+ const wifeL=W.L.y,hl=z=>mod(3-z),wy=[],lvs=[];
+ for(let Y=CUR_Y;Y<CUR_Y+8;Y++){const {can:yc,chi:yz}=canChiYear(Y),age=Y-wifeL+1,kl=KIM_LAU[age%9];
+  const tt=[H,W].filter(p=>TAM_TAI[p.chi%4].includes(yz)),xt=[H,W].filter(p=>Math.abs(p.chi-yz)===6),hy=[H,W].filter(p=>yz===hl(p.chi)||yz===mod(hl(p.chi)+6));
+  const lv=kl?0:(tt.length||xt.length)?1:hy.length?3:2;lvs.push([Y,lv]);
+  const nm=p=>esc(p===H?(same?H.name:'Husband'):(same?W.name:'Wife'));
+  const notes=[kl?`<span class="pill bad">${kl[0]}</span> <small>${kl[1]}</small><br>`:'',tt.length?`<span class="pill mid">Three Disasters: ${tt.map(nm).join(', ')}</span>`:'',xt.length?`<span class="pill mid">Year clash: ${xt.map(nm).join(', ')}</span>`:'',hy.length?`<span class="pill good">Hong Luan, Tian Xi: ${hy.map(nm).join(', ')}</span>`:''].filter(Boolean);
+  wy.push(`<tr><td><b>${Y}</b><br><small>${ccName(yc,yz)}</small></td><td>${age}</td><td class="hn-notes">${notes.join(' ')||'—'}</td><td><span class="pill ${['bad','mid','good','good'][lv]}">${['Avoid','Think twice','Good','Excellent'][lv]}</span></td></tr>`);}
+ const best=(lvs.some(x=>x[1]===3)?lvs.filter(x=>x[1]===3):lvs.filter(x=>x[1]===2)).slice(0,3).map(x=>x[0]);
+ const sec=c=>`<details class="hn-c" open><summary><span>${c.title}</span><span class="pill ${c.cls}">${c.label} · ${c.sc}/2</span></summary><p class="tsh-meta">${c.pair}</p>${c.body}</details>`;
+ const prow=(l,a,b)=>`<tr><td><b>${l}</b></td><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="card"><div class="eyebrow">Compatibility · ${esc(H.name)} & ${esc(W.name)}</div>
+ <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(H.can,H.chi)} × ${ccName(W.can,W.chi)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">Total ${total}/${max} points across 9 methods (Good 2, Neutral 1, Bad 0).</p></div></div>
+ ${same?'<p class="note">Traditional compatibility methods were designed for a man and a woman. For two people of the same gender, the app takes you as the "husband" and your partner as the "wife"; treat the result as a reference.</p>':''}
+ <h4 class="tsh-h">Details by birth date</h4>
+ <div class="tscroll"><table class="tbl"><thead><tr><th></th><th>${same?esc(H.name):`Husband · ${esc(H.name)}`}</th><th>${same?esc(W.name):`Wife · ${esc(W.name)}`}</th></tr></thead><tbody>
+ ${prow('Solar date',fmt(H.d,H.m,H.y),fmt(W.d,W.m,W.y))}${prow('Lunar date',`${fmt(H.L.d,H.L.m,H.L.y)}${H.L.leap?' (leap)':''}`,`${fmt(W.L.d,W.L.m,W.L.y)}${W.L.leap?' (leap)':''}`)}
+ ${prow('Year · month · day',`${ccName(H.can,H.chi)} · ${CAN[H.mc]} ${CHI[H.mz]} · ${CAN[H.dc]} ${CHI[H.dz]}`,`${ccName(W.can,W.chi)} · ${CAN[W.mc]} ${CHI[W.mz]} · ${CAN[W.dc]} ${CHI[W.dz]}`)}
+ ${prow('Na Yin element',`${H.ban.name} (${H.ban.el})`,`${W.ban.name} (${W.ban.el})`)}${prow('Gua',QUAI[H.phi][0],QUAI[W.phi][0])}${prow('Birth palace',QUAI[H.sinh][0],QUAI[W.sinh][0])}${prow('Five Emperors',DE_NAME[H.de],DE_NAME[W.de])}
+ </tbody></table></div>
+ <h4 class="tsh-h">Scorecard</h4>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>Method</th><th>The two of you</th><th>Result</th><th>Points</th></tr></thead><tbody>${crit.map(c=>`<tr><td><b>${c.title}</b></td><td>${c.pair}</td><td><span class="pill ${c.cls}">${c.label}</span></td><td>${c.sc}/2</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card tsh"><div class="eyebrow">Detailed reading</div><h3>Method by method</h3>${crit.map(sec).join('')}</div>
+ <div class="card tsh"><div class="eyebrow">Conclusion</div><h3>${verdict[0]}: ${ten}/10</h3><p>${verdict[2]}</p>
+ <div class="tsh-pair"><div class="tsh-box good"><h4>Strengths</h4>${goods.length?`<ul>${goods.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">No method reaches Good.</p>'}</div><div class="tsh-box bad"><h4>Points to watch</h4>${bads.length?`<ul>${bads.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">No method is rated Bad.</p>'}</div></div>
+ <p class="muted">These methods follow tradition and use the birth year, month and day; the birth hour and the full chart (the Spouse palace above) add more to the picture of your marriage.</p></div>
+ <div class="card tsh"><div class="eyebrow">Advice and remedies</div><h3>For a lasting marriage</h3><ul class="tsh-ul">${R.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><div class="eyebrow">Good wedding years · by the bride's age (${esc(W.name)})</div><h3>Next 8 years</h3>
+ <p class="muted">Kim Lau is counted by the bride's lunar age; Three Disasters and year clashes (clashing Tai Sui) are checked for both; years when Hong Luan or Tian Xi shine on your branch are considered good for happy events.</p>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>Year</th><th>Bride's lunar age</th><th>Notes</th><th>Conclusion</th></tr></thead><tbody>${wy.join('')}</tbody></table></div>
+ ${best.length?`<p><b>Best wedding years:</b> ${best.map(Y=>`${Y} (${ccName(...Object.values(canChiYear(Y)))})`).join(', ')}.</p>`:'<p><b>No truly excellent year in the next 8 years;</b> you can pick a "Think twice" year and choose the wedding day carefully.</p>'}
+ <p class="muted">If the year falls on Kim Lau and you still want to marry, folk custom is to hold the wedding after the Winter Solstice, or to perform the bride-fetching ritual twice (the bride leaves home before the procession arrives). Pick the exact wedding day in Perpetual Calendar, under good and bad days.</p></div>`;
 }
 
 function renderTV(){

@@ -572,6 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1966,39 +1967,157 @@ function honNhan(){
  if(PARTNER&&PARTNER.date){h+=compat(PARTNER);}
  return h+'</div>';
 }
+// ===== Hợp tuổi vợ chồng: 9 phương pháp =====
+// Cung sinh (cung chính) theo Lục thập hoa giáp, nam nữ như nhau: Giáp Tý tầm Lôi (Chấn), Giáp Tuất Càn, Giáp Thân Khôn, Giáp Ngọ Ly, Giáp Thìn Tốn, Giáp Dần Cấn (Ngọc Hạp Chánh Tông)
+const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
+function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
+// Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
+const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+const DONG_TU=[1,3,4,9];
+const DN_ALT=['生気','天医','延年（福徳）','伏位（帰魂）','禍害（絶体）','五鬼','六殺（遊魂）','絶命'];
+const DN_SC=[2,2,2,1,0,0,0,0];
+const DN_HN=['大吉：夫婦の心がよく通じ合い、仕事は栄え、子どもも出世します。','吉：健康に恵まれ、助けてくれる人が現れ、財に困らず、愛情も深まります。','大吉：家庭は円満で、情愛は長く続き、共に長寿を全うします。','小吉：暮らしは安定して穏やか、収入も安定しますが、大きな飛躍は少なめです。','小凶：うわさやもめ事、小さな出費が多く、些細なことで意見が食い違いがちです。','凶：口論が多く、お金が出ていきやすく、たちの悪い人に邪魔されがちです。','凶：恋愛に波風が多く、すねたりしがちで、第三者が入り込みやすいです。','大凶：相剋が強く、離れやすいので、ほかの要素で補う必要があります。'];
+// Ngũ Đế theo hành nạp âm: Kim Bạch, Mộc Thanh, Thủy Hắc, Hỏa Xích, Thổ Huỳnh
+const DE_OF={'金':0,'木':1,'水':2,'火':3,'土':4};
+const DE_NAME=['白帝','青帝','黒帝','赤帝','黄帝'];
+const DE_GOD=['白帝（金、西方）','青帝（木、東方）','黒帝（水、北方）','赤帝（火、南方）','黄帝（土、中央）'];
+// [điểm, mức (3 rất tốt, 2 tốt, 1 bình, 0 xấu, -1 rất xấu), lời luận] theo Ngọc Hạp Chánh Tông: DE_HN[chồng][vợ]
+const DE_HN=[
+ [[2,3,'最初から最後まで長続きし、共白髪まで添い遂げ、富貴に恵まれます。'],[0,0,'裕福とは言えませんが、長続きします。'],[1,2,'第一子が男の子なら富貴に恵まれます。'],[0,-1,'非常に相性が悪く、災難が多くなります。'],[2,3,'最初も最後も共白髪まで添い遂げ、富貴に恵まれます。']],
+ [[1,2,'最初は貧しいものの、30歳を過ぎると次第に豊かになります。'],[0,-1,'長続きせず、のちに別れやすいです。'],[2,3,'幸せに満ち、富貴に恵まれます。'],[2,3,'仲睦まじく幸せです。'],[2,3,'とても裕福で、商売は繁盛し、財も子宝も多く恵まれます。']],
+ [[1,2,'第一子に男の子が生まれると商売が繁盛します。'],[2,3,'仲睦まじく、富貴に恵まれます。'],[1,1,'古書にはこの組み合わせの記載がありません。五行で見ると二人とも水で、可もなく不可もなしです。'],[0,-1,'非常に相性が悪く、子育てに苦労します。'],[1,2,'最初は苦しいものの、30歳を過ぎると良くなります。']],
+ [[0,0,'よく不和になり、口論が絶えません。'],[2,3,'最初から最後まで幸せで、富貴に恵まれます。'],[0,-1,'不和で長続きしにくく、離別しやすいです。'],[1,2,'最初は貧しく、のちに富貴となり子宝にも恵まれます。'],[1,2,'最初は貧しく、のちに富貴となります。']],
+ [[1,2,'共白髪まで添い遂げ、第一子が男の子なら大いに富みます。'],[0,-1,'相性が悪く、のちに別れやすいです。'],[0,-1,'運命が相剋し、口論が多くなります。'],[2,3,'最初は平凡ですが、30歳を過ぎると富貴栄華に恵まれます。'],[1,2,'暮らしに困らない程度で余裕はありませんが、長く寄り添えます。']]];
+const DE_LV={3:'とても良い',2:'良い',1:'普通',0:'悪い','-1':'とても悪い'};
+// Nạp âm gặp khắc mà thành dụng (Tam Mệnh Thông Hội): chỉ số nạp âm → hành khắc nó
+const NAP_PHAN={4:'火',15:'火',12:'水',27:'水',20:'水',17:'金',29:'土',21:'土',3:'木',22:'木',26:'木'};
+const NAP_PHAN_TXT={'金':'剣鋒金・沙中金は火で鍛えてこそ器になる','火':'霹靂火・天上火・覆灯火は水に出会うとかえって輝きを増す','木':'平地木は金で削ってこそ役に立つ材になる','水':'天河水・大海水は土にせき止められることを恐れない','土':'路傍土・大駅土・沙中土は木があってこそ豊かになる'};
+const HOP_HOA=['土','金','水','木','火'];
+const KIM_LAU={1:['金楼（身）','本人に影響'],3:['金楼（妻）','夫に影響'],6:['金楼（子）','子どもに影響'],8:['金楼（六畜）','家計や家畜に影響']};
+const GRADE=[['悪い','bad'],['普通','mid'],['良い','good']];
+function canRel(a,b){ // a,b: chỉ số can; trả về [mã, điểm]
+ if(mod(a-b,10)===5)return['hop',2];
+ const ea=CAN_EL[a],eb=CAN_EL[b];
+ if(ea===eb)return['hoa',1];
+ if(SINH[ea]===eb)return['sinh',2];if(SINH[eb]===ea)return['dsinh',2];
+ const same=a%2===b%2;
+ if(KHAC[ea]===eb)return same?['xung',0]:['khac',1];
+ return same?['bixung',0]:['bikhac',1];}
+function chiRel(a,b){ // [mã, điểm]
+ if((a+b)%12===1)return['luchop',2];
+ if(a!==b&&a%4===b%4)return['tamhop',2];
+ if(Math.abs(a-b)===6)return['xung',0];
+ if((a+b)%12===7)return['hai',0];
+ const hinh=[[0,3],[2,5],[5,8],[1,10],[10,7]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+ if(hinh)return['hinh',1];
+ if(a===b)return[[4,6,9,11].includes(a)?'tuhinh':'cung',1];
+ return['binh',1];}
+function hopChi(a,b){const r=chiRel(a,b)[0];return r==='luchop'||r==='tamhop';}
+function hnPerson(name,d,m,y,male){
+ const L=solar2lunar(d,m,y),{can,chi}=canChiYear(L.y),jd=jdFromDate(d,m,y);
+ const ni=napAmIdx(can,chi),ban=napAm(can,chi);
+ return{name,male,d,m,y,L,can,chi,ni,ban,dc:(jd+9)%10,dz:(jd+1)%12,mc:(L.y*12+L.m+3)%10,mz:(L.m+1)%12,phi:cungPhi(L.y,male),sinh:cungSinh(can,chi),de:DE_OF[ban.el]};}
 function compat(P){
- const C=CH,{d,m,y}=parseDate(P.date),L2=solar2lunar(d,m,y),{can:c2,chi:z2}=canChiYear(L2.y),ban2=napAm(c2,z2),male2=P.gender==='nam',q2=cungPhi(L2.y,male2);
- const rows=[];let score=0;
- const r=elRel(CH.ban.el,ban2.el);
- const rp={hoa:[1,'比和','二人の命が同じ五行で、理解し合いやすい反面「硬いもの同士」になりがちです。'],sinh:[2,'相生','あなたが相手を支え、育みます。'],duocsinh:[2,'相生','相手があなたを支え、助けてくれます。'],khac:[-2,'相剋','あなたが相手を押さえつけがちなので、譲ることを学びましょう。'],bikhac:[-2,'相剋','相手があなたを押さえつけがちなので、互いの声を尊重しましょう。']}[r];
- score+=rp[0];rows.push(['納音五行',`${CH.ban.name} (${CH.ban.el}) – ${ban2.name} (${ban2.el})`,rp[1],rp[0],rp[2]]);
- const canHop=mod(c2-CH.yc,10)===5,canXung=[mod(c2-CH.yc,10),mod(CH.yc-c2,10)].includes(6)&&CAN_EL[c2]!==CAN_EL[CH.yc];
- const cv=canHop?1:canXung?-1:0;score+=cv;rows.push(['天干',`${CAN[CH.yc]} – ${CAN[c2]}`,canHop?'相合':canXung?'相冲':'普通',cv,canHop?'考え方が通じ合いやすいでしょう。':canXung?'人生観が違うことが多いでしょう。':'冲も合もありません。']);
- let zv=0,zt='普通',zd='特別な冲も合もありません。';
- if(CH.yz!==z2&&CH.yz%4===z2%4){zv=2;zt='三合';zd='とても相性が良い：志が同じで、仕事で助け合えます。';}
- else if((CH.yz+z2)%12===1){zv=2;zt='六合';zd='とても相性が良い：絆が深く、深く理解し合えます。';}
- else if(Math.abs(CH.yz-z2)===6){zv=-2;zt='四行冲';zd='ぶつかりやすく、人生観が異なります。';}
- else if((CH.yz+z2)%12===7){zv=-1;zt='六害';zd='誤解し、疑い合いやすいでしょう。';}
- else if(CH.yz===z2){zv=0;zt='同い年';zd='似ている点が多いので、二人そろって意地を張るのは避けましょう。';}
- score+=zv;rows.push(['地支',`${CHI[CH.yz]} – ${CHI[z2]}`,zt,zv,zd]);
- const qi=quaiRel(CH.quai,q2),qv=[2,2,2,1,-1,-2,-1,-2][qi];score+=qv;
- rows.push(['宮卦八宅',`${QUAI[CH.quai][0]} – ${QUAI[q2][0]}`,DU_NIEN_NAME[qi],qv,DU_NIEN_TXT[qi]]);
- const ten=Math.max(1,Math.min(10,Math.round(5+score*0.9)));
- const verdict=ten>=8?['とても良い相性','good','二人の年回りはとても相性が良いです。結婚は順調で、一緒に事業を築きやすいでしょう。']:ten>=6?['まずまずの相性','good','二人の年回りはまずまず相性が良いです。調整すべき点はいくつかありますが、土台は良好です。']:ten>=4?['普通','mid','合う点と剋する点の両方があります。幸せは互いの接し方に大きく左右されます。']:['対処が必要','bad','伝統的な考え方では衝突する要素が多くあります。理解し合い、対処法を取り入れる必要があります。'];
- const wife=CH.male?{y:L2.y,name:P.name}:{y:CH.L.y,name:CH.inp.name};
- const remedies=[];
- if(r==='khac'||r==='bikhac'){const [a,b]=r==='khac'?[CH.ban.el,ban2.el]:[ban2.el,CH.ban.el];const mid=SINH[a];remedies.push(`五行で${a}が${b}を剋す：<b>${mid}</b>の五行を橋渡しに使いましょう（${a}生${mid}、${mid}生${b}）。家を${EL_TXT[mid].mau.split(/[;；]/)[0]}の色で飾り、${EL_TXT[mid].vat}を使いましょう。${mid}の命の子どもも家庭の調和を助けます。`);}
- if(zv<0)remedies.push(`地支${zt.toLowerCase()}：民間では三合の像や縁起物（あなたには${CHI.filter((_,i)=>i%4===CH.yz%4).join('–')}、相手には${CHI.filter((_,i)=>i%4===z2%4).join('–')}）を置くと冲が和らぐとされます。より大切なのは口論のルールを決めること：怒っているときにきつい言葉を言わないことです。`);
- if(cv<0)remedies.push('天干の冲：主導権争いを避けるため、家庭とお金のことで二人の役割をはっきり分けましょう。');
- if(qv<0){const head=CH.male?CH.quai:q2,dn=DU_NIEN[head];remedies.push(`宮卦${DU_NIEN_NAME[qi]}：夫の宮卦（${QUAI[head][0]}）に合わせて家、ベッドの向き、台所を選びましょう。吉方位：${QUAI[dn[0]][2]}、${QUAI[dn[1]][2]}、${QUAI[dn[2]][2]}。`);}
- remedies.push('毎晩話す習慣を続け、双方の家族を尊重し、一緒に資金計画を立てましょう：これがどんな命盤にも最も効く「対処法」です。');
- let wy='';for(let Y=CUR_Y;Y<CUR_Y+6;Y++){const age=Y-wife.y+1,kl=[1,3,6,8].includes(age%9),{chi:yz}=canChiYear(Y),tt1=TAM_TAI[CH.yz%4].includes(yz),tt2=TAM_TAI[z2%4].includes(yz);
-  const ok=!kl&&!tt1&&!tt2;wy+=`<tr><td>${Y} ${ccName(...Object.values(canChiYear(Y)))}</td><td>${age}</td><td>${kl?'<span class="pill bad">金楼</span>':'—'}</td><td>${tt1||tt2?'<span class="pill mid">三災</span>':'—'}</td><td>${ok?'<span class="pill good">順調</span>':'<span class="pill mid">要検討</span>'}</td></tr>`;}
- return `<div class="card"><div class="eyebrow">相性 · ${esc(CH.inp.name)} & ${esc(P.name)}</div>
- <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(CH.yc,CH.yz)} × ${ccName(c2,z2)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">${esc(P.name)}：旧暦 ${fmt(L2.d,L2.m,L2.y)}、命 ${ban2.name}、宮卦 ${QUAI[q2][0]}。</p></div></div>
- <div class="tscroll"><table class="tbl"><thead><tr><th>要素</th><th>二人</th><th>関係</th><th>意味</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill ${r[3]>0?'good':r[3]<0?'bad':'mid'}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid2"><div class="card"><div class="eyebrow">アドバイス & 開運法</div><h3>結婚を長続きさせるために</h3><ul class="clean">${remedies.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><div class="eyebrow">新婦の年齢による結婚の年（${esc(wife.name)}）</div><h3>今後6年</h3><div class="tscroll"><table class="tbl"><thead><tr><th>年</th><th>女性の年齢</th><th>金楼</th><th>三災</th><th>結論</th></tr></thead><tbody>${wy}</tbody></table></div></div></div>`;
+ const C=CH,I=C.inp,{d,m,y}=parseDate(P.date),male2=P.gender==='nam';
+ const A=hnPerson(I.name,I.d,I.m,I.y,C.male),B=hnPerson(P.name,d,m,y,male2);
+ const same=A.male===B.male,H=A.male||same?A:B,W=H===A?B:A;
+ const crit=[];const add=(k,title,pair,sc,label,body,cls)=>crit.push({k,title,pair,sc,label,body,cls:cls||GRADE[sc][1]});
+ // 1. Ngày, tháng sinh
+ {const [dr,ds]=canRel(H.dc,W.dc),[mr,ms]=chiRel(H.mz,W.mz);
+  const dt={hop:`日干が五合（${CAN[H.dc]} – ${CAN[W.dc]}）です。普段の気性が引き合い、暮らしの中で理解し合いやすいです。`,sinh:`日干が相生です（${CAN[H.dc]}が${CAN[W.dc]}を生ず）。夫が日々の暮らしで妻の心を支えます。`,dsinh:`日干が相生です（${CAN[W.dc]}が${CAN[H.dc]}を生ず）。妻が日々の暮らしで夫の心の支えになります。`,hoa:`日干が同じ五行です（${CAN[H.dc]} – ${CAN[W.dc]}）。気持ちは通じ合いますが、そろって頑固になりがちです。`,xung:`日干が相冲です（${CAN[H.dc]} – ${CAN[W.dc]}）。普段の反応が正反対で、小さなことで衝突しやすいです。`,bixung:`日干が相冲です（${CAN[W.dc]} – ${CAN[H.dc]}）。普段の反応が正反対で、小さなことで衝突しやすいです。`,khac:`日干の${CAN[H.dc]}が${CAN[W.dc]}を剋します。夫が妻の話をさえぎりがちなので、譲り合いが必要です。`,bikhac:`日干の${CAN[W.dc]}が${CAN[H.dc]}を剋します。妻が夫の話をさえぎりがちなので、譲り合いが必要です。`}[dr];
+  const mt=ms===2?`生まれ月の地支${CHI[H.mz]} – ${CHI[W.mz]}が合です。生活リズムや習慣がなじみやすいです。`:ms===0?`生まれ月の地支${CHI[H.mz]} – ${CHI[W.mz]}が冲です。時間の使い方や習慣が違うので、話し合いが必要です。`:`生まれ月の地支${CHI[H.mz]} – ${CHI[W.mz]}は可もなく不可もなく、合でも冲でもありません。`;
+  const t=ds+ms,sc=t>=3?2:t===2?1:0;
+  add('ngay','生まれた日と月',`${CAN[H.dc]}${CHI[H.dz]}日／${CHI[H.mz]}月 – ${CAN[W.dc]}${CHI[W.dz]}日／${CHI[W.mz]}月`,sc,GRADE[sc][0],
+   `<p>生まれ年のほか、生まれた日（日干、日主とも）は普段の気性を、生まれた月は生まれたときの環境を表します。この二つは日々の暮らしでの調和を示します。</p><ul class="tsh-ul"><li>${dt}</li><li>${mt}</li></ul>`);}
+ // 2. Thiên Can năm
+ {const [r,sc]=canRel(H.can,W.can),hc=CAN[H.can],wc=CAN[W.can];
+  const t={hop:`<b>${hc} – ${wc}の五合</b>（化して${HOP_HOA[Math.min(H.can,W.can)%5]}）：考え方が通じ合い、同じ志を持ち、大きな決断もまとまりやすいです。`,sinh:`<b>${hc}（${CAN_EL[H.can]}）が${wc}（${CAN_EL[W.can]}）を生ず</b>：夫が妻を支え、譲ってあげるので、夫婦の心がまとまりやすいです。`,dsinh:`<b>${wc}（${CAN_EL[W.can]}）が${hc}（${CAN_EL[H.can]}）を生ず</b>：妻が夫の志を後押しします。`,hoa:`<b>${hc} – ${wc}は同じ${CAN_EL[H.can]}</b>：考え方が似ていて理解し合いやすいものの、時にそろって保守的になります。`,xung:`<b>${hc} – ${wc}は相冲</b>（夫の${CAN_EL[H.can]}が妻の${CAN_EL[W.can]}を剋す、陰陽が同じ）：人生観が食い違いやすく、夫が押しつけがちです。`,bixung:`<b>${hc} – ${wc}は相冲</b>（妻の${CAN_EL[W.can]}が夫の${CAN_EL[H.can]}を剋す、陰陽が同じ）：人生観が食い違いやすく、妻が主導しがちです。`,khac:`<b>${hc}が${wc}を剋す</b>ものの、陰陽が異なるので軽めです。夫は決断力があり押しつけがちですが、許容範囲です。`,bikhac:`<b>${wc}が${hc}を剋す</b>ものの、陰陽が異なるので軽めです。妻の指摘が厳しくなりがちなので、夫は耳を傾けましょう。`}[r];
+  add('can','生年の天干',`${hc} – ${wc}`,sc,GRADE[sc][0],`<p>生年の天干は考え方や志を表します。五合や相生なら心を合わせやすく、相冲（剋し合い、陰陽が同じ）なら意見が食い違いがちです。</p><p>${t}</p>`);}
+ // 3. Địa Chi năm
+ {const [r,sc]=chiRel(H.chi,W.chi),hz=CHI[H.chi],wz=CHI[W.chi];
+  const grp=CHI.filter((_,i)=>i%4===H.chi%4).join(' – ');
+  const t={luchop:`<b>${hz} – ${wz}の六合</b>：親密で理解し合い、譲り合いやすいです。${(H.chi===5&&W.chi===8)||(H.chi===8&&W.chi===5)?' ただし巳と申は合でありながら刑でもあり、親密でも時に揚げ足を取り合います。':''}`,tamhop:`<b>${hz} – ${wz}の三合</b>（${grp}の組）：志が同じで、仕事や子育てで助け合えます。`,xung:`<b>${hz} – ${wz}の六冲</b>（向かい合う干支）：気性が正反対で、生き方をめぐって言い争いがちです。`,hai:`<b>${hz} – ${wz}の六害</b>：誤解や疑いが生じやすく、言葉で傷つけ合いがちです。`,hinh:`<b>${hz} – ${wz}の相刑</b>：見えない摩擦や揚げ足取りが起こりやすいので、やさしく接しましょう。`,tuhinh:`<b>二人とも${hz}年生まれ（自刑）</b>：分かり合えますが、そろって頑固になり、自分たちを苦しめがちです。`,cung:`<b>二人とも${hz}年生まれ</b>：よく似ていて通じ合えます。そろって意地を張らないようにしましょう。`,binh:`<b>${hz} – ${wz}は平和</b>：合でも冲でもなく、幸せは二人の育て方次第です。`}[r];
+  add('chi','生年の地支',`${hz} (${CON_GIAP[H.chi]}) – ${wz} (${CON_GIAP[W.chi]})`,sc,GRADE[sc][0],`<p>生年の地支（干支の動物）は生まれ持った性格と、日々の暮らし方を表します。三合・六合は良く、六冲・六害は悪く、相刑は注意が必要です。</p><p>${t}</p>`);}
+ // 4. Ngũ hành nạp âm
+ const nr=elRel(H.ban.el,W.ban.el);let nsc,ntxt;
+ {const he=H.ban.el,we=W.ban.el;
+  if(nr==='sinh'){nsc=2;ntxt=`夫の命<b>${he}</b>が妻の命<b>${we}</b>を生じます。夫が妻を気遣い支え、家庭は円満です。`;}
+  else if(nr==='duocsinh'){nsc=2;ntxt=`妻の命<b>${we}</b>が夫の命<b>${he}</b>を生じます。妻が家を切り盛りし、夫の成功を助けます。とても良い組み合わせです。`;}
+  else if(nr==='hoa'){nsc=1;ntxt=`二人とも<b>${he}</b>の命です（平和）。性格が似ていて理解し合いやすいので、「硬いもの同士のぶつかり合い」は避けましょう。`;}
+  else if(nr==='khac'){if(NAP_PHAN[W.ni]===he){nsc=2;ntxt=`夫の命<b>${he}</b>が妻の命<b>${we}</b>を剋しますが、${W.ban.name}は「剋されて役に立つ」タイプです（${NAP_PHAN_TXT[we]}）。剋がかえって吉となり、妻は夫に磨かれて成長します。`;}else{nsc=1;ntxt=`夫の命<b>${he}</b>が妻の命<b>${we}</b>を剋します。昔の考えでは許容範囲（夫が主導）ですが、夫はやさしく妻を尊重しましょう。`;}}
+  else{if(NAP_PHAN[H.ni]===we){nsc=2;ntxt=`妻の命<b>${we}</b>が夫の命<b>${he}</b>を剋しますが、${H.ban.name}は「剋されて役に立つ」タイプです（${NAP_PHAN_TXT[he]}）。剋がかえって吉となり、妻が夫の成長を助けます。`;}else{nsc=0;ntxt=`妻の命<b>${we}</b>が夫の命<b>${he}</b>を剋します。伝統的に最も不利とされ、妻が主導しがちで、家庭に不和が起こりやすいです。`;}}
+  add('nap','納音五行',`${H.ban.name} – ${W.ban.name}`,nsc,GRADE[nsc][0],`<p>納音は六十干支における生まれ年の五行で、相性を見るとき最も重視される要素です。相生は良く、同じ五行は可もなく不可もなし、夫が妻を剋すのは許容範囲ですが、妻が夫を剋すのは悪いとされます。『三命通会』は、剋されてかえって役に立つ納音があると記しています。</p><p>${ntxt}</p><p class="muted">${esc(H.name)}：${H.ban.name} (${H.ban.img}) · ${esc(W.name)}：${W.ban.name} (${W.ban.img})</p>`);}
+ // 5. Cung phi
+ const pi=quaiRel(H.phi,W.phi);
+ {const sameGrp=DONG_TU.includes(H.phi)===DONG_TU.includes(W.phi);
+  add('phi','宮卦（八宅）',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,DN_SC[pi],DU_NIEN_NAME[pi],`<p>宮卦（八宅の本命卦）は旧暦の生まれ年と性別で決まります。二人の宮卦を組み合わせると8つの「遊年」のいずれかになります。吉が4つ（生気、延年、天医、伏位）、凶が4つ（禍害、五鬼、六殺、絶命）です。宮卦は家やベッドの向きを選ぶときにも使います。</p><p>夫は<b>${QUAI[H.phi][0]}</b>（${QUAI[H.phi][1]}）、妻は<b>${QUAI[W.phi][0]}</b>（${QUAI[W.phi][1]}）：<b>${DN_ALT[pi]}</b>。${DN_HN[pi]}</p><p>${sameGrp?(DONG_TU.includes(H.phi)?'二人とも東四命なので、二人に合う家や方位を選びやすいです。':'二人とも西四命なので、二人に合う家や方位を選びやすいです。'):'一人は東四命、もう一人は西四命です。家の向きは夫に合わせ、妻のベッドや机の向きは妻の宮卦で選びましょう。'}</p>`);}
+ // 6. Cung sinh
+ const si=quaiRel(H.sinh,W.sinh);
+ add('sinh','生宮',`${QUAI[H.sinh][0]} – ${QUAI[W.sinh][0]}`,DN_SC[si],DU_NIEN_NAME[si],`<p>生宮（正宮）は六十干支の生まれ年で決まり、同じ年に生まれた男女は同じ生宮になります（宮卦とは異なります）。たとえば甲子年生まれは震宮です。生宮は生まれつきの縁を表し、二人の生宮を組み合わせると、やはり8つの遊年のいずれかになります。</p><p>${esc(H.name)}（${ccName(H.can,H.chi)}）の生宮は<b>${QUAI[H.sinh][0]}</b>、${esc(W.name)}（${ccName(W.can,W.chi)}）の生宮は<b>${QUAI[W.sinh][0]}</b>：<b>${DN_ALT[si]}</b>。${DN_HN[si]}</p>`);
+ // 7. Cung cưới (Thể – Dụng)
+ const te=QUAI[H.phi][1],de=QUAI[W.phi][1],cr=elRel(te,de);
+ {const t={duocsinh:[2,'妻が夫を生ず',`妻の卦（${de}）が夫の卦（${te}）を生じます。妻がしっかりした支えとなり、夫は妻のおかげで助かります。とても良いです。`],hoa:[2,'比和',`二つの卦は同じ${te}です。夫婦は心を一つにし、対等です。良い組み合わせです。`],khac:[1,'夫が妻を剋す',`夫の卦（${te}）が妻の卦（${de}）を剋します。夫が家庭を仕切り、妻が少し損をします。まずまずです。`],sinh:[1,'夫が妻を生ず',`夫の卦（${te}）が妻の卦（${de}）を生じます。夫が妻子のために心を砕きます。普通です。`],bikhac:[0,'妻が夫を剋す',`妻の卦（${de}）が夫の卦（${te}）を剋します。古書では結婚で最も忌むとされ、妻が主導しがちで、夫は疲れやすくなります。`]}[cr];
+  add('cuoi','婚宮（体用）',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>古書では結婚を見るとき、新郎の宮卦を<b>体</b>（主）、新婦の宮卦を<b>用</b>とし、二つの五行が相生か相剋かを見ます。用が体を生じるか比和なら良く、用が体を剋す（妻が夫を剋す）と悪いとされます。</p><p>${t[2]}</p>`);}
+ // 8. Cao Ly Đầu Hình
+ const cl=+CAO_LY[H.can][W.chi];
+ {const t=[['<b>二貧賤、五別離、六絶命</b>の組に入ります（凶）。お金の苦労、離れ離れ、不和が起こりやすいので、対処が必要です。'],['<b>三栄顕、四達道</b>の組に入ります（平）。社会的な地位を得て、仕事は順調、暮らしも安定します。'],['<b>一富貴</b>に当たります（吉）。夫婦は豊かで幸せ、家庭も円満です。']][cl][0];
+  add('caoly','高麗頭形法',`${CAN[H.can]}（夫）– ${CHI[W.chi]}（妻）`,cl,['凶','普通','吉'][cl],`<p>この方法は高麗（昔の朝鮮）に由来し、「男は干、女は支を用いる」という原則に従います。夫の生年の天干と妻の生年の地支を組み合わせ、六つの結果のいずれかになります：一富貴、二貧賤、三栄顕、四達道、五別離、六絶命。</p><p>夫の天干<b>${CAN[H.can]}</b>、妻の地支<b>${CHI[W.chi]}</b>：${t}</p>`);}
+ // 9. Ngũ Đế
+ const dh=DE_HN[H.de][W.de];
+ add('nguDe','五帝の婚配',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>『玉匣正宗』によると、どの生まれ年も納音の五行によって五帝いずれかの「子」とされます。金は白帝、木は青帝、水は黒帝、火は赤帝、土は黄帝です。夫の帝と妻の帝を組み合わせて、家庭の行く末を占います。</p><p>夫は<b>${DE_GOD[H.de]}</b>の子、妻は<b>${DE_GOD[W.de]}</b>の子：${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
+ // tổng hợp
+ const total=crit.reduce((s,c)=>s+c.sc,0),max=crit.length*2,ten=Math.round(total/max*10);
+ const verdict=ten>=8?['とても良い相性','good','ほとんどの方法で二人の年回りはとても良い相性です。結婚生活は順調で、共に生活を築きやすいでしょう。']:ten>=7?['まずまずの相性','good','二人の年回りはまずまず相性が良いです。調整すべき点はいくつかありますが、土台は良好です。']:ten>=5?['普通','mid','合う点と合わない点がほぼ半々です。幸せは二人の接し方に大きく左右されます。']:['対処が必要','bad','伝統的な見方では、いくつもの方法で相性の悪さが出ています。お互いを理解し、下の対処法を取り入れましょう。'];
+ const goods=crit.filter(c=>c.sc===2),bads=crit.filter(c=>c.sc===0);
+ // lời khuyên & hóa giải
+ const R=[],cr0=k=>crit.find(c=>c.k===k);
+ const kidYears=(test)=>{const out=[];for(let Y=CUR_Y;Y<CUR_Y+15&&out.length<3;Y++){if(test(Y))out.push(`${Y} (${ccName(...Object.values(canChiYear(Y)))})`);}return out.join('、');};
+ if(cr0('nap').sc===0||(nr==='khac'&&cr0('nap').sc<2)){const [a,b]=nr==='khac'?[H.ban.el,W.ban.el]:[W.ban.el,H.ban.el],mid=SINH[a];
+  const ky=kidYears(Y=>{const c=canChiYear(Y);return napAm(c.can,c.chi).el===mid;});
+  R.push(`<b>五行の${a}が${b}を剋す：</b><b>${mid}</b>を橋渡しにしましょう（${a}が${mid}を生じ、${mid}が${b}を生じる）。家を${EL_TXT[mid].mau.split(/[;；]/)[0]}の色で飾り、${EL_TXT[mid].vat}を取り入れましょう。${ky?` 民間では${mid}の命の子が生まれると家庭が円満になると信じられています。例：${ky}年。`:''}`);}
+ if(cr0('chi').sc===0||cr0('chi').sc===1&&['hinh','tuhinh'].includes(chiRel(H.chi,W.chi)[0])){
+  const ky=kidYears(Y=>{const z=canChiYear(Y).chi;return hopChi(z,H.chi)&&hopChi(z,W.chi);})||kidYears(Y=>{const z=canChiYear(Y).chi;return(hopChi(z,H.chi)||hopChi(z,W.chi))&&chiRel(z,H.chi)[1]>0&&chiRel(z,W.chi)[1]>0;});
+  R.push(`<b>地支${CHI[H.chi]} – ${CHI[W.chi]}が合わない：</b>民間では、それぞれの三合の干支の置物を家に飾ります（夫は${CHI.filter((_,i)=>i%4===H.chi%4).join(' – ')}、妻は${CHI.filter((_,i)=>i%4===W.chi%4).join(' – ')}）。${ky?` 二人どちらとも相性の良い年に子どもを授かるようにしましょう。例：${ky}。`:''}より大切なのは、けんかのルールを決めることです。かっとなったときにきつい言葉を言わないようにしましょう。`);}
+ if(cr0('can').sc===0)R.push(`<b>天干${CAN[H.can]} – ${CAN[W.can]}が相冲：</b>家庭やお金の役割分担をはっきりさせましょう。大きなことは話し合い、決める前にそれぞれ選択と理由を書き出しましょう。`);
+ if(cr0('ngay').sc===0)R.push('<b>生まれた日と月が合わない：</b>食事や睡眠、家事などの生活リズムを、最初からはっきり話し合って決めておきましょう。');
+ if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
+  R.push(`<b>宮卦や生宮が凶の遊年のとき：</b>夫の宮卦（${QUAI[H.phi][0]}）に合わせて家を選び、ベッドやコンロを配置しましょう。生気の方位は${QUAI[dn[0]][2]}、延年は${QUAI[dn[2]][2]}、天医は${QUAI[dn[1]][2]}です。ベッドの頭を延年の方位に向けると、夫婦の和が保たれます。`);}
+ if(cr0('cuoi').sc===0)R.push(`<b>婚宮で妻が夫を剋す：</b>対外的なことは夫が中心になるようにしましょう。妻は服や持ち物に${SINH[QUAI[W.phi][1]]}（妻の卦が生じる五行）を取り入れると、相剋を和らげられます。`);
+ if(cl===0)R.push('<b>高麗法が凶のとき：</b>古書では寝室におしどりの絵を飾り、居間に万年青（オモト）を置くよう勧めています。それでも大切なのは、愛し合い、尊重し、共に困難を乗り越えることです。');
+ if(dh[0]===0)R.push(`<b>五帝${DE_NAME[H.de]} – ${DE_NAME[W.de]}が不順：</b>古書では徳を積んで補うことを重んじます。善い行いをし、両家を大切にしましょう。現実的には、家計を一緒に計画し、緊急資金を用意しておきましょう。`);
+ R.push('<b>いちばん大切なこと：</b>毎日話す習慣を持ち、両家を大切にし、家計を一緒に計画して家事を分担しましょう。相性占いはあくまで参考で、結婚を長続きさせるのは二人の接し方です。');
+ // năm cưới
+ const wifeL=W.L.y,hl=z=>mod(3-z),wy=[],lvs=[];
+ for(let Y=CUR_Y;Y<CUR_Y+8;Y++){const {can:yc,chi:yz}=canChiYear(Y),age=Y-wifeL+1,kl=KIM_LAU[age%9];
+  const tt=[H,W].filter(p=>TAM_TAI[p.chi%4].includes(yz)),xt=[H,W].filter(p=>Math.abs(p.chi-yz)===6),hy=[H,W].filter(p=>yz===hl(p.chi)||yz===mod(hl(p.chi)+6));
+  const lv=kl?0:(tt.length||xt.length)?1:hy.length?3:2;lvs.push([Y,lv]);
+  const nm=p=>esc(p===H?(same?H.name:'夫'):(same?W.name:'妻'));
+  const notes=[kl?`<span class="pill bad">${kl[0]}</span> <small>${kl[1]}</small><br>`:'',tt.length?`<span class="pill mid">三災：${tt.map(nm).join('、')}</span>`:'',xt.length?`<span class="pill mid">年の冲：${xt.map(nm).join('、')}</span>`:'',hy.length?`<span class="pill good">紅鸞、天喜：${hy.map(nm).join('、')}</span>`:''].filter(Boolean);
+  wy.push(`<tr><td><b>${Y}</b><br><small>${ccName(yc,yz)}</small></td><td>${age}</td><td class="hn-notes">${notes.join(' ')||'—'}</td><td><span class="pill ${['bad','mid','good','good'][lv]}">${['避けるべき','要検討','順調','大吉'][lv]}</span></td></tr>`);}
+ const best=(lvs.some(x=>x[1]===3)?lvs.filter(x=>x[1]===3):lvs.filter(x=>x[1]===2)).slice(0,3).map(x=>x[0]);
+ const sec=c=>`<details class="hn-c" open><summary><span>${c.title}</span><span class="pill ${c.cls}">${c.label} · ${c.sc}/2</span></summary><p class="tsh-meta">${c.pair}</p>${c.body}</details>`;
+ const prow=(l,a,b)=>`<tr><td><b>${l}</b></td><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="card"><div class="eyebrow">相性 · ${esc(H.name)} & ${esc(W.name)}</div>
+ <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(H.can,H.chi)} × ${ccName(W.can,W.chi)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">9つの方法で合計${total}/${max}点（良い2、普通1、悪い0）。</p></div></div>
+ ${same?'<p class="note">伝統的な相性の見方は男女の組み合わせを前提にしています。同性同士の場合、このアプリではあなたを「夫」、相手を「妻」として計算しますので、結果は参考程度にしてください。</p>':''}
+ <h4 class="tsh-h">生年月日の情報</h4>
+ <div class="tscroll"><table class="tbl"><thead><tr><th></th><th>${same?esc(H.name):`夫 · ${esc(H.name)}`}</th><th>${same?esc(W.name):`妻 · ${esc(W.name)}`}</th></tr></thead><tbody>
+ ${prow('新暦',fmt(H.d,H.m,H.y),fmt(W.d,W.m,W.y))}${prow('旧暦',`${fmt(H.L.d,H.L.m,H.L.y)}${H.L.leap?' （閏月）':''}`,`${fmt(W.L.d,W.L.m,W.L.y)}${W.L.leap?' （閏月）':''}`)}
+ ${prow('年 · 月 · 日',`${ccName(H.can,H.chi)} · ${CAN[H.mc]}${CHI[H.mz]} · ${CAN[H.dc]}${CHI[H.dz]}`,`${ccName(W.can,W.chi)} · ${CAN[W.mc]}${CHI[W.mz]} · ${CAN[W.dc]}${CHI[W.dz]}`)}
+ ${prow('納音',`${H.ban.name} (${H.ban.el})`,`${W.ban.name} (${W.ban.el})`)}${prow('宮卦',QUAI[H.phi][0],QUAI[W.phi][0])}${prow('生宮',QUAI[H.sinh][0],QUAI[W.sinh][0])}${prow('五帝',DE_NAME[H.de],DE_NAME[W.de])}
+ </tbody></table></div>
+ <h4 class="tsh-h">採点表</h4>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>方法</th><th>二人</th><th>結果</th><th>点数</th></tr></thead><tbody>${crit.map(c=>`<tr><td><b>${c.title}</b></td><td>${c.pair}</td><td><span class="pill ${c.cls}">${c.label}</span></td><td>${c.sc}/2</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card tsh"><div class="eyebrow">詳しい鑑定</div><h3>方法ごとの鑑定</h3>${crit.map(sec).join('')}</div>
+ <div class="card tsh"><div class="eyebrow">結論</div><h3>${verdict[0]}：${ten}/10</h3><p>${verdict[2]}</p>
+ <div class="tsh-pair"><div class="tsh-box good"><h4>合う点</h4>${goods.length?`<ul>${goods.map(c=>`<li>${c.title}：${c.label}</li>`).join('')}</ul>`:'<p class="muted">「良い」に達した方法はありません。</p>'}</div><div class="tsh-box bad"><h4>注意点</h4>${bads.length?`<ul>${bads.map(c=>`<li>${c.title}：${c.label}</li>`).join('')}</ul>`:'<p class="muted">「悪い」となった方法はありません。</p>'}</div></div>
+ <p class="muted">以上の方法は伝統的な考えに基づき、生まれた年・月・日から見ています。生まれた時刻と命盤全体（上の夫妻宮）が、結婚の全体像をさらに補います。</p></div>
+ <div class="card tsh"><div class="eyebrow">アドバイス & 開運法</div><h3>結婚を長続きさせるために</h3><ul class="tsh-ul">${R.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><div class="eyebrow">結婚に良い年 · 新婦の年齢で（${esc(W.name)}）</div><h3>今後8年</h3>
+ <p class="muted">金楼は新婦の数え年で計算し、三災と年の冲（太歳との冲）は二人とも確認します。紅鸞や天喜が巡る年は慶事に恵まれやすい年とされます。</p>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>年</th><th>新婦の数え年</th><th>備考</th><th>結論</th></tr></thead><tbody>${wy.join('')}</tbody></table></div>
+ ${best.length?`<p><b>最良の結婚年：</b>${best.map(Y=>`${Y} (${ccName(...Object.values(canChiYear(Y)))})`).join('、')}。</p>`:'<p><b>今後8年の間に特に良い年はありません。</b>「要検討」の年を選び、挙式日をよく選ぶとよいでしょう。</p>'}
+ <p class="muted">金楼に当たっても結婚したい場合、民間では冬至の後に式を挙げるか、嫁迎えを二度行います（迎えが来る前に花嫁が先に家を出る）。具体的な挙式日は万年暦の吉凶日で選びましょう。</p></div>`;
 }
 
 function renderTV(){

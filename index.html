@@ -572,6 +572,7 @@ nav.tabs a[aria-current="page"],body[data-page] nav.tabs a[aria-current="page"]{
 .tsh details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
 .tsh summary{cursor:pointer;font-weight:600;color:var(--seal)}
 .tsh-tbl{max-width:380px}
+.hn-c summary .pill{margin-left:8px;font-weight:600;vertical-align:1px}.hn-c .tsh-meta{margin-top:.5em!important}.hn-notes .pill{display:inline-block;margin:2px 4px 2px 0;white-space:normal}.hn-y .pill{border-radius:8px}.hn-y td:last-child .pill{white-space:nowrap}
 
 /* luận cung chi tiết */
 .cd-what{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
@@ -1966,39 +1967,157 @@ function honNhan(){
  if(PARTNER&&PARTNER.date){h+=compat(PARTNER);}
  return h+'</div>';
 }
+// ===== Hợp tuổi vợ chồng: 9 phương pháp =====
+// Cung sinh (cung chính) theo Lục thập hoa giáp, nam nữ như nhau: Giáp Tý tầm Lôi (Chấn), Giáp Tuất Càn, Giáp Thân Khôn, Giáp Ngọ Ly, Giáp Thìn Tốn, Giáp Dần Cấn (Ngọc Hạp Chánh Tông)
+const CUNG_SINH='341678912367891234962348678912912348678947678912348912342678';
+function cungSinh(c,z){for(let k=0;k<60;k++)if(k%10===c&&k%12===z)return +CUNG_SINH[k];return 1;}
+// Cao Ly Đầu Hình: hàng = can chồng (Giáp..Quý), cột = chi vợ (Tý..Hợi); 2 Cát, 1 Bình, 0 Hung (bảng lichngaytot.com)
+const CAO_LY=['200111101221','222122021000','111002121001','111222212222','211111222121','111122122012','200200211100','011222211211','111011011022','222122211111'];
+const DONG_TU=[1,3,4,9];
+const DN_ALT=['Sinh Khí','Thiên Y','Diên Niên (Phúc Đức)','Phục Vị (Quy Hồn)','Họa Hại (Tuyệt Thể)','Ngũ Quỷ','Lục Sát (Du Hồn)','Tuyệt Mệnh'];
+const DN_SC=[2,2,2,1,0,0,0,0];
+const DN_HN=['Đại cát: vợ chồng tâm đầu ý hợp, làm ăn phát đạt, con cái hiển đạt.','Cát: sức khỏe tốt, gặp quý nhân giúp đỡ, của cải đủ đầy, tình cảm mặn nồng.','Đại cát: gia đạo êm ấm, tình nghĩa bền lâu, sống thọ bên nhau.','Cát vừa: cuộc sống ổn định, bình yên, tài lộc đều đặn nhưng ít đột phá.','Hung nhẹ: hay gặp chuyện thị phi, hao tài nhỏ, dễ bất đồng vì chuyện vặt.','Hung: dễ cãi vã, hao tán tiền bạc, hay gặp tiểu nhân quấy phá.','Hung: tình cảm trắc trở, hay giận hờn, dễ có người thứ ba chen vào.','Đại hung: khắc kỵ mạnh, dễ xa cách, cần nhiều yếu tố khác bù đắp.'];
+// Ngũ Đế theo hành nạp âm: Kim Bạch, Mộc Thanh, Thủy Hắc, Hỏa Xích, Thổ Huỳnh
+const DE_OF={Kim:0,Mộc:1,Thủy:2,Hỏa:3,Thổ:4};
+const DE_NAME=['Bạch Đế','Thanh Đế','Hắc Đế','Xích Đế','Huỳnh Đế'];
+const DE_GOD=['Bạch Đế (Kim, phương Tây)','Thanh Đế (Mộc, phương Đông)','Hắc Đế (Thủy, phương Bắc)','Xích Đế (Hỏa, phương Nam)','Huỳnh Đế (Thổ, trung ương)'];
+// [điểm, mức (3 rất tốt, 2 tốt, 1 bình, 0 xấu, -1 rất xấu), lời luận] theo Ngọc Hạp Chánh Tông: DE_HN[chồng][vợ]
+const DE_HN=[
+ [[2,3,'Trước sau đều bền lâu đến già, giàu sang phú quý.'],[0,0,'Trước sau không khá giả nhưng được bền lâu.'],[1,2,'Sinh được con trai đầu lòng thì giàu sang.'],[0,-1,'Rất xung khắc, gặp nhiều tai ương.'],[2,3,'Trước cũng như sau đều được giai lão, giàu sang phú quý.']],
+ [[1,2,'Trước nghèo, từ 30 tuổi trở lên khá dần.'],[0,-1,'Không bền, về sau dễ chia tay.'],[2,3,'Trọn vẹn hạnh phúc, giàu sang.'],[2,3,'Thuận thảo và hạnh phúc.'],[2,3,'Rất khá giả, làm ăn thịnh phát, lắm của nhiều con.']],
+ [[1,2,'Sinh con trai đầu lòng thì làm ăn phát đạt.'],[2,3,'Thuận hòa, giàu sang phú quý.'],[1,1,'Sách xưa không chép cặp này; xét theo ngũ hành thì hai người cùng hành Thủy, bình hòa.'],[0,-1,'Rất xung khắc, con cái khó nuôi.'],[1,2,'Trước chịu cảnh túng thiếu, từ 30 tuổi trở lên khá lên.']],
+ [[0,0,'Hay bất hòa, thường tranh cãi.'],[2,3,'Trước sau trọn vẹn hạnh phúc, giàu sang.'],[0,-1,'Bất hòa, khó bền, dễ chia ly.'],[1,2,'Trước nghèo, sau giàu sang và đông con.'],[1,2,'Trước nghèo, sau được giàu sang.']],
+ [[1,2,'Sống bền đến già; sinh con trai đầu lòng thì giàu lớn.'],[0,-1,'Xung khắc, về sau dễ chia tay.'],[0,-1,'Khắc về mạng, hay tranh cãi.'],[2,3,'Thuở đầu bình thường, từ 30 tuổi trở lên phú quý vinh hoa.'],[1,2,'Làm ăn đủ dùng, tuy không dư dả nhưng gắn bó lâu dài.']]];
+const DE_LV={3:'Rất tốt',2:'Tốt',1:'Bình',0:'Xấu','-1':'Rất xấu'};
+// Nạp âm gặp khắc mà thành dụng (Tam Mệnh Thông Hội): chỉ số nạp âm → hành khắc nó
+const NAP_PHAN={4:'Hỏa',15:'Hỏa',12:'Thủy',27:'Thủy',20:'Thủy',17:'Kim',29:'Thổ',21:'Thổ',3:'Mộc',22:'Mộc',26:'Mộc'};
+const NAP_PHAN_TXT={Kim:'vàng mũi kiếm, vàng trong cát cần lửa tôi luyện mới thành khí cụ',Hỏa:'lửa sấm sét, lửa trên trời, lửa ngọn đèn gặp nước lại thêm rực rỡ',Mộc:'gỗ đồng bằng cần kim loại đẽo gọt mới thành vật dụng',Thủy:'nước sông trời, nước biển lớn không sợ đất ngăn',Thổ:'đất ven đường, đất nền lớn, đất lẫn cát có cây mới tốt tươi'};
+const HOP_HOA=['Thổ','Kim','Thủy','Mộc','Hỏa'];
+const KIM_LAU={1:['Kim lâu Thân','ảnh hưởng đến chính bản thân'],3:['Kim lâu Thê','ảnh hưởng đến người chồng'],6:['Kim lâu Tử','ảnh hưởng đến con cái'],8:['Kim lâu Lục súc','ảnh hưởng đến kinh tế, vật nuôi']};
+const GRADE=[['Xấu','bad'],['Bình','mid'],['Tốt','good']];
+function canRel(a,b){ // a,b: chỉ số can; trả về [mã, điểm]
+ if(mod(a-b,10)===5)return['hop',2];
+ const ea=CAN_EL[a],eb=CAN_EL[b];
+ if(ea===eb)return['hoa',1];
+ if(SINH[ea]===eb)return['sinh',2];if(SINH[eb]===ea)return['dsinh',2];
+ const same=a%2===b%2;
+ if(KHAC[ea]===eb)return same?['xung',0]:['khac',1];
+ return same?['bixung',0]:['bikhac',1];}
+function chiRel(a,b){ // [mã, điểm]
+ if((a+b)%12===1)return['luchop',2];
+ if(a!==b&&a%4===b%4)return['tamhop',2];
+ if(Math.abs(a-b)===6)return['xung',0];
+ if((a+b)%12===7)return['hai',0];
+ const hinh=[[0,3],[2,5],[5,8],[1,10],[10,7]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+ if(hinh)return['hinh',1];
+ if(a===b)return[[4,6,9,11].includes(a)?'tuhinh':'cung',1];
+ return['binh',1];}
+function hopChi(a,b){const r=chiRel(a,b)[0];return r==='luchop'||r==='tamhop';}
+function hnPerson(name,d,m,y,male){
+ const L=solar2lunar(d,m,y),{can,chi}=canChiYear(L.y),jd=jdFromDate(d,m,y);
+ const ni=napAmIdx(can,chi),ban=napAm(can,chi);
+ return{name,male,d,m,y,L,can,chi,ni,ban,dc:(jd+9)%10,dz:(jd+1)%12,mc:(L.y*12+L.m+3)%10,mz:(L.m+1)%12,phi:cungPhi(L.y,male),sinh:cungSinh(can,chi),de:DE_OF[ban.el]};}
 function compat(P){
- const C=CH,{d,m,y}=parseDate(P.date),L2=solar2lunar(d,m,y),{can:c2,chi:z2}=canChiYear(L2.y),ban2=napAm(c2,z2),male2=P.gender==='nam',q2=cungPhi(L2.y,male2);
- const rows=[];let score=0;
- const r=elRel(CH.ban.el,ban2.el);
- const rp={hoa:[1,'Bình hòa','Hai mệnh cùng hành, dễ hiểu nhau nhưng dễ "cứng gặp cứng".'],sinh:[2,'Tương sinh','Bạn nâng đỡ, vun đắp cho người ấy.'],duocsinh:[2,'Tương sinh','Người ấy nâng đỡ, hỗ trợ bạn.'],khac:[-2,'Tương khắc','Bạn dễ lấn át người ấy; cần học nhường nhịn.'],bikhac:[-2,'Tương khắc','Người ấy dễ lấn át bạn; cần tôn trọng tiếng nói của nhau.']}[r];
- score+=rp[0];rows.push(['Ngũ hành nạp âm',`${CH.ban.name} (${CH.ban.el}) – ${ban2.name} (${ban2.el})`,rp[1],rp[0],rp[2]]);
- const canHop=mod(c2-CH.yc,10)===5,canXung=[mod(c2-CH.yc,10),mod(CH.yc-c2,10)].includes(6)&&CAN_EL[c2]!==CAN_EL[CH.yc];
- const cv=canHop?1:canXung?-1:0;score+=cv;rows.push(['Thiên can',`${CAN[CH.yc]} – ${CAN[c2]}`,canHop?'Tương hợp':canXung?'Tương xung':'Bình',cv,canHop?'Tư tưởng dễ đồng điệu.':canXung?'Quan điểm sống hay khác biệt.':'Không xung không hợp.']);
- let zv=0,zt='Bình',zd='Không xung không hợp đặc biệt.';
- if(CH.yz!==z2&&CH.yz%4===z2%4){zv=2;zt='Tam hợp';zd='Rất hợp: cùng chí hướng, hỗ trợ nhau làm ăn.';}
- else if((CH.yz+z2)%12===1){zv=2;zt='Lục hợp';zd='Rất hợp: gắn bó, thấu hiểu.';}
- else if(Math.abs(CH.yz-z2)===6){zv=-2;zt='Tứ hành xung';zd='Dễ va chạm, bất đồng quan điểm sống.';}
- else if((CH.yz+z2)%12===7){zv=-1;zt='Lục hại';zd='Dễ hiểu lầm, nghi kỵ.';}
- else if(CH.yz===z2){zv=0;zt='Cùng tuổi';zd='Giống nhau nhiều, cần tránh cùng cố chấp.';}
- score+=zv;rows.push(['Địa chi',`${CHI[CH.yz]} – ${CHI[z2]}`,zt,zv,zd]);
- const qi=quaiRel(CH.quai,q2),qv=[2,2,2,1,-1,-2,-1,-2][qi];score+=qv;
- rows.push(['Cung phi bát trạch',`${QUAI[CH.quai][0]} – ${QUAI[q2][0]}`,DU_NIEN_NAME[qi],qv,DU_NIEN_TXT[qi]]);
- const ten=Math.max(1,Math.min(10,Math.round(5+score*0.9)));
- const verdict=ten>=8?['Rất hợp','good','Hai tuổi rất hợp nhau; hôn nhân thuận lợi, dễ cùng nhau gây dựng sự nghiệp.']:ten>=6?['Khá hợp','good','Hai tuổi khá hợp; có vài điểm cần dung hòa nhưng nền tảng tốt.']:ten>=4?['Trung bình','mid','Có cả điểm hợp và điểm khắc; hạnh phúc phụ thuộc nhiều vào cách cư xử.']:['Cần hóa giải','bad','Nhiều yếu tố xung khắc theo quan niệm truyền thống; cần thấu hiểu và áp dụng cách hóa giải.'];
- const wife=CH.male?{y:L2.y,name:P.name}:{y:CH.L.y,name:CH.inp.name};
- const remedies=[];
- if(r==='khac'||r==='bikhac'){const [a,b]=r==='khac'?[CH.ban.el,ban2.el]:[ban2.el,CH.ban.el];const mid=SINH[a];remedies.push(`Ngũ hành ${a} khắc ${b}: dùng hành <b>${mid}</b> làm cầu nối (${a} sinh ${mid}, ${mid} sinh ${b}). Trang trí nhà với màu ${EL_TXT[mid].mau.split(';')[0]}, dùng ${EL_TXT[mid].vat}. Con cái mệnh ${mid} cũng giúp gia đình hòa hợp.`);}
- if(zv<0)remedies.push(`Địa chi ${zt.toLowerCase()}: theo dân gian, đặt tượng hoặc vật phẩm tam hợp (${CHI.filter((_,i)=>i%4===CH.yz%4).join('–')} cho bạn, ${CHI.filter((_,i)=>i%4===z2%4).join('–')} cho người ấy) giúp giảm xung. Quan trọng hơn là quy ước cách tranh luận: không nói lời nặng lúc nóng giận.`);
- if(cv<0)remedies.push('Thiên can xung: hai người nên phân vai rõ trong gia đình và tài chính để tránh tranh quyền.');
- if(qv<0){const head=CH.male?CH.quai:q2,dn=DU_NIEN[head];remedies.push(`Cung phi ${DU_NIEN_NAME[qi]}: chọn nhà, hướng giường, bếp theo cung phi của người chồng (${QUAI[head][0]}): hướng tốt ${QUAI[dn[0]][2]}, ${QUAI[dn[1]][2]}, ${QUAI[dn[2]][2]}.`);}
- remedies.push('Giữ thói quen trò chuyện mỗi tối, tôn trọng gia đình hai bên và cùng lập kế hoạch tài chính: đây là "phép hóa giải" hiệu quả nhất mọi lá số.');
- let wy='';for(let Y=CUR_Y;Y<CUR_Y+6;Y++){const age=Y-wife.y+1,kl=[1,3,6,8].includes(age%9),{chi:yz}=canChiYear(Y),tt1=TAM_TAI[CH.yz%4].includes(yz),tt2=TAM_TAI[z2%4].includes(yz);
-  const ok=!kl&&!tt1&&!tt2;wy+=`<tr><td>${Y} ${ccName(...Object.values(canChiYear(Y)))}</td><td>${age}</td><td>${kl?'<span class="pill bad">Kim lâu</span>':'—'}</td><td>${tt1||tt2?'<span class="pill mid">Tam tai</span>':'—'}</td><td>${ok?'<span class="pill good">Thuận</span>':'<span class="pill mid">Cân nhắc</span>'}</td></tr>`;}
- return `<div class="card"><div class="eyebrow">Hợp tuổi · ${esc(CH.inp.name)} & ${esc(P.name)}</div>
- <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(CH.yc,CH.yz)} × ${ccName(c2,z2)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">${esc(P.name)}: âm lịch ${fmt(L2.d,L2.m,L2.y)}, mệnh ${ban2.name}, cung phi ${QUAI[q2][0]}.</p></div></div>
- <div class="tscroll"><table class="tbl"><thead><tr><th>Yếu tố</th><th>Hai người</th><th>Quan hệ</th><th>Ý nghĩa</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill ${r[3]>0?'good':r[3]<0?'bad':'mid'}">${r[2]}</span></td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid2"><div class="card"><div class="eyebrow">Lời khuyên & hóa giải</div><h3>Để hôn nhân bền vững</h3><ul class="clean">${remedies.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><div class="eyebrow">Năm cưới theo tuổi cô dâu (${esc(wife.name)})</div><h3>6 năm tới</h3><div class="tscroll"><table class="tbl"><thead><tr><th>Năm</th><th>Tuổi nữ</th><th>Kim lâu</th><th>Tam tai</th><th>Kết luận</th></tr></thead><tbody>${wy}</tbody></table></div></div></div>`;
+ const C=CH,I=C.inp,{d,m,y}=parseDate(P.date),male2=P.gender==='nam';
+ const A=hnPerson(I.name,I.d,I.m,I.y,C.male),B=hnPerson(P.name,d,m,y,male2);
+ const same=A.male===B.male,H=A.male||same?A:B,W=H===A?B:A;
+ const crit=[];const add=(k,title,pair,sc,label,body,cls)=>crit.push({k,title,pair,sc,label,body,cls:cls||GRADE[sc][1]});
+ // 1. Ngày, tháng sinh
+ {const [dr,ds]=canRel(H.dc,W.dc),[mr,ms]=chiRel(H.mz,W.mz);
+  const dt={hop:`Can ngày ngũ hợp (${CAN[H.dc]} – ${CAN[W.dc]}): tính khí thường ngày hút nhau, dễ thông cảm trong sinh hoạt.`,sinh:`Can ngày tương sinh (${CAN[H.dc]} sinh ${CAN[W.dc]}): chồng nâng đỡ tinh thần vợ trong đời sống hằng ngày.`,dsinh:`Can ngày tương sinh (${CAN[W.dc]} sinh ${CAN[H.dc]}): vợ là chỗ dựa tinh thần cho chồng trong đời sống hằng ngày.`,hoa:`Can ngày cùng hành (${CAN[H.dc]} – ${CAN[W.dc]}): hiểu ý nhau nhưng dễ cùng cố chấp.`,xung:`Can ngày tương xung (${CAN[H.dc]} – ${CAN[W.dc]}): cách phản ứng thường ngày trái nhau, dễ va chạm vì chuyện nhỏ.`,bixung:`Can ngày tương xung (${CAN[W.dc]} – ${CAN[H.dc]}): cách phản ứng thường ngày trái nhau, dễ va chạm vì chuyện nhỏ.`,khac:`Can ngày ${CAN[H.dc]} khắc ${CAN[W.dc]}: chồng hay lấn lời vợ; cần nhường nhịn.`,bikhac:`Can ngày ${CAN[W.dc]} khắc ${CAN[H.dc]}: vợ hay lấn lời chồng; cần nhường nhịn.`}[dr];
+  const mt=ms===2?`Chi tháng sinh ${CHI[H.mz]} – ${CHI[W.mz]} hợp nhau: nhịp sinh hoạt, thói quen dễ hòa.`:ms===0?`Chi tháng sinh ${CHI[H.mz]} – ${CHI[W.mz]} xung khắc: giờ giấc, thói quen khác biệt, cần thỏa thuận.`:`Chi tháng sinh ${CHI[H.mz]} – ${CHI[W.mz]} bình hòa: không hợp không xung.`;
+  const t=ds+ms,sc=t>=3?2:t===2?1:0;
+  add('ngay','Ngày, tháng sinh',`${CAN[H.dc]} ${CHI[H.dz]} / tháng ${CHI[H.mz]} – ${CAN[W.dc]} ${CHI[W.dz]} / tháng ${CHI[W.mz]}`,sc,GRADE[sc][0],
+   `<p>Ngoài năm sinh, ngày sinh (can ngày, còn gọi là Nhật chủ) cho biết tính khí thường ngày, tháng sinh cho biết môi trường lúc chào đời. Hai yếu tố này phản ánh sự hòa hợp trong sinh hoạt hằng ngày.</p><ul class="tsh-ul"><li>${dt}</li><li>${mt}</li></ul>`);}
+ // 2. Thiên Can năm
+ {const [r,sc]=canRel(H.can,W.can),hc=CAN[H.can],wc=CAN[W.can];
+  const t={hop:`<b>${hc} – ${wc} ngũ hợp</b> (hợp hóa ${HOP_HOA[Math.min(H.can,W.can)%5]}): tư tưởng đồng điệu, cùng chí hướng, quyết định lớn dễ thống nhất.`,sinh:`<b>${hc} (${CAN_EL[H.can]}) sinh ${wc} (${CAN_EL[W.can]})</b>: chồng nâng đỡ, nhường nhịn vợ; vợ chồng dễ đồng lòng.`,dsinh:`<b>${wc} (${CAN_EL[W.can]}) sinh ${hc} (${CAN_EL[H.can]})</b>: vợ hậu thuẫn cho chí hướng của chồng.`,hoa:`<b>${hc} – ${wc} cùng hành ${CAN_EL[H.can]}</b>: suy nghĩ giống nhau, dễ hiểu ý nhưng có lúc cùng bảo thủ.`,xung:`<b>${hc} – ${wc} tương xung</b> (chồng ${CAN_EL[H.can]} khắc vợ ${CAN_EL[W.can]}, cùng âm dương): quan điểm sống hay trái chiều, chồng dễ áp đặt.`,bixung:`<b>${hc} – ${wc} tương xung</b> (vợ ${CAN_EL[W.can]} khắc chồng ${CAN_EL[H.can]}, cùng âm dương): quan điểm sống hay trái chiều, vợ dễ lấn át.`,khac:`<b>${hc} khắc ${wc}</b> nhưng khác âm dương nên khắc nhẹ: chồng quyết đoán, có xu hướng áp đặt; vẫn tạm chấp nhận.`,bikhac:`<b>${wc} khắc ${hc}</b> nhưng khác âm dương nên khắc nhẹ: vợ hay góp ý gay gắt; chồng cần lắng nghe.`}[r];
+  add('can','Thiên Can năm sinh',`${hc} – ${wc}`,sc,GRADE[sc][0],`<p>Thiên can năm sinh thể hiện tư tưởng, cách nghĩ và chí hướng. Hai can ngũ hợp hoặc tương sinh thì dễ đồng lòng; hai can tương xung (khắc nhau và cùng âm dương) thì quan điểm hay trái chiều.</p><p>${t}</p>`);}
+ // 3. Địa Chi năm
+ {const [r,sc]=chiRel(H.chi,W.chi),hz=CHI[H.chi],wz=CHI[W.chi];
+  const grp=CHI.filter((_,i)=>i%4===H.chi%4).join(' – ');
+  const t={luchop:`<b>${hz} – ${wz} lục hợp</b>: gắn bó, thấu hiểu, dễ nhường nhịn nhau.${(H.chi===5&&W.chi===8)||(H.chi===8&&W.chi===5)?' Riêng cặp Tỵ – Thân vừa hợp vừa hình: thân thiết nhưng đôi lúc bắt bẻ nhau.':''}`,tamhop:`<b>${hz} – ${wz} tam hợp</b> (nhóm ${grp}): cùng chí hướng, hỗ trợ nhau trong làm ăn và nuôi dạy con.`,xung:`<b>${hz} – ${wz} lục xung</b> (tứ hành xung): tính khí trái ngược, dễ tranh cãi về quan điểm sống.`,hai:`<b>${hz} – ${wz} lục hại</b>: dễ hiểu lầm, nghi kỵ, tổn thương vì lời nói.`,hinh:`<b>${hz} – ${wz} tương hình</b>: dễ va chạm ngầm, hay bắt bẻ nhau; cần mềm mỏng.`,tuhinh:`<b>Cùng tuổi ${hz} (tự hình)</b>: hiểu nhau nhưng dễ cùng cố chấp, tự làm khó nhau.`,cung:`<b>Cùng tuổi ${hz}</b>: giống nhau nhiều, hiểu ý nhau; cần tránh cùng cố chấp.`,binh:`<b>${hz} – ${wz} bình hòa</b>: không hợp không xung; hạnh phúc tùy cách vun đắp.`}[r];
+  add('chi','Địa Chi năm sinh',`${hz} (${CON_GIAP[H.chi]}) – ${wz} (${CON_GIAP[W.chi]})`,sc,GRADE[sc][0],`<p>Địa chi (con giáp) năm sinh nói về tính cách bẩm sinh và cách hai người sống cùng nhau hằng ngày. Tam hợp, lục hợp là tốt; lục xung, lục hại là xấu; tương hình ở mức cần lưu ý.</p><p>${t}</p>`);}
+ // 4. Ngũ hành nạp âm
+ const nr=elRel(H.ban.el,W.ban.el);let nsc,ntxt;
+ {const he=H.ban.el,we=W.ban.el;
+  if(nr==='sinh'){nsc=2;ntxt=`Mệnh chồng <b>${he}</b> sinh mệnh vợ <b>${we}</b>: chồng chăm lo, nâng đỡ vợ; gia đạo êm ấm.`;}
+  else if(nr==='duocsinh'){nsc=2;ntxt=`Mệnh vợ <b>${we}</b> sinh mệnh chồng <b>${he}</b>: vợ vun vén, giúp chồng thành công; rất tốt.`;}
+  else if(nr==='hoa'){nsc=1;ntxt=`Hai người cùng mệnh <b>${he}</b> (bình hòa): tính cách tương đồng, dễ hiểu nhau; cần tránh "cứng gặp cứng".`;}
+  else if(nr==='khac'){if(NAP_PHAN[W.ni]===he){nsc=2;ntxt=`Mệnh chồng <b>${he}</b> khắc mệnh vợ <b>${we}</b>, nhưng ${W.ban.name} thuộc loại "gặp khắc thành dụng" (${NAP_PHAN_TXT[we]}): khắc mà hóa tốt, vợ được chồng rèn giũa nên người.`;}else{nsc=1;ntxt=`Mệnh chồng <b>${he}</b> khắc mệnh vợ <b>${we}</b>: theo quan niệm xưa vẫn chấp nhận được (chồng làm chủ), nhưng chồng cần mềm mỏng, tôn trọng vợ.`;}}
+  else{if(NAP_PHAN[H.ni]===we){nsc=2;ntxt=`Mệnh vợ <b>${we}</b> khắc mệnh chồng <b>${he}</b>, nhưng ${H.ban.name} thuộc loại "gặp khắc thành dụng" (${NAP_PHAN_TXT[he]}): khắc mà hóa tốt, vợ giúp chồng trưởng thành.`;}else{nsc=0;ntxt=`Mệnh vợ <b>${we}</b> khắc mệnh chồng <b>${he}</b>: bị xem là kém thuận nhất, vợ dễ lấn át, gia đạo hay bất hòa.`;}}
+  add('nap','Ngũ hành nạp âm',`${H.ban.name} – ${W.ban.name}`,nsc,GRADE[nsc][0],`<p>Mệnh nạp âm là ngũ hành của năm sinh trong Lục thập hoa giáp, yếu tố được coi trọng nhất khi xem tuổi vợ chồng. Tương sinh là tốt; cùng hành là bình hòa; chồng khắc vợ còn chấp nhận được, vợ khắc chồng là xấu. Sách Tam Mệnh Thông Hội lưu ý một số nạp âm gặp khắc lại thành dụng.</p><p>${ntxt}</p><p class="muted">${esc(H.name)}: ${H.ban.name} (${H.ban.img}) · ${esc(W.name)}: ${W.ban.name} (${W.ban.img})</p>`);}
+ // 5. Cung phi
+ const pi=quaiRel(H.phi,W.phi);
+ {const sameGrp=DONG_TU.includes(H.phi)===DONG_TU.includes(W.phi);
+  add('phi','Cung phi (Bát trạch)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,DN_SC[pi],DU_NIEN_NAME[pi],`<p>Cung phi (cung mệnh Bát trạch) tính theo năm sinh âm lịch và giới tính. Ghép cung phi hai người ra một trong 8 "du niên": 4 cát (Sinh Khí, Diên Niên, Thiên Y, Phục Vị) và 4 hung (Họa Hại, Ngũ Quỷ, Lục Sát, Tuyệt Mệnh). Cung phi còn dùng để chọn hướng nhà, hướng giường.</p><p>Chồng cung <b>${QUAI[H.phi][0]}</b> (${QUAI[H.phi][1]}), vợ cung <b>${QUAI[W.phi][0]}</b> (${QUAI[W.phi][1]}): <b>${DN_ALT[pi]}</b>. ${DN_HN[pi]}</p><p>${sameGrp?(DONG_TU.includes(H.phi)?'Hai người cùng thuộc Đông tứ mệnh: dễ chọn nhà, hướng hợp cho cả hai.':'Hai người cùng thuộc Tây tứ mệnh: dễ chọn nhà, hướng hợp cho cả hai.'):'Một người thuộc Đông tứ mệnh, một người thuộc Tây tứ mệnh: chọn hướng nhà theo người chồng, còn hướng giường, bàn làm việc của vợ chọn theo cung phi của vợ.'}</p>`);}
+ // 6. Cung sinh
+ const si=quaiRel(H.sinh,W.sinh);
+ add('sinh','Cung sinh',`${QUAI[H.sinh][0]} – ${QUAI[W.sinh][0]}`,DN_SC[si],DU_NIEN_NAME[si],`<p>Cung sinh (cung chính) tính theo năm sinh trong Lục thập hoa giáp, nam và nữ cùng năm có chung cung sinh (khác với cung phi). Ví dụ người sinh năm Giáp Tý thuộc cung Chấn. Cung sinh nói về phần nhân duyên bẩm sinh; ghép cung sinh hai người cũng ra 8 du niên như cung phi.</p><p>${esc(H.name)} (${ccName(H.can,H.chi)}) thuộc cung sinh <b>${QUAI[H.sinh][0]}</b>, ${esc(W.name)} (${ccName(W.can,W.chi)}) thuộc cung sinh <b>${QUAI[W.sinh][0]}</b>: <b>${DN_ALT[si]}</b>. ${DN_HN[si]}</p>`);
+ // 7. Cung cưới (Thể – Dụng)
+ const te=QUAI[H.phi][1],de=QUAI[W.phi][1],cr=elRel(te,de);
+ {const t={duocsinh:[2,'Vợ sinh chồng',`Cung vợ (${de}) sinh cung chồng (${te}): vợ là hậu phương vững chắc, chồng được nhờ vợ; rất tốt.`],hoa:[2,'Tỷ hòa',`Hai cung cùng hành ${te}: vợ chồng đồng lòng, bình đẳng; tốt.`],khac:[1,'Chồng khắc vợ',`Cung chồng (${te}) khắc cung vợ (${de}): chồng làm chủ gia đình, vợ chịu thiệt đôi chút; tạm được.`],sinh:[1,'Chồng sinh vợ',`Cung chồng (${te}) sinh cung vợ (${de}): chồng hao tâm lo cho vợ con; bình thường.`],bikhac:[0,'Vợ khắc chồng',`Cung vợ (${de}) khắc cung chồng (${te}): sách xưa cho là kỵ nhất khi cưới gả, vợ dễ lấn át, chồng dễ mệt mỏi.`]}[cr];
+  add('cuoi','Cung cưới (Thể – Dụng)',`${QUAI[H.phi][0]} – ${QUAI[W.phi][0]}`,t[0],t[1],`<p>Khi xem tuổi cưới gả, sách xưa lấy cung phi của chú rể làm <b>Thể</b> (chủ) và cung phi của cô dâu làm <b>Dụng</b>, rồi xét ngũ hành của hai cung đó tương sinh hay tương khắc. Dụng sinh Thể hoặc tỷ hòa là tốt; Dụng khắc Thể (vợ khắc chồng) là xấu.</p><p>${t[2]}</p>`);}
+ // 8. Cao Ly Đầu Hình
+ const cl=+CAO_LY[H.can][W.chi];
+ {const t=[['Thuộc nhóm cảnh <b>Nhì Bần Tiện, Ngũ Biệt Ly, Lục Tuyệt Mạng</b> (Hung): dễ vất vả về tiền bạc, xa cách hoặc bất hòa; cần hóa giải.'],['Thuộc nhóm cảnh <b>Tam Vinh Hiển, Tứ Đạt Đạo</b> (Bình): có danh phận, làm ăn hanh thông, cuộc sống ổn định.'],['Thuộc cảnh <b>Nhất Phú Quý</b> (Cát): vợ chồng sung túc, hạnh phúc, gia đình êm ấm.']][cl][0];
+  add('caoly','Cao Ly Đầu Hình',`${CAN[H.can]} (chồng) – ${CHI[W.chi]} (vợ)`,cl,['Hung','Bình','Cát'][cl],`<p>Phép xem tuổi xuất xứ từ Cao Ly (Triều Tiên xưa), theo nguyên tắc "Nam dụng Can, Nữ dụng Chi": lấy thiên can năm sinh của chồng ghép với địa chi năm sinh của vợ, ra một trong sáu cảnh: Nhất Phú Quý, Nhì Bần Tiện, Tam Vinh Hiển, Tứ Đạt Đạo, Ngũ Biệt Ly, Lục Tuyệt Mạng.</p><p>Chồng can <b>${CAN[H.can]}</b>, vợ chi <b>${CHI[W.chi]}</b>: ${t}</p>`);}
+ // 9. Ngũ Đế
+ const dh=DE_HN[H.de][W.de];
+ add('nguDe','Hôn nhân Ngũ Đế',`${DE_NAME[H.de]} – ${DE_NAME[W.de]}`,dh[0],DE_LV[dh[1]],`<p>Theo sách Ngọc Hạp Chánh Tông, mỗi tuổi là "con nhà" một trong Ngũ Đế, xác định theo hành của mệnh nạp âm: Kim là Bạch Đế, Mộc là Thanh Đế, Thủy là Hắc Đế, Hỏa là Xích Đế, Thổ là Huỳnh Đế. Ghép Đế của chồng với Đế của vợ để luận hậu vận gia đình.</p><p>Chồng con nhà <b>${DE_GOD[H.de]}</b>, vợ con nhà <b>${DE_GOD[W.de]}</b>: ${dh[2]}</p>`,dh[1]>=2?'good':dh[1]===1?'mid':'bad');
+ // tổng hợp
+ const total=crit.reduce((s,c)=>s+c.sc,0),max=crit.length*2,ten=Math.round(total/max*10);
+ const verdict=ten>=8?['Rất hợp','good','Hai tuổi rất hợp nhau theo hầu hết các phương pháp; hôn nhân thuận lợi, dễ cùng nhau gây dựng sự nghiệp.']:ten>=7?['Khá hợp','good','Hai tuổi khá hợp; có vài điểm cần dung hòa nhưng nền tảng tốt.']:ten>=5?['Trung bình','mid','Điểm hợp và điểm khắc gần ngang nhau; hạnh phúc phụ thuộc nhiều vào cách cư xử của hai người.']:['Cần hóa giải','bad','Nhiều phương pháp cho kết quả xung khắc theo quan niệm truyền thống; cần thấu hiểu nhau và áp dụng cách hóa giải bên dưới.'];
+ const goods=crit.filter(c=>c.sc===2),bads=crit.filter(c=>c.sc===0);
+ // lời khuyên & hóa giải
+ const R=[],cr0=k=>crit.find(c=>c.k===k);
+ const kidYears=(test)=>{const out=[];for(let Y=CUR_Y;Y<CUR_Y+15&&out.length<3;Y++){if(test(Y))out.push(`${Y} (${ccName(...Object.values(canChiYear(Y)))})`);}return out.join(', ');};
+ if(cr0('nap').sc===0||(nr==='khac'&&cr0('nap').sc<2)){const [a,b]=nr==='khac'?[H.ban.el,W.ban.el]:[W.ban.el,H.ban.el],mid=SINH[a];
+  const ky=kidYears(Y=>{const c=canChiYear(Y);return napAm(c.can,c.chi).el===mid;});
+  R.push(`<b>Ngũ hành ${a} khắc ${b}:</b> dùng hành <b>${mid}</b> làm cầu nối (${a} sinh ${mid}, ${mid} sinh ${b}). Trang trí nhà với màu ${EL_TXT[mid].mau.split(/[;；]/)[0]}, dùng ${EL_TXT[mid].vat}.${ky?` Dân gian tin rằng sinh con mệnh ${mid} giúp gia đình hòa hợp, ví dụ các năm ${ky}.`:''}`);}
+ if(cr0('chi').sc===0||cr0('chi').sc===1&&['hinh','tuhinh'].includes(chiRel(H.chi,W.chi)[0])){
+  const ky=kidYears(Y=>{const z=canChiYear(Y).chi;return hopChi(z,H.chi)&&hopChi(z,W.chi);})||kidYears(Y=>{const z=canChiYear(Y).chi;return(hopChi(z,H.chi)||hopChi(z,W.chi))&&chiRel(z,H.chi)[1]>0&&chiRel(z,W.chi)[1]>0;});
+  R.push(`<b>Địa chi ${CHI[H.chi]} – ${CHI[W.chi]} chưa hợp:</b> theo dân gian, đặt vật phẩm tam hợp của mỗi người (${CHI.filter((_,i)=>i%4===H.chi%4).join(' – ')} cho chồng, ${CHI.filter((_,i)=>i%4===W.chi%4).join(' – ')} cho vợ) trong nhà.${ky?` Chọn năm sinh con hợp tuổi cả hai, ví dụ ${ky}.`:''} Quan trọng hơn là quy ước cách tranh luận: không nói lời nặng khi đang nóng giận.`);}
+ if(cr0('can').sc===0)R.push(`<b>Thiên can ${CAN[H.can]} – ${CAN[W.can]} xung:</b> phân vai rõ trong gia đình và tài chính; việc lớn nên bàn bạc, mỗi người viết ra lựa chọn và lý do trước khi quyết.`);
+ if(cr0('ngay').sc===0)R.push('<b>Ngày, tháng sinh chưa hợp:</b> thống nhất nếp sinh hoạt chung (giờ ăn, giờ ngủ, việc nhà) bằng thỏa thuận rõ ràng ngay từ đầu.');
+ if(DN_SC[pi]===0||DN_SC[si]===0){const dn=DU_NIEN[H.phi];
+  R.push(`<b>Cung phi, cung sinh gặp du niên xấu:</b> chọn nhà, đặt giường và bếp theo cung phi của người chồng (${QUAI[H.phi][0]}): hướng Sinh Khí ${QUAI[dn[0]][2]}, Diên Niên ${QUAI[dn[2]][2]}, Thiên Y ${QUAI[dn[1]][2]}. Đầu giường quay về hướng Diên Niên để giữ hòa khí vợ chồng.`);}
+ if(cr0('cuoi').sc===0)R.push(`<b>Cung cưới vợ khắc chồng:</b> trong nhà nên để người chồng giữ vai trò trụ cột ở các việc đối ngoại; vợ dùng hành ${SINH[QUAI[W.phi][1]]} (hành mà cung vợ sinh ra) trong trang phục, đồ dùng để giảm thế khắc.`);
+ if(cl===0)R.push('<b>Cao Ly gặp cảnh Hung:</b> sách xưa khuyên treo tranh uyên ương trong phòng ngủ, đặt cây vạn niên thanh ở phòng khách; cốt lõi vẫn là yêu thương, tôn trọng và cùng nhau vượt khó.');
+ if(dh[0]===0)R.push(`<b>Ngũ Đế ${DE_NAME[H.de]} – ${DE_NAME[W.de]} chưa thuận:</b> sách xưa coi trọng phúc đức để bù trừ: làm việc thiện, hiếu thuận với hai bên gia đình; thực tế nên cùng lập kế hoạch tài chính và quỹ dự phòng cho gia đình.`);
+ R.push('<b>Điều quan trọng nhất:</b> giữ thói quen trò chuyện mỗi ngày, tôn trọng gia đình hai bên, cùng lập kế hoạch tài chính và chia sẻ việc nhà. Các phương pháp xem tuổi chỉ là tham khảo; cách cư xử mới quyết định hôn nhân bền vững.');
+ // năm cưới
+ const wifeL=W.L.y,hl=z=>mod(3-z),wy=[],lvs=[];
+ for(let Y=CUR_Y;Y<CUR_Y+8;Y++){const {can:yc,chi:yz}=canChiYear(Y),age=Y-wifeL+1,kl=KIM_LAU[age%9];
+  const tt=[H,W].filter(p=>TAM_TAI[p.chi%4].includes(yz)),xt=[H,W].filter(p=>Math.abs(p.chi-yz)===6),hy=[H,W].filter(p=>yz===hl(p.chi)||yz===mod(hl(p.chi)+6));
+  const lv=kl?0:(tt.length||xt.length)?1:hy.length?3:2;lvs.push([Y,lv]);
+  const nm=p=>esc(p===H?(same?H.name:'chồng'):(same?W.name:'vợ'));
+  const notes=[kl?`<span class="pill bad">${kl[0]}</span> <small>${kl[1]}</small><br>`:'',tt.length?`<span class="pill mid">Tam tai: ${tt.map(nm).join(', ')}</span>`:'',xt.length?`<span class="pill mid">Xung tuổi: ${xt.map(nm).join(', ')}</span>`:'',hy.length?`<span class="pill good">Hồng Loan, Thiên Hỷ: ${hy.map(nm).join(', ')}</span>`:''].filter(Boolean);
+  wy.push(`<tr><td><b>${Y}</b><br><small>${ccName(yc,yz)}</small></td><td>${age}</td><td class="hn-notes">${notes.join(' ')||'—'}</td><td><span class="pill ${['bad','mid','good','good'][lv]}">${['Nên tránh','Cân nhắc','Thuận','Rất đẹp'][lv]}</span></td></tr>`);}
+ const best=(lvs.some(x=>x[1]===3)?lvs.filter(x=>x[1]===3):lvs.filter(x=>x[1]===2)).slice(0,3).map(x=>x[0]);
+ const sec=c=>`<details class="hn-c" open><summary><span>${c.title}</span><span class="pill ${c.cls}">${c.label} · ${c.sc}/2</span></summary><p class="tsh-meta">${c.pair}</p>${c.body}</details>`;
+ const prow=(l,a,b)=>`<tr><td><b>${l}</b></td><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="card"><div class="eyebrow">Hợp tuổi · ${esc(H.name)} & ${esc(W.name)}</div>
+ <div class="hero-num"><div class="big">${ten}<span style="font-size:1.6rem;color:var(--muted)">/10</span></div><div style="flex:1;min-width:220px"><h3>${verdict[0]} <span class="pill ${verdict[1]}">${ccName(H.can,H.chi)} × ${ccName(W.can,W.chi)}</span></h3><p>${verdict[2]}</p><p class="muted" style="font-size:.88rem">Tổng ${total}/${max} điểm theo 9 phương pháp (Tốt 2, Bình 1, Xấu 0).</p></div></div>
+ ${same?'<p class="note">Các phương pháp xem tuổi truyền thống được lập cho cặp nam – nữ. Với hai người cùng giới, ứng dụng tạm lấy bạn làm vai "chồng" và người ấy làm vai "vợ"; hãy coi kết quả là tham khảo.</p>':''}
+ <h4 class="tsh-h">Thông tin theo ngày, tháng, năm sinh</h4>
+ <div class="tscroll"><table class="tbl"><thead><tr><th></th><th>${same?esc(H.name):`Chồng · ${esc(H.name)}`}</th><th>${same?esc(W.name):`Vợ · ${esc(W.name)}`}</th></tr></thead><tbody>
+ ${prow('Dương lịch',fmt(H.d,H.m,H.y),fmt(W.d,W.m,W.y))}${prow('Âm lịch',`${fmt(H.L.d,H.L.m,H.L.y)}${H.L.leap?' (nhuận)':''}`,`${fmt(W.L.d,W.L.m,W.L.y)}${W.L.leap?' (nhuận)':''}`)}
+ ${prow('Năm · tháng · ngày',`${ccName(H.can,H.chi)} · ${CAN[H.mc]} ${CHI[H.mz]} · ${CAN[H.dc]} ${CHI[H.dz]}`,`${ccName(W.can,W.chi)} · ${CAN[W.mc]} ${CHI[W.mz]} · ${CAN[W.dc]} ${CHI[W.dz]}`)}
+ ${prow('Mệnh nạp âm',`${H.ban.name} (${H.ban.el})`,`${W.ban.name} (${W.ban.el})`)}${prow('Cung phi',QUAI[H.phi][0],QUAI[W.phi][0])}${prow('Cung sinh',QUAI[H.sinh][0],QUAI[W.sinh][0])}${prow('Ngũ Đế',DE_NAME[H.de],DE_NAME[W.de])}
+ </tbody></table></div>
+ <h4 class="tsh-h">Bảng điểm</h4>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>Phương pháp</th><th>Hai người</th><th>Kết quả</th><th>Điểm</th></tr></thead><tbody>${crit.map(c=>`<tr><td><b>${c.title}</b></td><td>${c.pair}</td><td><span class="pill ${c.cls}">${c.label}</span></td><td>${c.sc}/2</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card tsh"><div class="eyebrow">Luận giải chi tiết</div><h3>Xét theo từng phương pháp</h3>${crit.map(sec).join('')}</div>
+ <div class="card tsh"><div class="eyebrow">Kết luận</div><h3>${verdict[0]}: ${ten}/10</h3><p>${verdict[2]}</p>
+ <div class="tsh-pair"><div class="tsh-box good"><h4>Điểm hợp</h4>${goods.length?`<ul>${goods.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">Không có phương pháp nào đạt mức Tốt.</p>'}</div><div class="tsh-box bad"><h4>Điểm cần lưu ý</h4>${bads.length?`<ul>${bads.map(c=>`<li>${c.title}: ${c.label}</li>`).join('')}</ul>`:'<p class="muted">Không có phương pháp nào ở mức Xấu.</p>'}</div></div>
+ <p class="muted">Các phương pháp trên dựa trên năm, tháng, ngày sinh theo quan niệm truyền thống; giờ sinh và lá số đầy đủ (cung Phu Thê ở trên) bổ sung thêm cho bức tranh hôn nhân.</p></div>
+ <div class="card tsh"><div class="eyebrow">Lời khuyên & hóa giải</div><h3>Để hôn nhân bền vững</h3><ul class="tsh-ul">${R.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><div class="eyebrow">Năm cưới hợp · theo tuổi cô dâu (${esc(W.name)})</div><h3>8 năm tới</h3>
+ <p class="muted">Kim lâu tính theo tuổi mụ của cô dâu; Tam tai và năm xung tuổi (Thái Tuế xung) xét cho cả hai; năm có Hồng Loan hoặc Thiên Hỷ chiếu tuổi được xem là năm dễ có hỷ sự.</p>
+ <div class="tscroll"><table class="tbl hn-y"><thead><tr><th>Năm</th><th>Tuổi mụ cô dâu</th><th>Ghi chú</th><th>Kết luận</th></tr></thead><tbody>${wy.join('')}</tbody></table></div>
+ ${best.length?`<p><b>Năm cưới đẹp nhất:</b> ${best.map(Y=>`${Y} (${ccName(...Object.values(canChiYear(Y)))})`).join(', ')}.</p>`:'<p><b>Trong 8 năm tới chưa có năm thật đẹp;</b> có thể chọn năm ở mức Cân nhắc và xem kỹ ngày cưới.</p>'}
+ <p class="muted">Nếu phạm Kim lâu mà vẫn muốn cưới, dân gian thường chọn cưới sau ngày Đông chí, hoặc làm lễ xin dâu hai lần (cô dâu ra khỏi nhà trước giờ đón). Chọn ngày cưới cụ thể ở mục Lịch Vạn Niên, phần "Xem ngày tốt xấu".</p></div>`;
 }
 
 function renderTV(){
