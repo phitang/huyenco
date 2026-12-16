@@ -649,6 +649,11 @@ body.has-bnav .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (min-width:700px){.bnav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,96vw);bottom:12px;border:1px solid var(--line);border-radius:20px;padding-bottom:6px}.bnav a{font-size:.74rem}}
 @media (max-width:340px){.bnav a{font-size:.6rem}.bnav .bn-ic{width:34px}}
 @media print{.bnav{display:none}}
+body[data-page="tinh-yeu"]{background:radial-gradient(620px 440px at 50% -6%,color-mix(in srgb,var(--seal) 15%,transparent),transparent 70%),radial-gradient(540px 440px at -4% 100%,color-mix(in srgb,#d4688a 15%,transparent),transparent 70%),radial-gradient(540px 440px at 104% 100%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+body[data-page="tinh-yeu"] .ct-head h2{color:var(--seal);text-shadow:none}
+body[data-page="tinh-yeu"] .ct-head .eyebrow,.ty-grid .eyebrow{color:var(--gold)}
+.ty-grid{max-width:760px}.ty-grid .ct-l{stroke:var(--seal);stroke-width:2.2}.ty-grid .ct-f{fill:var(--seal)}.ty-grid .ct-card h3{color:var(--seal)}.ty-grid .eyebrow{letter-spacing:.18em;margin-bottom:-6px}
+.ty-note{text-align:center;margin:22px auto 0;max-width:46ch;font-size:.9rem}
 @media (max-width:699px){body.has-bnav header.top nav.tabs,body.has-bnav .ct-sub{display:none}}
 /* ===== Cá nhân ===== */
 .pf-chip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;color:var(--ink)}
@@ -712,6 +717,7 @@ body:not([data-page="than-so"]):not([data-page="tarot"]):not([data-page="hoang-d
 .bnav{border-top:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));box-shadow:0 -8px 26px -10px rgba(40,25,15,.25)}
 .bnav a[aria-current="page"] .bn-ic{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--seal) 32%,transparent)}
 .bnav a[aria-current="page"] .bn-lb{font-weight:700}
+.bnav{padding-left:2px;padding-right:2px}.bnav a{padding-left:0;padding-right:0}.bnav .bn-lb{letter-spacing:-.01em}
 
 /* ===================== LÁ SỐ ===================== */
 .tv-acts{display:flex;gap:8px;margin:18px 0 0}
@@ -941,6 +947,18 @@ nav.tabs{margin-left:auto}
   <a class="ct-card" href="#lich-van-nien"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="26" width="84" height="76" rx="8" class="ct-l"/><path d="M18,46h84M40,16v18M80,16v18" class="ct-l"/><text x="60" y="88" text-anchor="middle" class="lv-ic">馬</text></svg>
    <h3>Lịch Vạn Niên</h3><p>Lịch âm dương theo con giáp, giờ hoàng đạo, xem ngày tốt xấu cho động thổ, cưới hỏi, khai trương, mua xe, xuất hành và văn khấn.</p><span class="ct-go">Xem lịch →</span></a>
  </div>
+</section>
+
+<!-- TÌNH YÊU HÔN NHÂN: trang chọn -->
+<section class="page" id="p-tinh-yeu" hidden>
+ <div class="ct-head"><div class="eyebrow">Tình Yêu Hôn Nhân</div><h2>Xem tình yêu và hôn nhân</h2><p class="muted">Chọn cách xem theo Tử Vi phương Đông hoặc theo 12 cung Hoàng Đạo phương Tây.</p></div>
+ <div class="ct-grid ty-grid">
+  <a class="ct-card" href="#tu-vi-dau-so" data-love="tv"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="45" cy="68" r="27" class="ct-l"/><circle cx="75" cy="68" r="27" class="ct-l"/><path d="M60 16l7 11-7 9-7-9z" class="ct-f"/><path d="M53 27h14" class="ct-l"/></svg>
+   <div class="eyebrow">Tử Vi Đẩu Số</div><h3>Hôn nhân</h3><p>Cung Phu Thê trên lá số và hợp tuổi vợ chồng theo 9 phương pháp: ngày tháng năm sinh, Thiên Can, Địa Chi, nạp âm, cung phi, cung sinh, cung cưới, Cao Ly, Ngũ Đế. Kèm kết luận, lời khuyên, cách hóa giải và năm cưới hợp.</p><span class="ct-go">Xem hợp tuổi →</span></a>
+  <a class="ct-card" href="#hoang-dao" data-love="zd"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100S18 74 18 45a21 21 0 0 1 42-7 21 21 0 0 1 42 7c0 29-42 55-42 55z" class="ct-l"/><path d="M60 50l3.5 9 9.5.6-7.3 6.1 2.4 9.3L60 69.8 51.9 75l2.4-9.3-7.3-6.1 9.5-.6z" class="ct-f"/></svg>
+   <div class="eyebrow">12 Cung Hoàng Đạo</div><h3>Tình yêu</h3><p>Phong cách yêu theo cung Mặt Trời, Sao Kim và Sao Hỏa, điều bạn cần trong tình yêu, các cung dễ hợp và độ hợp nhau giữa hai bản đồ sao.</p><span class="ct-go">Xem độ hợp →</span></a>
+ </div>
+ <p class="muted ty-note">Nếu bạn đã lưu ngày giờ sinh, ứng dụng sẽ tự điền sẵn ở cả hai mục. <a href="#ca-nhan">Mở mục Cá nhân →</a></p>
 </section>
 
 <!-- TỬ VI ĐẨU SỐ -->
@@ -1424,8 +1442,8 @@ const HOA_SHORT={'Hóa Lộc':'Lộc','Hóa Quyền':'Quyền','Hóa Khoa':'Khoa
 const hoaBadge=s=>s.hoa.map(h=>`<span class="hoa ${HOA_CLS[h]}">${HOA_SHORT[h]}</span>`).join('');
 
 // ---------- routing ----------
-const PAGES=['trang-chu','rieng-tu','ca-nhan','tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien','chiem-tinh','than-so','tarot','hoang-dao'];
-let ROUTE_PREV=null;function route(){const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'trang-chu';if(ROUTE_PREV!==null&&ROUTE_PREV!==p){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}document.documentElement.scrollTop=0;document.body.scrollTop=0;}ROUTE_PREV=p;document.body.dataset.page=p;setTimeout(()=>{try{if(window.skyStart)skyStart(p==='tarot'||p==='chiem-tinh'||p==='hoang-dao');}catch(e){}},0);PAGES.forEach(x=>{$('#p-'+x).hidden=x!==p;});const top=(p==='trang-chu'||p==='rieng-tu'||p==='ca-nhan')?'':['tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien'].includes(p)?'tu-vi':'chiem-tinh';document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.page===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+const PAGES=['trang-chu','rieng-tu','ca-nhan','tinh-yeu','tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien','chiem-tinh','than-so','tarot','hoang-dao'];
+let ROUTE_PREV=null;function route(){const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'trang-chu';if(ROUTE_PREV!==null&&ROUTE_PREV!==p){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}document.documentElement.scrollTop=0;document.body.scrollTop=0;}ROUTE_PREV=p;document.body.dataset.page=p;setTimeout(()=>{try{if(window.skyStart)skyStart(p==='tarot'||p==='chiem-tinh'||p==='hoang-dao');}catch(e){}},0);PAGES.forEach(x=>{$('#p-'+x).hidden=x!==p;});const top=(p==='trang-chu'||p==='rieng-tu'||p==='ca-nhan'||p==='tinh-yeu')?'':['tu-vi','tu-vi-dau-so','luc-hao','lich-van-nien'].includes(p)?'tu-vi':'chiem-tinh';document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.page===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 window.addEventListener('hashchange',route);
 
 // ================= TỬ VI =================
@@ -2139,6 +2157,7 @@ function renderTV(){
  h+=TV_TAB==='la-so'?renderChart():TV_TAB==='luan-cung'?luanCung():TV_TAB==='tong-quan'?tongQuan():TV_TAB==='van-han'?vanHan():TV_TAB==='nghe-nghiep'?ngheNghiep():honNhan();
  $('#tvOut').innerHTML=(CH.sample?'<p class="note"><span class="sample">Lá số mẫu</span> Nhập thông tin của bạn phía trên để lập lá số riêng.</p>':'')+tvActs()+h+'</div>';
  if(TV_TAB==='la-so')selectCell(SEL??CH.menh);
+ bnavSync();
 }
 function initTV(){
  $('#tvHour').innerHTML=GIO.map((g,i)=>`<option value="${i}">${g}</option>`).join('');
@@ -2966,7 +2985,7 @@ function zTinhYeu(ch){const i=ch.sun,S=ZS[i];
 function renderZD(){const ch=ZD.me;if(!ch)return;const tabs=[['tong-quan','Tổng quan'],['su-nghiep','Công việc & sở trường'],['van-han','Vận hạn theo thời gian'],['tinh-yeu','Tình yêu']];
  let h=(ZD.sample?'<p class="note"><span class="sample">Ví dụ mẫu</span> Nhập ngày tháng sinh của bạn để xem kết quả riêng.</p>':'')+`<div class="subtabs" role="tablist">${tabs.map(([k,v])=>`<button type="button" role="tab" data-zt="${k}" aria-selected="${ZD.tab===k}">${v}</button>`).join('')}</div><div class="stack">`;
  h+=ZD.tab==='tong-quan'?zTongQuan(ch):ZD.tab==='su-nghiep'?zSuNghiep(ch):ZD.tab==='van-han'?zVanHan(ch):zTinhYeu(ch);
- $('#zdOut').innerHTML=h+'</div>';}
+ $('#zdOut').innerHTML=h+'</div>';bnavSync();}
 function initZD(){
  // vòng hoàng đạo trang trí nền
  const fx=document.createElement('div');fx.className='fx-zd';fx.setAttribute('aria-hidden','true');
@@ -3540,7 +3559,7 @@ function initDatePickers(){document.querySelectorAll('input[type=date]').forEach
 
 // ===== Thanh điều hướng dưới + mục Cá nhân (tự điền thông tin) =====
 const PF_PAGES={'tu-vi-dau-so':'Tử Vi Đẩu Số','than-so':'Thần Số Học','hoang-dao':'12 Cung Hoàng Đạo','lich-van-nien':'Lịch Vạn Niên'};
-const PF_NAV={'lich-van-nien':'lich-van-nien','tu-vi':'tu-vi-dau-so','tu-vi-dau-so':'tu-vi-dau-so','luc-hao':'luc-hao','than-so':'than-so','tarot':'tarot','hoang-dao':'hoang-dao','ca-nhan':'ca-nhan'};
+const PF_NAV={'lich-van-nien':'lich-van-nien','tu-vi':'tu-vi-dau-so','tu-vi-dau-so':'tu-vi-dau-so','luc-hao':'tu-vi-dau-so','tinh-yeu':'tinh-yeu','than-so':'than-so','tarot':'tarot','hoang-dao':'hoang-dao','ca-nhan':'ca-nhan'};
 function pfGet(){const p=store.get('profile');return p&&p.name&&p.date?p:null;}
 function pfHour(P){if(P.hour!==''&&P.hour!=null)return +P.hour;if(P.time){const h=+P.time.split(':')[0];return Math.floor(((h+1)%24)/2);}return null;}
 function pfApply(page){const P=pfGet();if(!P)return false;const {d,m,y}=parseDate(P.date);
@@ -3552,9 +3571,13 @@ function pfApply(page){const P=pfGet();if(!P)return false;const {d,m,y}=parseDat
 function pfChip(page){const el=document.getElementById('pfChip-'+page);if(!el)return;const P=pfGet();
  el.innerHTML=P?`<span class="pf-ic" aria-hidden="true">${PF_ICON.user}</span><span class="pf-tx">Thông tin của bạn: <b>${esc(P.name)}</b> · ${P.date.split('-').reverse().join('/')}</span><button type="button" class="pf-use" data-pfuse="${page}">Điền thông tin của tôi</button>`
   :`<span class="pf-ic" aria-hidden="true">${PF_ICON.user}</span><span class="pf-tx">Lưu thông tin ở mục <a href="#ca-nhan">Cá nhân</a> để ứng dụng tự điền sẵn cho bạn.</span>`;}
-function pfOnRoute(){const p=document.body.dataset.page;document.querySelectorAll('.bnav a').forEach(a=>{if(a.dataset.nav===PF_NAV[p])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+var LOVE_CTX=null,LOVE_JUMP=null;
+function bnavKey(p){if(LOVE_CTX==='tv'&&p==='tu-vi-dau-so'&&TV_TAB==='hon-nhan')return 'tinh-yeu';if(LOVE_CTX==='zd'&&p==='hoang-dao'&&ZD.tab==='tinh-yeu')return 'tinh-yeu';return PF_NAV[p];}
+function bnavSync(){const k=bnavKey(document.body.dataset.page);document.querySelectorAll('.bnav a').forEach(a=>{if(a.dataset.nav===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function pfOnRoute(){const p=document.body.dataset.page;if(!['tinh-yeu','tu-vi-dau-so','hoang-dao'].includes(p))LOVE_CTX=null;bnavSync();
  if(PF_PAGES[p]){pfChip(p);const P=pfGet();if(P){const ap=store.get('pf_applied')||{};if(ap[p]!==P.stamp){pfApply(p);ap[p]=P.stamp;store.set('pf_applied',ap);}}}
- if(p==='ca-nhan')pfRender();if(p==='trang-chu')$('#pfCta').hidden=!!pfGet();}
+ if(p==='ca-nhan')pfRender();if(p==='trang-chu')$('#pfCta').hidden=!!pfGet();
+ if(LOVE_JUMP){const j=LOVE_JUMP;LOVE_JUMP=null;if((j==='tv'&&p==='tu-vi-dau-so'&&CH&&!CH.sample)||(j==='zd'&&p==='hoang-dao'&&ZD.me&&!ZD.sample))setTimeout(()=>{const o=$(j==='tv'?'#tvOut':'#zdOut'),el=o&&(o.querySelector('.subtabs')||o);if(el){el.scrollIntoView({block:'start'});window.scrollBy(0,-10);}},60);}}
 function pfRender(){const P=pfGet(),out=$('#pfOut');if(!P){out.innerHTML=`<div class="card pf-empty"><p>Bạn chưa lưu thông tin. Nhập họ tên, ngày giờ sinh ở trên rồi bấm <b>Lưu thông tin</b>: các mục Tử Vi Đẩu Số, Thần Số Học, 12 Cung Hoàng Đạo và Lịch Vạn Niên sẽ tự điền sẵn cho bạn.</p></div>`;return;}
  const {d,m,y}=parseDate(P.date),L=solar2lunar(d,m,y),cc=canChiYear(L.y),na=napAm(cc.can,cc.chi),sg=zSignByDate(d,m).sign,lp=lifePath(d,m,y),h=pfHour(P),age=CUR_Y-y;
  const r=(k,v)=>`<div class="pf-row"><span>${k}</span><b>${v}</b></div>`;
@@ -3570,13 +3593,17 @@ tv:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="c
 lh:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3.5" width="16" height="2.4" rx=".8"/><rect x="4" y="7.4" width="6.8" height="2.4" rx=".8"/><rect x="13.2" y="7.4" width="6.8" height="2.4" rx=".8"/><rect x="4" y="11.3" width="16" height="2.4" rx=".8"/><rect x="4" y="15.2" width="6.8" height="2.4" rx=".8"/><rect x="13.2" y="15.2" width="6.8" height="2.4" rx=".8"/><rect x="4" y="19.1" width="16" height="2.4" rx=".8"/></svg>',
 ns:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17" stroke="currentColor" stroke-width="1.3"/><circle cx="6.3" cy="17.6" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.7" cy="6.3" r="1.3" fill="currentColor"/></svg>',
 tr:'<svg viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.2l1.4 3 3.2.3-2.4 2.1.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.1 3.2-.3z" fill="currentColor"/></svg>',
+love:'<svg viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.5c0 5.7-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="10.4" cy="12.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13.6" cy="12.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
 hd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3v4.8M12 16.2V21M3 12h4.8M16.2 12H21M5.6 5.6l3.4 3.4M15 15l3.4 3.4M18.4 5.6L15 9M9 15l-3.4 3.4" stroke="currentColor" stroke-width="1.2"/></svg>'};
 function initPF(){
  // thanh điều hướng dưới
- const items=[['lich-van-nien','Lịch','cal'],['tu-vi-dau-so','Tử Vi','tv'],['luc-hao','Lục Hào','lh'],['than-so','Thần Số','ns'],['tarot','Tarot','tr'],['hoang-dao','12 Cung','hd'],['ca-nhan','Cá nhân','user']];
+ const items=[['lich-van-nien','Lịch','cal'],['tu-vi-dau-so','Tử Vi','tv'],['tinh-yeu','Hôn nhân','love'],['than-so','Thần Số','ns'],['tarot','Tarot','tr'],['hoang-dao','12 Cung','hd'],['ca-nhan','Cá nhân','user']];
  const nav=document.createElement('nav');nav.className='bnav';nav.setAttribute('aria-label','Điều hướng nhanh');
  nav.innerHTML=items.map(([k,n,ic])=>`<a href="#${k}" data-nav="${k}"><span class="bn-ic" aria-hidden="true">${PF_ICON[ic]}</span><span class="bn-lb">${n}</span></a>`).join('');
  document.body.appendChild(nav);document.body.classList.add('has-bnav');
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[data-nav]');if(a&&a.dataset.nav!=='tinh-yeu'){LOVE_CTX=null;setTimeout(bnavSync,0);}});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-love]');if(!a)return;const k=a.dataset.love;LOVE_CTX=k;LOVE_JUMP=k;
+  if(k==='tv'){TV_TAB='hon-nhan';if(CH)renderTV();}else{ZD.tab='tinh-yeu';if(ZD.me)renderZD();}});
  // chip trên các trang tự điền
  Object.keys(PF_PAGES).forEach(p=>{const sec=$('#p-'+p),sub=sec.querySelector('.ct-sub');const c=document.createElement('div');c.className='pf-chip';c.id='pfChip-'+p;(sub?sub.after(c):sec.prepend(c));});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-pfuse]');if(b){const p=b.dataset.pfuse;pfApply(p);const P=pfGet();if(P){const ap=store.get('pf_applied')||{};ap[p]=P.stamp;store.set('pf_applied',ap);}}});
