@@ -462,6 +462,8 @@ body[data-page="trang-chu"] nav.tabs a{color:var(--muted)}
 .lv-ring{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
 .lv-ring span{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:8px;color:#5b5047}
 .lv-ring b{font-size:1.25rem;font-weight:400;font-family:"Noto Serif SC","Songti SC",serif}.lv-ring small{font-size:.68rem}
+.lv-seal{position:relative;background:radial-gradient(circle at 50% 42%,#fffdf7 0 52%,color-mix(in srgb,var(--ycb) 70%,#fff) 100%);border:2px solid var(--yc)}.lv-seal img{width:84%;height:84%;object-fit:contain;transform:rotate(3deg);filter:drop-shadow(0 4px 5px rgba(60,30,10,.22))}.lv-seal span{position:absolute;right:-9px;bottom:-9px;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--yc);color:#fff8ec;font-size:21px;transform:rotate(6deg);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.lv-ring img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(60,30,10,.18))}.lv-ring span.on img{background:#fff8ec;border-radius:50%;padding:2px;box-sizing:border-box}
 .lv-ring span.on{background:var(--yc);color:#fff8ec}
 @media (max-width:560px){.lv-ring{grid-template-columns:repeat(6,1fr)}.lv-seal{width:80px;height:80px;font-size:50px}.lv-bt h2{font-size:1.5rem}}
 .lv-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -649,6 +651,7 @@ body.has-bnav .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (min-width:700px){.bnav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,96vw);bottom:12px;border:1px solid var(--line);border-radius:20px;padding-bottom:6px}.bnav a{font-size:.74rem}}
 @media (max-width:340px){.bnav a{font-size:.6rem}.bnav .bn-ic{width:34px}}
 @media print{.bnav{display:none}}
+.pv details.lic{margin:8px 0 14px}.pv details.lic summary{cursor:pointer;font-weight:600}.pv details.lic pre{white-space:pre-wrap;font-size:.74rem;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;color:var(--muted)}
 body[data-page="tinh-yeu"]{background:radial-gradient(620px 440px at 50% -6%,color-mix(in srgb,var(--seal) 15%,transparent),transparent 70%),radial-gradient(540px 440px at -4% 100%,color-mix(in srgb,#d4688a 15%,transparent),transparent 70%),radial-gradient(540px 440px at 104% 100%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
 body[data-page="tinh-yeu"] .ct-head h2{color:var(--seal);text-shadow:none}
 body[data-page="tinh-yeu"] .ct-head .eyebrow,.ty-grid .eyebrow{color:var(--gold)}
@@ -1078,6 +1081,15 @@ nav.tabs{margin-left:auto}
  <h3>5. 연령</h3><p>이 앱은 16세 이상을 대상으로 하며 처음 열 때 연령 확인 단계가 있습니다.</p>
  <h3>6. 내용의 성격</h3><p>앱의 자미, 육효, 수비학, 타로, 점성술 내용은 참고와 오락을 위한 것입니다.</p>
  <h3>7. 문의</h3><p>문의 사항은 Google Play의 현기 앱 페이지에 적힌 지원 이메일로 연락해 주세요.</p>
+ <h3>8. 이미지와 라이선스</h3><p>만세력의 12띠 그림은 Microsoft의 Fluent Emoji 3D에서 가져왔으며 MIT 라이선스에 따라 사용합니다.</p><details class="lic"><summary>MIT 라이선스</summary><pre>MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
  <p class="muted">온라인 버전: <span class="pv-url">https://phitang.github.io/huyenco/privacy.html</span></p>
  <p><a class="btn ghost" href="#trang-chu">← 홈으로</a></p></div>
 </section>
@@ -3206,6 +3218,8 @@ function initLH(){const sel=document.getElementById('lhCat');sel.innerHTML=`<opt
 
 // ===== LỊCH VẠN NIÊN =====
 const LV_ANIMAL=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+// Hình 12 con giáp (Fluent Emoji 3D, MIT). Tiếng Việt: Trâu, Mèo; ngôn ngữ khác: Bò, Thỏ; tiếng Nhật: Lợn rừng
+const GIAP_IMG=(HC_LANG==='vi'?['rat','water_buffalo','tiger','cat','dragon','snake','horse','goat','monkey','rooster','dog','pig']:['rat','ox','tiger','rabbit','dragon','snake','horse','goat','monkey','rooster','dog',HC_LANG==='ja'?'boar':'pig']).map(n=>'giap/'+n+'.webp');
 const LV_ELCOL=[['목','#2f7a4b','#e3f1e7'],['목','#2f7a4b','#e3f1e7'],['화','#b3261e','#f9e3df'],['화','#b3261e','#f9e3df'],['토','#9a6a14','#f6ecd6'],['토','#9a6a14','#f6ecd6'],['금','#5f6b75','#eceff2'],['금','#5f6b75','#eceff2'],['수','#1f4f8a','#e1eaf6'],['수','#1f4f8a','#e1eaf6']];
 const LV_THAN=[['청룡',1,'모든 일에 좋으며 특히 시작과 재물을 구하는 일에 좋음'],['명당',1,'귀인의 도움을 받고 공명에 순조로움'],['천형',0,'소송, 법적 문제에 휘말리기 쉬움'],['주작',0,'구설, 다툼, 재물 손실이 생기기 쉬움'],['금궤',1,'재물운, 결혼, 출산에 순조로움'],['금당',1,'(보광) 모든 일이 형통함'],['백호',0,'장례, 외출을 꺼리며 사고가 나기 쉬움'],['옥당',1,'문서, 학업, 개업에 순조로움'],['천뢰',0,'모든 일이 막히고 방해받기 쉬움'],['현무',0,'손실, 사기를 당하기 쉬움'],['사명',1,'낮에 하는 일, 제사에 좋음'],['구진',0,'일이 질질 끌며 길어지기 쉬움']];
 const LV_TRUC=['건','제','만','평','정','집','파','위','성','수','개','폐'];
@@ -3334,9 +3348,9 @@ let LV=(()=>{const n=new Date();return{sel:{y:n.getFullYear(),m:n.getMonth()+1,d
 const lvKey=o=>`${o.y}-${o.m}-${o.d}`;
 const lvToday=()=>{const n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()};};
 function lvBanner(){const D15=lvDay(LV.view.y,LV.view.m,15),yc=D15.yc,c=LV_ELCOL[yc.can],nap=napAm(yc.can,yc.chi);
- return `<div class="lv-banner" style="--yc:${c[1]};--ycb:${c[2]}"><div class="lv-seal" aria-hidden="true">${LV_ANIMAL[yc.chi]}</div>
+ return `<div class="lv-banner" style="--yc:${c[1]};--ycb:${c[2]}"><div class="lv-seal" aria-hidden="true"><img src="${GIAP_IMG[yc.chi]}" alt="" width="160" height="160" decoding="async"><span>${LV_ANIMAL[yc.chi]}</span></div>
  <div class="lv-bt"><div class="eyebrow">음력 연도</div><h2>${CAN[yc.can]}${CHI[yc.chi]}년</h2><p><b>${CON_GIAP[yc.chi]}</b>띠 해 · 천간 오행 ${c[0]} · 납음 ${nap.name} (${nap.el})</p></div>
- <div class="lv-ring">${LV_ANIMAL.map((a,i)=>`<span class="${i===yc.chi?'on':''}" title="${CHI[i]} – ${CON_GIAP[i]}"><b>${a}</b><small>${CHI[i]}</small></span>`).join('')}</div></div>`;}
+ <div class="lv-ring">${LV_ANIMAL.map((a,i)=>`<span class="${i===yc.chi?'on':''}" title="${CHI[i]} – ${CON_GIAP[i]}"><img src="${GIAP_IMG[i]}" alt="" width="160" height="160" loading="lazy" decoding="async"><small>${CHI[i]}</small></span>`).join('')}</div></div>`;}
 function lvGrid(){const {y,m}=LV.view,first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7,T=lvToday();
  let h=`<div class="card lv-cal"><div class="lv-nav"><button type="button" class="btn ghost" data-lvm="-1" aria-label="이전 달">‹</button>
  <div class="lv-ym"><select id="lvMon" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${i+1}월</option>`).join('')}</select>
