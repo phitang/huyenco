@@ -889,6 +889,59 @@ nav.tabs{margin-left:auto}
 .lang-opts button{padding:12px 16px}
 .lang-box .ic{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.5rem}
 .ns-latin{margin:-2px 0 0}
+/* ===== 3.9.4 · gọn trong một màn hình điện thoại ===== */
+.hm-head{margin:2px auto 12px;gap:2px}
+.hm-head h2{font-size:clamp(1.55rem,6.2vw,2.6rem)}
+.hm-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hm-card{align-items:center;text-align:center;gap:4px;padding:16px 8px 12px;min-width:0}
+.hm-card>svg{width:60px;height:60px;flex:0 0 auto;margin-bottom:4px}
+.hm-kicker{font-size:.6rem;letter-spacing:.14em;line-height:1.35;text-wrap:balance}
+.hm-card h3{font-size:clamp(1.25rem,6.6vw,2.2rem);line-height:1.05;overflow-wrap:anywhere}
+.hm-names{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:clamp(.72rem,3.6vw,.85rem);font-weight:600;line-height:1.3}
+.hm-tv .hm-names{color:#4a3528}.hm-ct .hm-names{color:#d9d5f3}
+.hm-go{margin-top:auto;padding-top:6px;font-size:.76rem}
+.hm-more{max-width:1000px;margin:22px auto 0;display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:700px){.hm-more{grid-template-columns:1fr 1fr}}
+.hm-more-h{grid-column:1/-1;text-align:center;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;font-family:inherit;margin:0}
+.hm-grp{display:flex;flex-direction:column;padding:16px 16px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.hm-grp h4{font-family:"Cormorant Unicase","Cormorant Garamond",Georgia,serif;font-size:1.5rem;letter-spacing:.04em;margin:2px 0 4px;color:var(--gold)}
+.hm-grp .hm-kicker{color:var(--muted)}
+.hm-grp .hm-lead{display:block;margin:0 0 6px;color:var(--muted);font-size:1.05rem}
+.hm-it{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.hm-it b{font-size:.98rem;color:var(--gold)}
+.hm-it b::after{content:" ›"}
+.hm-it span{font-size:.88rem;line-height:1.55;color:var(--muted)}
+.pf-cta{padding:10px 14px;margin-bottom:12px}
+.ty-grid{gap:12px}
+.ty-grid .ct-card{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"ic ey" "ic h" "ic p" "ic go";column-gap:14px;row-gap:4px;align-items:center;text-align:left;padding:16px 16px 14px}
+.ty-grid .ct-card svg{grid-area:ic;width:64px;height:64px;align-self:center}
+.ty-grid .ct-card .eyebrow{grid-area:ey;margin:0}
+.ty-grid .ct-card h3{grid-area:h;font-size:1.55rem;line-height:1.05}
+.ty-grid .ct-card p{grid-area:p;max-width:none;font-size:.88rem;line-height:1.45}
+.ty-grid .ct-card .ct-go{grid-area:go;justify-self:start}
+body[data-page="tinh-yeu"] .ct-head{margin:4px 0 14px;gap:4px}
+body[data-page="tinh-yeu"] .ct-head h2{font-size:clamp(1.5rem,6vw,2.2rem)}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.nums .num{flex:0 0 calc((100% - 24px)/4);min-width:0;padding:9px 3px 8px;gap:3px;align-items:center;text-align:center}
+.nums .num b{font-size:1.9rem}
+.nums .num span{font-size:clamp(.6rem,2.9vw,.7rem);line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:auto}
+.nums .num .nd{display:none}
+@media (min-width:760px){
+ .hm-card{padding:24px 20px 18px;gap:6px}
+ .hm-card>svg{width:84px;height:84px}
+ .hm-kicker{font-size:.72rem;letter-spacing:.2em}
+ .hm-names{font-size:.95rem}
+ .hm-go{font-size:.95rem}
+ .nums .num{padding:12px 10px}
+ .nums .num b{font-size:2.3rem}
+ .nums .num span{font-size:.76rem}
+ .nums .num .nd{display:block;color:var(--muted)}
+}
+@media (max-height:690px) and (max-width:600px){
+ body[data-page="tinh-yeu"] .ct-head{margin:0 0 10px}body[data-page="tinh-yeu"] .ct-head p{display:none}
+ .ty-grid{gap:10px}.ty-grid .ct-card{grid-template-columns:48px 1fr;padding:12px 14px 10px;row-gap:2px}.ty-grid .ct-card svg{width:48px;height:48px}
+ .ty-grid .ct-card h3{font-size:1.35rem}.ty-grid .ct-card p{font-size:.84rem;line-height:1.4}}
+@media (max-width:600px){.pf-cta .pf-sub{display:none}.pf-cta .pf-ic{width:32px;height:32px;flex-basis:32px}}
 </style>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="開始">
  <div id="gIntro"><div class="brandmark" aria-label="PHITANG"><span style="animation-delay:0.00s">P</span><span style="animation-delay:0.12s">H</span><span style="animation-delay:0.24s">I</span><span style="animation-delay:0.36s">T</span><span style="animation-delay:0.48s">A</span><span style="animation-delay:0.60s">N</span><span style="animation-delay:0.72s">G</span></div><div class="brandline"></div><div class="brandsub">玄機 · 紫微 · 占星</div></div>
@@ -917,25 +970,28 @@ nav.tabs{margin-left:auto}
 
 <!-- TRANG CHỦ -->
 <section class="page" id="p-trang-chu" hidden>
- <div class="hm-head"><div class="eyebrow">歡迎來到玄機</div><h2>您想看什麼？</h2><p>請從下面兩大玄學中選擇一項。</p></div>
- <a class="pf-cta" id="pfCta" href="#ca-nhan" hidden><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>只需輸入一次個人資料</b><br>查看紫微斗數、生命靈數、星座與萬年曆時，應用會自動幫您填入。</span><span class="pf-arrow" aria-hidden="true">›</span></a>
+ <div class="hm-head"><div class="eyebrow">歡迎來到玄機</div><h2>您想看什麼？</h2></div>
  <div class="hm-grid">
-  <a class="hm-card hm-tv" href="#tu-vi">
-   <div class="hm-top"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60,10A50,50 0 0,1 60,110A25,25 0 0,1 60,60A25,25 0 0,0 60,10z" fill="currentColor"/><circle cx="60" cy="35" r="7" fill="currentColor"/><circle cx="60" cy="85" r="7" class="hm-hole"/></svg>
-    <div><div class="hm-kicker">東方玄學</div><h3>紫微</h3></div></div>
-   <p class="hm-lead">以陰陽五行、天干地支與農曆推論命運。</p>
-   <ul class="hm-list"><li><b>紫微斗數</b><span>依農曆出生日時排出十二宮命盤：一生總論、大限、流年運勢、職業方向、婚配合婚與化解方法。</span></li>
-    <li><b>六爻</b><span>依當下的年月日時起卦，詢問一件具體的事，如失物、生意、功名、考試、疾病、感情；看吉凶、應期與化解方法。</span></li>
-    <li><b>萬年曆</b><span>農曆與國曆對照、生肖、黃道吉時，查詢動土、婚嫁、開業、買房、買車、出行的吉凶日，以及各節日的祭拜文。</span></li></ul>
+  <a class="hm-card hm-tv" href="#tu-vi"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60,10A50,50 0 0,1 60,110A25,25 0 0,1 60,60A25,25 0 0,0 60,10z" fill="currentColor"/><circle cx="60" cy="35" r="7" fill="currentColor"/><circle cx="60" cy="85" r="7" class="hm-hole"/></svg>
+   <div class="hm-kicker">東方玄學</div><h3>紫微</h3>
+   <ul class="hm-names"><li>紫微斗數</li><li>六爻</li><li>萬年曆</li></ul>
    <span class="hm-go">進入紫微 →</span></a>
-  <a class="hm-card hm-ct" href="#chiem-tinh">
-   <div class="hm-top"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M78,22A40,40 0 1,0 78,98A32,32 0 1,1 78,22z" fill="currentColor"/><path d="M92,30l3,8 8,3-8,3-3,8-3-8-8-3 8-3z" fill="currentColor"/><circle cx="98" cy="74" r="2.5" fill="currentColor"/><circle cx="84" cy="62" r="1.8" fill="currentColor"/></svg>
-    <div><div class="hm-kicker">西方玄學</div><h3>占星</h3></div></div>
-   <p class="hm-lead">透過數字、牌卡與星空認識自己。</p>
-   <ul class="hm-list"><li><b>生命靈數</b><span>解讀姓名與生日：生命靈數、天賦數、靈魂數、人格數、生日九宮格、個人流年與流月。</span></li>
-    <li><b>Tarot</b><span>從78張牌中隨機抽出1、3或5張牌陣，解讀近期在愛情、工作與財務上的走向。</span></li>
-    <li><b>十二星座</b><span>出生星盤：個性、工作與專長、每月與每年運勢、愛情配對。</span></li></ul>
+  <a class="hm-card hm-ct" href="#chiem-tinh"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M78,22A40,40 0 1,0 78,98A32,32 0 1,1 78,22z" fill="currentColor"/><path d="M92,30l3,8 8,3-8,3-3,8-3-8-8-3 8-3z" fill="currentColor"/><circle cx="98" cy="74" r="2.5" fill="currentColor"/><circle cx="84" cy="62" r="1.8" fill="currentColor"/></svg>
+   <div class="hm-kicker">西方玄學</div><h3>占星</h3>
+   <ul class="hm-names"><li>生命靈數</li><li>塔羅</li><li>十二星座</li></ul>
    <span class="hm-go">進入占星 →</span></a>
+ </div>
+ <a class="pf-cta" id="pfCta" href="#ca-nhan" hidden><span class="pf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>只需輸入一次個人資料</b><span class="pf-sub"><br>查看紫微斗數、生命靈數、星座與萬年曆時，應用會自動幫您填入。</span></span><span class="pf-arrow" aria-hidden="true">›</span></a>
+ <div class="hm-more">
+  <h3 class="hm-more-h">功能介紹</h3>
+  <div class="hm-grp hm-grp-tv"><div class="hm-kicker">東方玄學</div><h4>紫微</h4><p class="hm-lead">以陰陽五行、天干地支與農曆推論命運。</p>
+   <a class="hm-it" href="#tu-vi-dau-so"><b>紫微斗數</b><span>依農曆出生日時排出十二宮命盤：一生總論、大限、流年運勢、職業方向、婚配合婚與化解方法。</span></a>
+   <a class="hm-it" href="#luc-hao"><b>六爻</b><span>依當下的年月日時起卦，詢問一件具體的事，如失物、生意、功名、考試、疾病、感情；看吉凶、應期與化解方法。</span></a>
+   <a class="hm-it" href="#lich-van-nien"><b>萬年曆</b><span>農曆與國曆對照、生肖、黃道吉時，查詢動土、婚嫁、開業、買房、買車、出行的吉凶日，以及各節日的祭拜文。</span></a></div>
+  <div class="hm-grp hm-grp-ct"><div class="hm-kicker">西方玄學</div><h4>占星</h4><p class="hm-lead">透過數字、牌卡與星空認識自己。</p>
+   <a class="hm-it" href="#than-so"><b>生命靈數</b><span>解讀姓名與生日：生命靈數、天賦數、靈魂數、人格數、生日九宮格、個人流年與流月。</span></a>
+   <a class="hm-it" href="#tarot"><b>Tarot</b><span>從78張牌中隨機抽出1、3或5張牌陣，解讀近期在愛情、工作與財務上的走向。</span></a>
+   <a class="hm-it" href="#hoang-dao"><b>十二星座</b><span>出生星盤：個性、工作與專長、每月與每年運勢、愛情配對。</span></a></div>
  </div>
 </section>
 
@@ -954,12 +1010,12 @@ nav.tabs{margin-left:auto}
 
 <!-- TÌNH YÊU HÔN NHÂN: trang chọn -->
 <section class="page" id="p-tinh-yeu" hidden>
- <div class="ct-head"><div class="eyebrow">愛情婚姻</div><h2>看愛情與婚姻</h2><p class="muted">選擇依東方紫微斗數或西方十二星座來看。</p></div>
+ <div class="ct-head"><div class="eyebrow">愛情婚姻</div><h2>看愛情與婚姻</h2><p class="muted">選擇東方或西方的看法。</p></div>
  <div class="ct-grid ty-grid">
   <a class="ct-card" href="#tu-vi-dau-so" data-love="tv"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="45" cy="68" r="27" class="ct-l"/><circle cx="75" cy="68" r="27" class="ct-l"/><path d="M60 16l7 11-7 9-7-9z" class="ct-f"/><path d="M53 27h14" class="ct-l"/></svg>
-   <div class="eyebrow">紫微斗數</div><h3>婚姻</h3><p>命盤上的夫妻宮，以及依9種方法合婚：出生年月日、天干、地支、納音、命卦、生宮、婚宮、高麗、五帝。附結論、建議、化解方法與適合結婚的年份。</p><span class="ct-go">查看合婚 →</span></a>
+   <div class="eyebrow">紫微斗數</div><h3>婚姻</h3><p>依9種方法合婚，附建議與適合結婚的年份。</p><span class="ct-go">查看合婚 →</span></a>
   <a class="ct-card" href="#hoang-dao" data-love="zd"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100S18 74 18 45a21 21 0 0 1 42-7 21 21 0 0 1 42 7c0 29-42 55-42 55z" class="ct-l"/><path d="M60 50l3.5 9 9.5.6-7.3 6.1 2.4 9.3L60 69.8 51.9 75l2.4-9.3-7.3-6.1 9.5-.6z" class="ct-f"/></svg>
-   <div class="eyebrow">十二星座</div><h3>愛情</h3><p>依太陽星座、金星與火星看你的戀愛風格、你在愛情中需要什麼、容易契合的星座，以及兩張星盤之間的契合度。</p><span class="ct-go">查看契合度 →</span></a>
+   <div class="eyebrow">十二星座</div><h3>愛情</h3><p>你的戀愛風格與兩張星盤的契合度。</p><span class="ct-go">查看契合度 →</span></a>
  </div>
  <p class="muted ty-note">若你已儲存出生日期與時間，應用程式會在兩個項目中自動填入。 <a href="#ca-nhan">打開「個人」→</a></p>
 </section>
@@ -2200,7 +2256,7 @@ function renderNS(){
  const LPE=tshEntry('lp',R.lp),firstP=(LPE.b.find(b=>b[0]==='p')||['',''])[1],kw=(LPE.b.find(b=>b[0]==='meta')||['',''])[1];
  let h=(NS.sample?'<p class="note"><span class="sample">範例</span> 輸入您的姓名與生日，查看專屬結果。</p>':'')+`<div class="stack" style="margin-top:20px">
  <div class="card"><div class="eyebrow">${esc(name)} · ${fmt(d,m,y)}</div><div class="hero-num"><div class="big">${disp(R.lp)}</div><div style="flex:1;min-width:240px"><h2>${LPE.t}</h2>${kw?`<p class="tsh-meta">${kw}</p>`:''}<p>${firstP}</p></div></div></div>
- <p class="note">點選數字查看意義；點兩下跳到詳細解析。</p><div class="nums">${items.map(i=>`<button type="button" class="num${i[0]===NS_SEL?' on':''}" data-n="${i[0]}"><span>${i[1]}</span><b>${disp(i[2])}</b><span>${i[3]}</span></button>`).join('')}</div>
+ <p class="note">點選數字查看意義；點兩下跳到詳細解析。</p><div class="nums">${items.map(i=>`<button type="button" class="num${i[0]===NS_SEL?' on':''}" data-n="${i[0]}"><span>${i[1]}</span><b>${disp(i[2])}</b><span class="nd">${i[3]}</span></button>`).join('')}</div>
  ${TSH[sel[0]]?tshDetail(sel,R,disp):`<div class="card" id="nsDetail"><div class="eyebrow">${sel[1]} ${disp(sel[2])}</div><h3>${T.t}</h3><p>${T.c}</p>
  <dl class="kv"><dt>優點</dt><dd>${T.s}</dd><dt>需要改進之處</dt><dd>${T.w}</dd><dt>適合的職業</dt><dd>${T.j}</dd><dt>建議</dt><dd>${T.a}</dd></dl></div>`}
  ${tshCombo(R,disp)}`;
